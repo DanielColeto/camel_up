@@ -19,7 +19,7 @@ public class Main {
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         frame.setLocation(dim.width/2-frame.getSize().width/2, dim.height/2-frame.getSize().height/2);
         //Add the ubiquitous "Hello World" label.
-        JLabel label = new JLabel("Hello World 2.0");
+        JLabel label = new JLabel("Hello World 3.0");
         frame.getContentPane().add(label);
 
         //Display the window.
