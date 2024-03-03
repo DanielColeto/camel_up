@@ -30,7 +30,7 @@ public class MainView extends JFrame {
     public void initGame(Integer nPlayers) {
         // Mostramos el tablero
         gameController.initGame(nPlayers);
-        setView(new BoardView(gameController), true);
+        setView(new GameView(gameController), true);
     }
 
     private void setView(Container pane, Boolean fullScreen) {

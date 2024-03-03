@@ -1,0 +1,42 @@
+package es.ucm.camelup.view;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.net.URI;
+
+public class ToolbarView extends JPanel {
+    /**
+     * Represental la vista del menu superior
+     */
+    public ToolbarView() {
+        super(new FlowLayout(FlowLayout.LEFT));
+        init();
+    }
+
+    private void init() {
+        this.setBorder(BorderFactory.createLineBorder(Color.black));
+        JButton rulesBtn = new JButton("Reglas");
+        rulesBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                try {
+                    Desktop.getDesktop().browse(URI.create("https://github.com/UCM-FDI-DISIA/project-camelup_gp/wiki/Reglas-Originales"));
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+        });
+
+        JButton exitBtn = new JButton("Salir");
+        exitBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                // Salimos del juego
+                System.exit(0);
+            }
+        });
+        this.add(rulesBtn);
+        this.add(exitBtn);
+    }
+}
