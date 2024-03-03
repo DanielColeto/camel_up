@@ -11,4 +11,6 @@ public class GameProperties {
     public static final String GAME_ALIAS = "CUP24";
     public static final String FONT_FAMILY = Font.SERIF;
     public static final Integer DEF_PLAYER_COUNT = 2;
+    // BOARD
+    public static final Integer NUM_CELLS = 16;
 }
