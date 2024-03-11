@@ -1,6 +1,9 @@
 package es.ucm.camelup.view;
 
 import javax.swing.*;
+
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -10,8 +13,8 @@ import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
 
 public class BoardView extends JPanel {
     Integer currentPage;
-
-    JPanel board;
+    //Ahora el board es un JLayeredPane donde vamos a ir agregando paneles en diferentes alturas.s
+    JLayeredPane board;
 
     JButton moveLeftBtn;
     JButton moveRightBtn;
@@ -31,29 +34,47 @@ public class BoardView extends JPanel {
 
     private void initBoard() {
         this.currentPage = 0;
-        this.board = new JPanel();
+        this.board = new JLayeredPane();
         this.add(board, BorderLayout.CENTER);
+        
     }
 
     private void displayCells() {
         // Dibuja el tablero
         // Eliminamos celdas(si tiene)
         board.removeAll();
+        //board.setBackground(new Color(0, 0, 0, 0));  // Fondo del JLayeredPane transparente
 
-        // Para que las celdan se añadan en fila
-        board.setLayout(new GridBagLayout());
-        GridBagConstraints gbc = new GridBagConstraints();
+
+        
+        
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
-        for (int i = 1; i <= NUM_CELLS_PAGE; i++) {
+        int adicional = dim.width - (cellSize * 8);
+        int hueco = (adicional / 7) - 1;
+
+        for (int i = 0; i < NUM_CELLS_PAGE; i++) {
+            
             JPanel cell = new JPanel();
             cell.setBackground(Color.ORANGE);
-            cell.add(new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + i)));
-            cell.setBorder(BorderFactory.createLineBorder(Color.black));
-            cell.setPreferredSize(new Dimension(cellSize, cellSize/2));
-            board.add(cell, gbc);
-        }
+        	cell.setBounds(i* cellSize +  hueco * (i + 1) , cellSize ,cellSize, cellSize / 2);
+            cell.add(new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1))));
+            cell.setBorder(BorderFactory.createLineBorder(Color.black));    
+            board.add(cell, JLayeredPane.DEFAULT_LAYER);
+            
 
+        }
+        
+        
+        if(currentPage < NUM_PAGES - 1) {
+        CamelPaint camello = new CamelPaint(CamelColor.GREEN);
+        camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
+        camello.setBounds(cellSize / 2, cellSize + 30, cellSize, cellSize * 4);
+        
+        board.add(camello, JLayeredPane.PALETTE_LAYER);
+        }
+        
+        
         // Volvemos a pintar el tablero
         board.revalidate();
         board.repaint();
@@ -96,4 +117,6 @@ public class BoardView extends JPanel {
         moveLeftBtn.setEnabled(currentPage > 0);
         moveRightBtn.setEnabled(currentPage < NUM_PAGES - 1);
     }
+    
+
 }
