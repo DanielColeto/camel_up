@@ -26,8 +26,45 @@ public class Game {
         camelMovesInStage = new HashMap<>();
     }
     
+ // Método auxiliar para obtener la posición actual de un camello
+    private int getCurrentPosition(Camel camel) {
+        // Itera a través del mapa de posiciones para encontrar la posición del camello
+        for (Map.Entry<Integer, List<Camel>> entry : camelPositions.entrySet()) {
+            // Verifica si la lista de camellos en la posición actual contiene al camello
+            if (entry.getValue().contains(camel)) {
+                // Devuelve la posición actual si se encuentra el camello
+                return entry.getKey();
+            }
+        }
+        // Devuelve -1 si el camello no está en ninguna posición registrada
+        return -1;
+    }
+    
+ // Método auxiliar para eliminar un camello de una posición específica
+    private void removeCamelFromPosition(Camel camel, int position) {
+        // Verifica si la posición es válida (diferente de -1)
+        if (position != -1) {
+            // Obtiene la lista de camellos en la posición actual
+            List<Camel> camelsAtPosition = camelPositions.get(position);
+            // Verifica si la lista no es nula
+            if (camelsAtPosition != null) {
+                // Elimina el camello de la lista en la posición actual
+                camelsAtPosition.remove(camel);
+                // Verifica si la lista está vacía después de la eliminación
+                if (camelsAtPosition.isEmpty()) {
+                    // Elimina la entrada del mapa si no hay más camellos en esa posición
+                    camelPositions.remove(position);
+                }
+            }
+        }
+    }
+    
     public void moveCamel(Camel camel, int newPosition) {
-    	// Obtén la lista de camellos en la nueva posición o crea una nueva lista si no existe
+        // Obtiene la posición actual del camello
+        int currentPosition = getCurrentPosition(camel);
+        // Elimina el camello de su posición actual
+        removeCamelFromPosition(camel, currentPosition);
+        // Obtiene la lista de camellos en la nueva posición o crea una nueva lista si no existe
         List<Camel> camelsAtNewPosition = camelPositions.getOrDefault(newPosition, new LinkedList<>());
         // Agrega el camello a la lista en la nueva posición
         camelsAtNewPosition.add(camel);
