@@ -8,15 +8,16 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import java.awt.geom.GeneralPath;
 
+import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 
 
 public class CamelPaint extends JPanel {
-	CamelColor color;
+	Camel camello;
 	
-	public CamelPaint(CamelColor color) {
-		this.color = color;
+	public CamelPaint(Camel camello) {
+		this.camello = camello;
 	}
 	
     @Override
@@ -33,7 +34,19 @@ public class CamelPaint extends JPanel {
     
     
     private ImagenTransformacion escalarEInvertirImagen() {
-    	Image camelloImage = new ImageIcon(color.getPath()).getImage();
+    	
+    	//String imagePath = camello.color.getPath_abajo();
+    	
+    	Image camelloImage;
+    	if (camello.altura > 0) {
+        	camelloImage = new ImageIcon(camello.color.getPath_arriba()).getImage();
+
+    	}
+    	else {
+        	camelloImage = new ImageIcon(camello.color.getPath_abajo()).getImage();
+
+    	}
+    	
     	
     	int anchoOriginal = camelloImage.getWidth(this);
         int altoOriginal = camelloImage.getHeight(this);

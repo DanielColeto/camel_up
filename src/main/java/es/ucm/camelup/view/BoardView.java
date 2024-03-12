@@ -2,6 +2,7 @@ package es.ucm.camelup.view;
 
 import javax.swing.*;
 
+import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.awt.*;
@@ -125,13 +126,16 @@ public class BoardView extends JPanel {
         int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
     	//Se añade el camello al JLayeredPane en Palette_Layer, que se superpone a lo anterior
         //Hay que detallar que el fondo sea transparente, y su posición.
+        
+        
         if(currentPage < NUM_PAGES - 1) {
-            CamelPaint camello = new CamelPaint(CamelColor.RED);
+            CamelPaint camello = new CamelPaint(new Camel(CamelColor.GREEN));
             camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
             camello.setBounds(cellSize / 2 - 20, cellSize, cellSize, cellSize * 4);
             board.add(camello, JLayeredPane.PALETTE_LAYER);
+            
             //Un nuevo camello para ver dos, aunque esto se cambiara en el futuro
-            CamelPaint camello2 = new CamelPaint(CamelColor.GREEN);
+            CamelPaint camello2 = new CamelPaint(new Camel(CamelColor.PURPLE, 1));
             camello2.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
             camello2.setBounds(cellSize / 2 - 17, cellSize - 30, cellSize, cellSize * 4);
             board.add(camello2, JLayeredPane.MODAL_LAYER);

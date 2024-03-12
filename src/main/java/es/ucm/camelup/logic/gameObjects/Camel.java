@@ -7,18 +7,31 @@ public class Camel {
      * Clase que representa el camello
      */
 
-    private CamelColor color;
-    private int position;
-    private int altura;
+    public CamelColor color;
+    public int position;
+    public int altura;
 
     public Camel(CamelColor color) {
-        this.color = color;
-        this.position = 0;
-        this.altura = 0;
+        this(color, 0);
         
         
     }
     
+    public Camel(CamelColor color, int altura) {
+        
+    	this.color = color;
+        this.position = 0;
+        this.altura = altura;
+        
+        
+    }
+    /*
+    public String getImagePath() {
+    	if (altura > 0) {
+    		
+    	}
+    }
+    */
     public void avanzar(int nCasillas) {
     	this.position += nCasillas;
     }
