@@ -6,8 +6,15 @@ public enum CamelColor {
     /**
      * Colores de los camellos
      */
-    RED, YELLOW, GREEN, BLUE, PURPLE;
-    
+    RED("./imagenes_camellos/camello_negro.gif"), YELLOW("./imagenes_camellos/camello_negro.gif"), GREEN("./imagenes_camellos/camello_verde_arriba.gif"), BLUE("./imagenes_camellos/camello_negro.gif"), WHITE("./imagenes_camellos/camello_blanco.gif");
+    private String path;
+	CamelColor(String path) {
+			this.path = path;
+	}
+
+	public String getPath() {
+		return path;
+	}
     
     public static Color enumAColor(CamelColor color) {
     	Color res;

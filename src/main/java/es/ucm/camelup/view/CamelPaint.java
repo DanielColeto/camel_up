@@ -33,7 +33,7 @@ public class CamelPaint extends JPanel {
     
     
     private ImagenTransformacion escalarEInvertirImagen() {
-    	Image camelloImage = new ImageIcon("./imagenes_camellos/camello.gif").getImage();
+    	Image camelloImage = new ImageIcon(color.getPath()).getImage();
     	
     	int anchoOriginal = camelloImage.getWidth(this);
         int altoOriginal = camelloImage.getHeight(this);
