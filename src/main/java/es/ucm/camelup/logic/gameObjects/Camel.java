@@ -49,9 +49,7 @@ public class Camel {
     	return this.position;
     }
     
-    public void setposition(int newPosition) {
+    public void setPosition(int newPosition) {
     	this.position = newPosition;
     }
-    
-    
 }

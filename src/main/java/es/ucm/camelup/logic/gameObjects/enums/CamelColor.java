@@ -1,8 +1,5 @@
 package es.ucm.camelup.logic.gameObjects.enums;
 
-import java.awt.Color;
-import java.lang.String;
-
 public enum CamelColor {
     /**
      * Colores de los camellos

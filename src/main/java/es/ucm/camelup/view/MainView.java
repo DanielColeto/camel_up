@@ -1,6 +1,6 @@
 package es.ucm.camelup.view;
 
-import es.ucm.camelup.control.GameController;
+import es.ucm.camelup.logic.Game;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,11 +11,10 @@ public class MainView extends JFrame {
     /**
      * La vista principal que controla las otras vistas
       */
-    private GameController gameController;
+    private Game game;
 
     public MainView(){
         super(GAME_ALIAS);
-        this.gameController = new GameController();
         initFrame();
     }
 
@@ -29,8 +28,7 @@ public class MainView extends JFrame {
 
     public void initGame(Integer nPlayers) {
         // Mostramos el tablero
-        gameController.initGame(nPlayers);
-        setView(new GameView(gameController), true);
+        setView(new GameView(nPlayers), true);
     }
 
     private void setView(Container pane, Boolean fullScreen) {

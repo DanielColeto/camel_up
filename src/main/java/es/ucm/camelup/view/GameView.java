@@ -9,11 +9,11 @@ public class GameView extends JPanel {
     /**
      * Representa la vista del juego
      */
-    GameController gameController;
+    private Game game;
 
-    public GameView(GameController gameController) {
+    public GameView(Integer nPlayers) {
         super(new BorderLayout());
-        this.gameController = gameController;
+        this.game = new Game(nPlayers);
         init();
     }
 

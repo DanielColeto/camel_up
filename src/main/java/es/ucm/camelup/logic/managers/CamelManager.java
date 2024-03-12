@@ -7,8 +7,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-import static es.ucm.camelup.properties.GameProperties.TOTAL_CAMELLOS;
-
 public class CamelManager {
     /**
      * Clase encargada de gestionar las operaciones
@@ -49,7 +47,7 @@ public class CamelManager {
         List<Camel> camelsAtNewPosition = camelPositions.getOrDefault(newPosition, new LinkedList<>());
         // Agrega el camello a la lista en la nueva posición
         camelsAtNewPosition.add(camel);
-        camel.setposition(newPosition);
+        camel.setPosition(newPosition);
         // Actualiza el mapa de posiciones con la nueva lista de camellos en la nueva posición
         camelPositions.put(newPosition, camelsAtNewPosition);
 
