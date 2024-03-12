@@ -35,7 +35,7 @@ public class BoardView extends JPanel {
     private void initBoard() {
         this.currentPage = 0;
         this.board = new JLayeredPane();
-        this.add(board, BorderLayout.CENTER);
+        this.add(board);
         
     }
 
@@ -43,14 +43,15 @@ public class BoardView extends JPanel {
         // Dibuja el tablero
         // Eliminamos celdas(si tiene)
         board.removeAll();
-        //board.setBackground(new Color(0, 0, 0, 0));  // Fondo del JLayeredPane transparente
-
-
-        
-        
+        // Fondo del JLayeredPane transparente
+        board.setBackground(new Color(0, 0, 0, 0));
+        //Dimension de la pantalla en la que se está ejecutando el programa
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        //Tamaño de las celdas.
         int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
+        //Espacio que queda
         int adicional = dim.width - (cellSize * 8);
+        //Hueco entre celdas
         int hueco = (adicional / 7) - 1;
 
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
@@ -58,22 +59,20 @@ public class BoardView extends JPanel {
             JPanel cell = new JPanel();
             cell.setBackground(Color.ORANGE);
         	cell.setBounds(i* cellSize +  hueco * (i + 1) , cellSize ,cellSize, cellSize / 2);
-            cell.add(new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1))));
+            //Se crea el label que indicará el número de la casilla.
+        	JLabel label = new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1)));
+        	//Se ajusta para que el Label esté abajo de la casilla y los camellos no tapen el número.
+        	label.setBorder(BorderFactory.createEmptyBorder(60, 10, 10, 10));
+            cell.add(label);
+         
             cell.setBorder(BorderFactory.createLineBorder(Color.black));    
+            //Se añade cada celda al JLayeredPane en la Default_Layer
             board.add(cell, JLayeredPane.DEFAULT_LAYER);
             
 
         }
-        
-        
-        if(currentPage < NUM_PAGES - 1) {
-        CamelPaint camello = new CamelPaint(CamelColor.GREEN);
-        camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
-        camello.setBounds(cellSize / 2, cellSize + 30, cellSize, cellSize * 4);
-        
-        board.add(camello, JLayeredPane.PALETTE_LAYER);
-        }
-        
+        //Pintar los camellos
+        this.addCamels();
         
         // Volvemos a pintar el tablero
         board.revalidate();
@@ -118,5 +117,25 @@ public class BoardView extends JPanel {
         moveRightBtn.setEnabled(currentPage < NUM_PAGES - 1);
     }
     
+    //Version prueba, falta desarrollarla .
+    private void addCamels() {
+    	//Dimension de la pantalla en la que se está ejecutando el programa
+        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        //Tamaño de las celdas.
+        int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
+    	//Se añade el camello al JLayeredPane en Palette_Layer, que se superpone a lo anterior
+        //Hay que detallar que el fondo sea transparente, y su posición.
+        if(currentPage < NUM_PAGES - 1) {
+        CamelPaint camello = new CamelPaint(CamelColor.GREEN);
+        camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
+        camello.setBounds(cellSize / 2 - 20, cellSize, cellSize, cellSize * 4);
+        board.add(camello, JLayeredPane.PALETTE_LAYER);
+        }
+        //Un nuevo camello para ver dos, aunque esto se cambiara en el futuro
+        CamelPaint camello = new CamelPaint(CamelColor.GREEN);
+        camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
+        camello.setBounds(cellSize / 2 - 20, cellSize - 50, cellSize, cellSize * 4);
+        board.add(camello, JLayeredPane.PALETTE_LAYER);
+    }
 
 }
