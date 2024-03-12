@@ -126,7 +126,7 @@ public class BoardView extends JPanel {
     	//Se añade el camello al JLayeredPane en Palette_Layer, que se superpone a lo anterior
         //Hay que detallar que el fondo sea transparente, y su posición.
         if(currentPage < NUM_PAGES - 1) {
-            CamelPaint camello = new CamelPaint(CamelColor.WHITE);
+            CamelPaint camello = new CamelPaint(CamelColor.RED);
             camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
             camello.setBounds(cellSize / 2 - 20, cellSize, cellSize, cellSize * 4);
             board.add(camello, JLayeredPane.PALETTE_LAYER);

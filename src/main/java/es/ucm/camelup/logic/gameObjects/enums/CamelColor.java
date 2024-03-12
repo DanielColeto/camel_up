@@ -6,7 +6,7 @@ public enum CamelColor {
     /**
      * Colores de los camellos
      */
-    RED("./imagenes_camellos/camello_negro.gif"), YELLOW("./imagenes_camellos/camello_negro.gif"), GREEN("./imagenes_camellos/camello_verde_arriba.gif"), BLUE("./imagenes_camellos/camello_negro.gif"), WHITE("./imagenes_camellos/camello_blanco.gif");
+    RED("./imagenes_camellos/camello_rojo.gif"), PURPLE("./imagenes_camellos/camello_morado_arriba.gif"), GREEN("./imagenes_camellos/camello_verde_arriba.gif"), BLUE("./imagenes_camellos/camello_azul.gif"), WHITE("./imagenes_camellos/camello_blanco_arriba.gif");
     private String path;
 	CamelColor(String path) {
 			this.path = path;
@@ -21,7 +21,7 @@ public enum CamelColor {
     	if(color == CamelColor.RED){
     		res = new Color(255,0,0);
     	}
-    	else if(color == CamelColor.YELLOW) {
+    	else if(color == CamelColor.PURPLE) {
     		res = new Color(255,255,0);
     	}
     	else if(color == CamelColor.GREEN) {
