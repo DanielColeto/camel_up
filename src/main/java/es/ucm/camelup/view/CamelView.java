@@ -2,22 +2,21 @@ package es.ucm.camelup.view;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;
-import java.awt.geom.Ellipse2D;
 
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
-import java.awt.geom.GeneralPath;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+
+import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
 
 
-
-public class CamelPaint extends JPanel {
+public class CamelView extends JPanel {
 	Camel camello;
 	
-	public CamelPaint(Camel camello) {
+	public CamelView(Camel camello) {
 		this.camello = camello;
+		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
 	}
 	
     @Override
@@ -34,16 +33,13 @@ public class CamelPaint extends JPanel {
     
     
     private ImagenTransformacion escalarEInvertirImagen() {
-    	
-    	//String imagePath = camello.color.getPath_abajo();
-    	
     	Image camelloImage;
     	if (camello.altura > 0) {
-        	camelloImage = new ImageIcon(camello.color.getPath_arriba()).getImage();
+        	camelloImage = new ImageIcon(CAMEL_IMAGES_FOLDER + camello.color.fileNameArriba).getImage();
 
     	}
     	else {
-        	camelloImage = new ImageIcon(camello.color.getPath_abajo()).getImage();
+        	camelloImage = new ImageIcon(CAMEL_IMAGES_FOLDER + camello.color.fileNameSuelo).getImage();
 
     	}
     	

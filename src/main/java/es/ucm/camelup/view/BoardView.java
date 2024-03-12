@@ -129,14 +129,12 @@ public class BoardView extends JPanel {
         
         
         if(currentPage < NUM_PAGES - 1) {
-            CamelPaint camello = new CamelPaint(new Camel(CamelColor.GREEN));
-            camello.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
+            CamelView camello = new CamelView(new Camel(CamelColor.GREEN));
             camello.setBounds(cellSize / 2 - 20, cellSize, cellSize, cellSize * 4);
             board.add(camello, JLayeredPane.PALETTE_LAYER);
             
             //Un nuevo camello para ver dos, aunque esto se cambiara en el futuro
-            CamelPaint camello2 = new CamelPaint(new Camel(CamelColor.PURPLE, 1));
-            camello2.setBackground(new Color(0, 0, 0, 0));  // Fondo del CamelPaint transparente
+            CamelView camello2 = new CamelView(new Camel(CamelColor.PURPLE, 1));
             camello2.setBounds(cellSize / 2 - 17, cellSize - 30, cellSize, cellSize * 4);
             board.add(camello2, JLayeredPane.MODAL_LAYER);
         }
