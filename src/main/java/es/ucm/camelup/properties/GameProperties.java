@@ -14,5 +14,7 @@ public class GameProperties {
     // BOARD
     public static final Integer NUM_CELLS_PAGE = 8;
     public static final Integer NUM_PAGES = 2;
+    // CAMELS
+    public static int TOTAL_CAMELLOS = 5;
     public static final String CAMEL_IMAGES_FOLDER = "./imagenes/imagenes_camellos/";
 }
