@@ -45,5 +45,13 @@ public class Camel {
     	} 	
     }
     
+    public int getPosition() {
+    	return this.position;
+    }
+    
+    public void setposition(int newPosition) {
+    	this.position = newPosition;
+    }
+    
     
 }
