@@ -1,6 +1,6 @@
 package es.ucm.camelup.view;
 
-import es.ucm.camelup.control.GameController;
+import es.ucm.camelup.logic.Game;
 
 import javax.swing.*;
 import java.awt.*;
