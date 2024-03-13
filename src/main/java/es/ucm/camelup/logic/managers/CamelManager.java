@@ -2,10 +2,14 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 
+
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.ArrayList;
+
 
 public class CamelManager {
     /**
@@ -13,58 +17,82 @@ public class CamelManager {
      * directamente relacionadas con los camellos
      */
 
-    private Map<Integer, List<Camel>> camelPositions;
-    private Map<Integer, Integer> camelMovesInStage;  // Contador de movimientos por etapa
+	private List<Camel> camelArray;
+    
     public CamelManager() {
-        this.camelMovesInStage = new HashMap<>();
+    	this.camelArray = new LinkedList<>();
+    }
+    
+    public void addCamel(Camel camel) {
+        camelArray.add(camel);
     }
 
-    // Método auxiliar para eliminar un camello de una posición específica
-    private void removeCamelFromPosition(Camel camel, int position) {
-        // Verifica si la posición es válida (diferente de -1)
-        if (position != -1) {
-            // Obtiene la lista de camellos en la posición actual
-            List<Camel> camelsAtPosition = camelPositions.get(position);
-            // Verifica si la lista no es nula
-            if (camelsAtPosition != null) {
-                // Elimina el camello de la lista en la posición actual
-                camelsAtPosition.remove(camel);
-                // Verifica si la lista está vacía después de la eliminación
-                if (camelsAtPosition.isEmpty()) {
-                    // Elimina la entrada del mapa si no hay más camellos en esa posición
-                    camelPositions.remove(position);
-                }
-            }
-        }
-    }
 
     public void moveCamel(Camel camel, int newPosition) {
-        // Obtiene la posición actual del camello
-        int currentPosition = camel.getPosition();
-        // Elimina el camello de su posición actual
-        removeCamelFromPosition(camel, currentPosition);
-        // Obtiene la lista de camellos en la nueva posición o crea una nueva lista si no existe
-        List<Camel> camelsAtNewPosition = camelPositions.getOrDefault(newPosition, new LinkedList<>());
-        // Agrega el camello a la lista en la nueva posición
-        camelsAtNewPosition.add(camel);
-        camel.setPosition(newPosition);
-        // Actualiza el mapa de posiciones con la nueva lista de camellos en la nueva posición
-        camelPositions.put(newPosition, camelsAtNewPosition);
+    	if(camel.hasMooved == false) {
+    		// Verifica si ya hay camellos en la nueva posición
+    		List<Camel> camelsAtNewPosition = new ArrayList<>();
 
+    		for (Camel cam : camelArray) {
+    		    if (cam.getPosition() == newPosition) {
+    		        camelsAtNewPosition.add(cam);
+    		    }
+    		}
+    		
+        	// Si hay camellos en la nueva posición, encuentra la altura más alta
+        	int highestHeight = 0;
+        	if (!camelsAtNewPosition.isEmpty()) {
+        		for (Camel cam : camelsAtNewPosition) {
+        			highestHeight = Math.max(highestHeight, cam.getAltura());
+        		}
+        	int antiguaAltura = camel.getAltura();
+        	int antiguaPos = camel.getPosition();
+        	camel.setPosition(newPosition);
+        	camel.setHasMooved(true);
 
-        // Incrementa el contador de movimientos en la etapa actual
-        //int currentMoves = camelMovesInStage.getOrDefault(currentStage, 0);
-        //camelMovesInStage.put(currentStage, currentMoves + 1);
+        	// Incrementa la altura del camello que se está moviendo
+        	if(highestHeight != 0) {
+        		camel.setAltura(highestHeight + 1);
+        	}
+        	else {
+        		camel.setAltura(highestHeight);
+        	}
+
+        	// Mueve todos los camellos que están encima
+        	List<Camel> camelsAbove = new ArrayList<>();
+        	for (Camel cam : camelArray) {
+        	    if (cam.getPosition() == antiguaPos && cam.getAltura() > antiguaAltura) {
+        	        camelsAbove.add(cam);
+        	    }
+        	}
+        
+        	int currentAltura = camel.getAltura();
+        	int currentPos = camel.getPosition();
+        	for (Camel camAbove : camelsAbove) {
+            	camAbove.setPosition(currentPos);	
+            	camAbove.setAltura(currentAltura + 1);
+            	currentAltura = camAbove.getAltura() + 1;
+        	}
+        }
     }
+   }
 
-    /*
-    public int getCamelsRemainingInStage() {
-        // Obtiene el número de movimientos realizados en la etapa actual
-        int movesMadeInStage = camelMovesInStage.getOrDefault(currentStage, 0);
-        // Calcula y devuelve la cantidad de camellos que aún no han realizado su movimiento
-        int remainingCamels = TOTAL_CAMELLOS - movesMadeInStage;
-        // Asegura que la cantidad de camellos restantes esté en el rango [0, totalCamels]
-        return Math.min(TOTAL_CAMELLOS, Math.max(0, remainingCamels));
+    public int getCamelsRemainingToMove() {
+        int remainingCamels = 0;
+        // Itera sobre la lista de camellos
+        for (Camel camel : camelArray) {
+            // Verifica si el camello no se ha movido en este turno
+            if (!camel.getHasMooved()) {
+                // Incrementa el contador de camellos restantes por mover
+                remainingCamels++;
+            }
+        }
+        return remainingCamels;
     }
-    */
+    
+    public void resetHasMoved() {
+        for (Camel cam : camelArray) {
+            cam.setHasMooved(false);
+        }
+    }
 }

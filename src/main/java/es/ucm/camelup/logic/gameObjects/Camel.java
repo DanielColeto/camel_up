@@ -10,6 +10,7 @@ public class Camel {
     public CamelColor color;
     public int position;
     public int altura;
+    public boolean hasMooved;
 
     public Camel(CamelColor color) {
         this(color, 0, 0);  
@@ -23,6 +24,7 @@ public class Camel {
     	this.color = color;
         this.position = posicion;
         this.altura = altura;
+        this.hasMooved = false;
     }
 
     public boolean isInCurrentPage(int currentPage) {
@@ -53,4 +55,22 @@ public class Camel {
     public void setPosition(int newPosition) {
     	this.position = newPosition;
     }
+    
+    public int getAltura() {
+    	return this.altura;
+    }
+    
+    public void setAltura(int newAltura) {
+    	this.position = newAltura;
+    }
+    
+    public boolean getHasMooved() {
+    	return this.hasMooved;
+    }
+    
+    public void setHasMooved(boolean ok) {
+    	this.hasMooved = ok;
+    }
+    
+    
 }
