@@ -1,9 +1,13 @@
 package es.ucm.camelup.logic;
 
+import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
+
+import java.util.Deque;
+import java.util.Map;
 
 public class Game {
     /**
@@ -27,5 +31,9 @@ public class Game {
 
     public Player getCurrPlayer() {
         return playerManager.getCurrPlayer();
+    }
+
+    public Map<Integer, Deque<Camel>> getCamels() {
+        return camelManager.getCamels();
     }
 }

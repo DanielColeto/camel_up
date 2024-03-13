@@ -24,7 +24,7 @@ public class GameView extends JPanel {
     }
 
     private void addBoard() {
-        this.add(new BoardView(), BorderLayout.CENTER);
+        this.add(new BoardView(game), BorderLayout.CENTER);
     }
 
     private void addMenuBar() {

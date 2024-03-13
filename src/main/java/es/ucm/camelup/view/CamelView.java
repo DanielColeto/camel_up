@@ -1,13 +1,11 @@
 package es.ucm.camelup.view;
 
-import java.awt.*;
-import java.awt.geom.AffineTransform;
-
-import javax.swing.ImageIcon;
-import javax.swing.JPanel;
-
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.properties.GameProperties;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.geom.AffineTransform;
 
 import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
 import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
@@ -15,12 +13,14 @@ import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 
 public class CamelView extends JPanel {
 	Camel camello;
+	int altura;
 	
-	public CamelView(Camel camello) {
+	public CamelView(Camel camello, int altura) {
 		this.camello = camello;
+		this.altura = altura;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
-		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.position % NUM_CELLS_PAGE )* GameProperties.CELL_SIZE,
-				GameProperties.CELL_SIZE - camello.altura * 30, GameProperties.CELL_SIZE / 2, 
+		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.getPosition() % NUM_CELLS_PAGE )* GameProperties.CELL_SIZE,
+				GameProperties.CELL_SIZE - altura * 30, GameProperties.CELL_SIZE / 2,
 				GameProperties.CELL_SIZE / 3 );
 	}
 	
@@ -39,7 +39,7 @@ public class CamelView extends JPanel {
     
     private ImagenTransformacion escalarEInvertirImagen() {
     	Image camelloImage;
-    	if (camello.altura > 0) {
+    	if (altura > 0) {
         	camelloImage = new ImageIcon(CAMEL_IMAGES_FOLDER + camello.color.fileNameArriba).getImage();
 
     	}

@@ -1,14 +1,15 @@
 package es.ucm.camelup.view;
 
-import javax.swing.*;
-
+import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.properties.GameProperties;
 
+import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Deque;
+import java.util.Map;
 
 import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
@@ -20,11 +21,13 @@ public class BoardView extends JPanel {
 
     JButton moveLeftBtn;
     JButton moveRightBtn;
+    Game game;
     /**
      * Representa la vista del tablero
      */
-    public BoardView() {
+    public BoardView(Game game) {
         super(new BorderLayout());
+        this.game = game;
         init();
     }
 
@@ -120,26 +123,31 @@ public class BoardView extends JPanel {
         moveLeftBtn.setEnabled(currentPage > 0);
         moveRightBtn.setEnabled(currentPage < NUM_PAGES - 1);
     }
-    
-    //Version prueba, falta desarrollarla .
+
+    /**
+     * Dibuja los camellos sobre el tablero,
+     * teniendo en cuenta el efecto de apilar
+     */
     private void addCamels() {
-    	/*
-    	 * En un futuro esto no se crea aquí sino que es parte de la estructura de datos del juego.*/
-    	Camel [] camellos = new Camel[5];
-    	camellos[0] = new Camel(CamelColor.GREEN, 0, 0);
-    	camellos[1] = new Camel(CamelColor.PURPLE, 1, 0);
-    	camellos[2] = new Camel(CamelColor.WHITE,0, 4);
-    	camellos[3] = new Camel(CamelColor.RED,1, 4);
-    	camellos[4] =new Camel(CamelColor.BLUE, 0, 15);
-    	
-    	
-    	for(Camel c: camellos) {
-    		if (c.isInCurrentPage(currentPage)) {
-    			CamelView camelView = new CamelView(c);
-    			board.add(camelView);
-    			board.setLayer(camelView, c.getAltura() + 1);
+        Map<Integer, Deque<Camel>> camellos = game.getCamels();
+
+        for (Map.Entry<Integer, Deque<Camel>> entry : camellos.entrySet()) {
+            if (isInCurrentPage(entry.getKey())) {
+                // si la posición está en la parte mostrada
+                int height = 0;
+                // Recorriendo la pila de base a cúspide
+                for (Camel c: entry.getValue()) {
+                    CamelView camelView = new CamelView(c, height);
+                    board.add(camelView);
+                    board.setLayer(camelView, height + 1);
+                    height++;
+                }
     		}
     	}
+    }
+
+    private boolean isInCurrentPage(int position) {
+        return (position / NUM_CELLS_PAGE) == currentPage;
     }
 
 }
