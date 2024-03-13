@@ -123,66 +123,23 @@ public class BoardView extends JPanel {
     
     //Version prueba, falta desarrollarla .
     private void addCamels() {
+    	/*
+    	 * En un futuro esto no se crea aquí sino que es parte de la estructura de datos del juego.*/
+    	Camel [] camellos = new Camel[5];
+    	camellos[0] = new Camel(CamelColor.GREEN, 0, 0);
+    	camellos[1] = new Camel(CamelColor.PURPLE, 1, 0);
+    	camellos[2] = new Camel(CamelColor.WHITE,0, 4);
+    	camellos[3] = new Camel(CamelColor.RED,1, 4);
+    	camellos[4] =new Camel(CamelColor.BLUE, 0, 15);
     	
-        
-    	int altura;
-        if(currentPage < NUM_PAGES - 1) {
-            /*De momento esta añadido el int de altura. En el futuro cuando recorramos la lista
-        	de camellos, pillamos la altura de cada camello y lo reemplazamos para setlayer, para el
-        	constructor no hace falta porque el camello ya está creado.
-        	*/
-        	altura = 0;
-        	CamelView camello1 = new CamelView(new Camel(CamelColor.GREEN, altura, 0));
-            board.add(camello1);
-            board.setLayer(camello1, altura + 1);
-            
-            
-            altura = 1;
-            CamelView camello2 = new CamelView(new Camel(CamelColor.PURPLE, altura, 0));
-            board.add(camello2);
-            board.setLayer(camello2,altura + 1);
-            
-            /*
-            altura = 0;
-            CamelView camello3 = new CamelView(new Camel(CamelColor.WHITE,altura, 1));
-            board.add(camello3);
-            board.setLayer(camello3,altura + 1);
-            
-            
-            
-            altura = 1;
-            CamelView camello4 = new CamelView(new Camel(CamelColor.RED,altura, 1));
-            board.add(camello4);
-            board.setLayer(camello4,altura + 1);
-            
-            
-            altura = 2;
-            CamelView camello5 = new CamelView(new Camel(CamelColor.BLUE, altura, 1));
-            board.add(camello5);
-            board.setLayer(camello5,altura + 1);
-            */
-            
-            
-        }
-        else {
-        	
-			altura = 0;
-			CamelView camello3 = new CamelView(new Camel(CamelColor.WHITE,altura, 9));
-			board.add(camello3);
-			board.setLayer(camello3,altura + 1);
-            
-			 altura = 1;
-			 CamelView camello4 = new CamelView(new Camel(CamelColor.RED,altura, 9));
-			 board.add(camello4);
-			 board.setLayer(camello4,altura + 1);
-			 
-			 
-			 altura = 2;
-			 CamelView camello5 = new CamelView(new Camel(CamelColor.BLUE, altura, 9));
-			 board.add(camello5);
-			 board.setLayer(camello5,altura + 1);
-        }
-        	
+    	
+    	for(Camel c: camellos) {
+    		if (c.isInCurrentPage(currentPage)) {
+    			CamelView camelView = new CamelView(c);
+    			board.add(camelView);
+    			board.setLayer(camelView, c.getAltura() + 1);
+    		}
+    	}
     }
 
 }

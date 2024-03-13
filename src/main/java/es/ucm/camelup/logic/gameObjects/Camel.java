@@ -1,7 +1,7 @@
 package es.ucm.camelup.logic.gameObjects;
 
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-
+import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
 public class Camel {
     /**
      * Clase que representa el camello
@@ -25,7 +25,9 @@ public class Camel {
         this.altura = altura;
     }
 
-    
+    public boolean isInCurrentPage(int currentPage) {
+    	return (this.position / 8) == currentPage;
+    }
     
     public void avanzar(int nCasillas) {
     	this.position += nCasillas;
@@ -42,6 +44,10 @@ public class Camel {
     
     public int getPosition() {
     	return this.position;
+    }
+    
+    public int getAltura() {
+    	return this.altura;
     }
     
     public void setPosition(int newPosition) {
