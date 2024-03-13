@@ -12,7 +12,7 @@ public class CamelManager {
      * directamente relacionadas con los camellos
      */
 
-	private Map<Integer, Deque<Camel>> camels;
+	private Map<Integer, Deque<Camel>> camels; // el primero de deque(first) es el de más abajo
 	private List<Camel> camelArray;
     
     public CamelManager() {
