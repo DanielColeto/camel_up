@@ -1,7 +1,7 @@
 package es.ucm.camelup.logic.gameObjects;
 
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
+import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 public class Camel {
     /**
      * Clase que representa el camello
@@ -26,7 +26,7 @@ public class Camel {
     }
 
     public boolean isInCurrentPage(int currentPage) {
-    	return (this.position / 8) == currentPage;
+    	return (this.position / NUM_CELLS_PAGE) == currentPage;
     }
     
     public void avanzar(int nCasillas) {

@@ -52,7 +52,7 @@ public class BoardView extends JPanel {
         //Tamaño de las celdas.
         //int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
         //Espacio que queda
-        int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * 8);
+        int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * NUM_CELLS_PAGE);
         //Hueco entre celdas
         int hueco = (adicional / 7) - 1;
 

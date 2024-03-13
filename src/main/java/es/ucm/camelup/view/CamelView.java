@@ -10,6 +10,7 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.properties.GameProperties;
 
 import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
+import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 
 
 public class CamelView extends JPanel {
@@ -18,7 +19,7 @@ public class CamelView extends JPanel {
 	public CamelView(Camel camello) {
 		this.camello = camello;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
-		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.position % 8 )* GameProperties.CELL_SIZE, 
+		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.position % NUM_CELLS_PAGE )* GameProperties.CELL_SIZE,
 				GameProperties.CELL_SIZE - camello.altura * 30, GameProperties.CELL_SIZE / 2, 
 				GameProperties.CELL_SIZE / 3 );
 	}
