@@ -1,5 +1,6 @@
 package es.ucm.camelup.logic;
 
+import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
@@ -22,5 +23,9 @@ public class Game {
     
     public int getCurrentStage() {
         return currentStage;
+    }
+
+    public Player getCurrPlayer() {
+        return playerManager.getCurrPlayer();
     }
 }
