@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.ArrayList;
 
-
+//f
 public class CamelManager {
     /**
      * Clase encargada de gestionar las operaciones

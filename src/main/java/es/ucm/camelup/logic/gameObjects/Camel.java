@@ -6,7 +6,7 @@ public class Camel {
     /**
      * Clase que representa el camello
      */
-
+	//f
     public CamelColor color;
     public int position;
     public int altura;
