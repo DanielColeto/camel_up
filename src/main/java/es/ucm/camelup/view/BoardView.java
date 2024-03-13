@@ -4,6 +4,7 @@ import javax.swing.*;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.properties.GameProperties;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -47,11 +48,11 @@ public class BoardView extends JPanel {
         // Fondo del JLayeredPane transparente
         board.setBackground(new Color(0, 0, 0, 0));
         //Dimension de la pantalla en la que se está ejecutando el programa
-        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+        //Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         //Tamaño de las celdas.
-        int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
+        //int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
         //Espacio que queda
-        int adicional = dim.width - (cellSize * 8);
+        int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * 8);
         //Hueco entre celdas
         int hueco = (adicional / 7) - 1;
 
@@ -59,7 +60,9 @@ public class BoardView extends JPanel {
             
             JPanel cell = new JPanel();
             cell.setBackground(Color.ORANGE);
-        	cell.setBounds(i* cellSize +  hueco * (i + 1) , cellSize ,cellSize, cellSize / 2);
+        	cell.setBounds(i* GameProperties.CELL_SIZE +  hueco * (i + 1) , GameProperties.CELL_SIZE 
+        			,GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
+        	
             //Se crea el label que indicará el número de la casilla.
         	JLabel label = new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1)));
         	//Se ajusta para que el Label esté abajo de la casilla y los camellos no tapen el número.
@@ -69,7 +72,7 @@ public class BoardView extends JPanel {
             cell.setBorder(BorderFactory.createLineBorder(Color.black));    
             //Se añade cada celda al JLayeredPane en la Default_Layer
             board.add(cell, JLayeredPane.DEFAULT_LAYER);
-            
+            board.setLayer(cell, 0);
 
         }
         //Pintar los camellos
@@ -120,25 +123,66 @@ public class BoardView extends JPanel {
     
     //Version prueba, falta desarrollarla .
     private void addCamels() {
-    	//Dimension de la pantalla en la que se está ejecutando el programa
-        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
-        //Tamaño de las celdas.
-        int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
-    	//Se añade el camello al JLayeredPane en Palette_Layer, que se superpone a lo anterior
-        //Hay que detallar que el fondo sea transparente, y su posición.
+    	
         
-        
+    	int altura;
         if(currentPage < NUM_PAGES - 1) {
-            CamelView camello = new CamelView(new Camel(CamelColor.GREEN));
-            camello.setBounds(cellSize / 2 - 20, cellSize, cellSize, cellSize * 4);
-            board.add(camello, JLayeredPane.PALETTE_LAYER);
+            /*De momento esta añadido el int de altura. En el futuro cuando recorramos la lista
+        	de camellos, pillamos la altura de cada camello y lo reemplazamos para setlayer, para el
+        	constructor no hace falta porque el camello ya está creado.
+        	*/
+        	altura = 0;
+        	CamelView camello1 = new CamelView(new Camel(CamelColor.GREEN, altura, 0));
+            board.add(camello1);
+            board.setLayer(camello1, altura + 1);
             
-            //Un nuevo camello para ver dos, aunque esto se cambiara en el futuro
-            CamelView camello2 = new CamelView(new Camel(CamelColor.PURPLE, 1));
-            camello2.setBounds(cellSize / 2 - 17, cellSize - 30, cellSize, cellSize * 4);
-            board.add(camello2, JLayeredPane.MODAL_LAYER);
+            
+            altura = 1;
+            CamelView camello2 = new CamelView(new Camel(CamelColor.PURPLE, altura, 0));
+            board.add(camello2);
+            board.setLayer(camello2,altura + 1);
+            
+            /*
+            altura = 0;
+            CamelView camello3 = new CamelView(new Camel(CamelColor.WHITE,altura, 1));
+            board.add(camello3);
+            board.setLayer(camello3,altura + 1);
+            
+            
+            
+            altura = 1;
+            CamelView camello4 = new CamelView(new Camel(CamelColor.RED,altura, 1));
+            board.add(camello4);
+            board.setLayer(camello4,altura + 1);
+            
+            
+            altura = 2;
+            CamelView camello5 = new CamelView(new Camel(CamelColor.BLUE, altura, 1));
+            board.add(camello5);
+            board.setLayer(camello5,altura + 1);
+            */
+            
+            
         }
-
+        else {
+        	
+			altura = 0;
+			CamelView camello3 = new CamelView(new Camel(CamelColor.WHITE,altura, 9));
+			board.add(camello3);
+			board.setLayer(camello3,altura + 1);
+            
+			 altura = 1;
+			 CamelView camello4 = new CamelView(new Camel(CamelColor.RED,altura, 9));
+			 board.add(camello4);
+			 board.setLayer(camello4,altura + 1);
+			 
+			 
+			 altura = 2;
+			 CamelView camello5 = new CamelView(new Camel(CamelColor.BLUE, altura, 9));
+			 board.add(camello5);
+			 board.setLayer(camello5,altura + 1);
+        }
+        	
     }
 
 }

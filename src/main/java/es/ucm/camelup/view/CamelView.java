@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.properties.GameProperties;
 
 import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
 
@@ -17,6 +18,9 @@ public class CamelView extends JPanel {
 	public CamelView(Camel camello) {
 		this.camello = camello;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
+		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.position % 9 )* GameProperties.CELL_SIZE, 
+				GameProperties.CELL_SIZE - camello.altura * 30, GameProperties.CELL_SIZE / 2, 
+				GameProperties.CELL_SIZE / 3 );
 	}
 	
     @Override

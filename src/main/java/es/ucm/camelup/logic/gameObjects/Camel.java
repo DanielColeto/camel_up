@@ -12,26 +12,21 @@ public class Camel {
     public int altura;
 
     public Camel(CamelColor color) {
-        this(color, 0);
-        
-        
+        this(color, 0, 0);  
     }
     
     public Camel(CamelColor color, int altura) {
-        
+        this(color, altura, 0);
+    }
+    
+    public Camel(CamelColor color, int altura, int posicion) {    
     	this.color = color;
-        this.position = 0;
+        this.position = posicion;
         this.altura = altura;
-        
-        
     }
-    /*
-    public String getImagePath() {
-    	if (altura > 0) {
-    		
-    	}
-    }
-    */
+
+    
+    
     public void avanzar(int nCasillas) {
     	this.position += nCasillas;
     }
