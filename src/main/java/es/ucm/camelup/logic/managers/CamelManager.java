@@ -50,8 +50,10 @@ public class CamelManager {
 	 * @param camel - el camello que se añade
 	 */
 	public void addCamel(Camel camel) {
+		// Añadimos al array
 		camelArray.add(camel);
 
+		// Añadimos al map
 		if (!camels.containsKey(camel.getPosition()) || camels.get(camel.getPosition()).isEmpty()) {
 			// No hay ninguno en esa posición
 			Deque<Camel> stacked = new ArrayDeque<>();
@@ -73,22 +75,34 @@ public class CamelManager {
     public void moveCamel(Camel camel, int newPosition) {
 		// Marcador de movimiento
 		camel.setHasMoved(true);
+		// el origen, la pila en la posición del camello
 		Deque<Camel> from = camels.get(camel.getPosition());
+		// sacamos la pila de camellos que se moverá
+		// (el camello seleccionado y los que estan encima)
 		Deque<Camel> moveStack = new ArrayDeque<>();
 		detachCamels(from, camel, moveStack, newPosition);
 
+		// el destino
 		Deque<Camel> to = camels.get(newPosition);
 		if (!camels.containsKey(newPosition) || to.isEmpty()) {
-			// No hay nadie en esa posición
+			// No hay nadie en esa posición, le asginamos la pila moveStack
 			camels.put(newPosition, moveStack);
 		} else {
-			// Añadimos al stack existente
+			// Añadimos elementos de moveStack al final del stack existente
 			to.addAll(moveStack);
 		}
 	}
 
 	/**
 	 * Saca de la pila from una pila de camellos formada por el limite y los que estan por encima de este
+	 * Ejemplo:
+	 * 			1 (last)
+	 * 			2
+	 * from =	3 (first)
+	 * limit = 2
+	 * to = vacio
+	 * 							 1 (last)
+	 * result -> from = 3, to =  2 (first)
 	 * @param from de donde se mueven
 	 * @param limit camello que será el último en dejar from, empezando desde el último elemento
 	 * @param to adonde se moverán los camellos
