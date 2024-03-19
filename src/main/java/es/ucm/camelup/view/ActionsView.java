@@ -1,5 +1,7 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.Game;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -11,21 +13,39 @@ public class ActionsView extends JPanel {
     /**
      * Representa la vista encargada de mostrar las acciones
      */
-
-    public ActionsView() {
-    	super(new BorderLayout());
-    	this.
+	Game game;
+	GameView gameView;
+	PlayerView playerView;
+    public ActionsView(Game game, GameView gameView) {
+		this.game = game;
+		this.gameView = gameView;
         init();
     }
+
+	public void repaintView() {
+		// Repinta el tablero
+		// vacio
+		repaintPlayer();
+	}
     private void init() {
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setBackground(new Color(250,235,190));
+		initPlayerView();
         crearTirarDadoBtn();
         crearApostarRondaBtn();
         crearApostarPartidaBtn();
-        
     }
+
+	private void initPlayerView() {
+		this.playerView = new PlayerView();
+		this.add(playerView);
+		repaintPlayer();
+	}
+
+	public void repaintPlayer() {
+		playerView.setPlayerAndPaint(game.getCurrPlayer());
+	}
     
     public void crearTirarDadoBtn() {
     	Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
@@ -37,11 +57,11 @@ public class ActionsView extends JPanel {
     	
     	quitarFondoBtn(tirarDadoBtn);
     	
-    	tirarDadoBtn.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-               
-            }
-        });
+		tirarDadoBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				gameView.repaintViews();
+			}
+		});
         this.add(tirarDadoBtn);
     }
     public void crearApostarRondaBtn() {

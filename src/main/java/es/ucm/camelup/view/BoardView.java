@@ -22,12 +22,14 @@ public class BoardView extends JPanel {
     JButton moveLeftBtn;
     JButton moveRightBtn;
     Game game;
+    GameView gameView;
     /**
      * Representa la vista del tablero
      */
-    public BoardView(Game game) {
+    public BoardView(Game game, GameView gameView) {
         super(new BorderLayout());
         this.game = game;
+        this.gameView = gameView;
         init();
     }
 
@@ -42,6 +44,12 @@ public class BoardView extends JPanel {
         this.board = new JLayeredPane();
         this.add(board);
         
+    }
+
+    public void repaintView() {
+        // Repinta el tablero actualizado según su estado
+        displayCells();
+        validateButtons();
     }
 
     private void displayCells() {

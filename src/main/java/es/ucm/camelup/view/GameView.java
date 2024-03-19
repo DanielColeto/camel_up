@@ -10,6 +10,9 @@ public class GameView extends JPanel {
      * Representa la vista del juego
      */
     private Game game;
+    private BoardView boardView;
+    private ActionsView actionsView;
+    private ToolbarView toolbarView;
 
     public GameView(Integer nPlayers) {
         super(new BorderLayout());
@@ -24,14 +27,24 @@ public class GameView extends JPanel {
     }
 
     private void addBoard() {
-        this.add(new BoardView(game), BorderLayout.CENTER);
+        this.boardView = new BoardView(game, this);
+        this.add(boardView, BorderLayout.CENTER);
     }
 
     private void addMenuBar() {
-        this.add(new ToolbarView(), BorderLayout.NORTH);
+        this.toolbarView = new ToolbarView(this);
+        this.add(toolbarView, BorderLayout.NORTH);
     }
 
     private void addActionsPane() {
-        this.add(new ActionsView(), BorderLayout.SOUTH);
+        this.actionsView = new ActionsView(game, this);
+        this.add(actionsView, BorderLayout.SOUTH);
+    }
+
+    public void repaintViews() {
+        // Actualizar las vistas conforme el estado actual
+        boardView.repaintView();
+        actionsView.repaintView();
+        toolbarView.repaintView();
     }
 }

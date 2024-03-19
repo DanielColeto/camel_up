@@ -11,9 +11,15 @@ public class ToolbarView extends JPanel {
     /**
      * Represental la vista del menu superior
      */
-    public ToolbarView() {
+    GameView gameView;
+    public ToolbarView(GameView gameView) {
         super(new FlowLayout(FlowLayout.LEFT));
+        this.gameView = gameView;
         init();
+    }
+    public void repaintView() {
+        // Repinta el tablero
+        // vacio
     }
 
     private void init() {
