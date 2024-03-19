@@ -168,7 +168,7 @@ public class CamelManager {
         // Calcular la nueva posición del camello
         int newPosition = selectedCamel.getPosition() + steps;
 
-        // Mover el camello utilizando el CamelManager
+       //mover el camello
         moveCamel(selectedCamel, newPosition);
     }
 }
