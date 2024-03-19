@@ -1,18 +1,28 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.Game;
+
 import javax.swing.*;
 import java.awt.*;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 public class ActionsView extends JPanel {
     /**
      * Representa la vista encargada de mostrar las acciones
      */
-
-    public ActionsView() {
+	Game game;
+	GameView gameView;
+    public ActionsView(Game game, GameView gameView) {
+		this.game = game;
+		this.gameView = gameView;
         init();
     }
+
+	public void repaintView() {
+		// Repinta el tablero
+		// vacio
+	}
     private void init() {
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
@@ -34,6 +44,11 @@ public class ActionsView extends JPanel {
     	tirarDadoBtn.setContentAreaFilled(false); 
     	tirarDadoBtn.setFocusPainted(false); 
     	tirarDadoBtn.setOpaque(false);
+		tirarDadoBtn.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				gameView.repaintViews();
+			}
+		});
         this.add(tirarDadoBtn);
     }
     public void crearApostarRondaBtn() {
