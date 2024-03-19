@@ -9,6 +9,7 @@ import es.ucm.camelup.logic.managers.PlayerManager;
 import java.util.Deque;
 import java.util.Map;
 
+
 public class Game {
     /**
      * Clase que representa el Juego
@@ -36,4 +37,6 @@ public class Game {
     public Map<Integer, Deque<Camel>> getCamels() {
         return camelManager.getCamels();
     }
+    
+
 }

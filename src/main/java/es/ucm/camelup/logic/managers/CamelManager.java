@@ -138,5 +138,38 @@ public class CamelManager {
             cam.setHasMoved(false);
         }
     }
+    
+    // selecciona del array de camellos todos los que tienen el valor hasMOved a false y los introduce en un nuevo array que contiene los camellos que aun no se han movido
+    public List<Camel> getUnmovedCamels() {
+        List<Camel> unmovedCamels = new ArrayList<>();
+        for (Camel camel : camelArray) {
+            if (!camel.getHasMoved()) {
+                unmovedCamels.add(camel);
+            }
+        }
+        return unmovedCamels;
+    }
+    //de la lista de los camellos que aun no se han movido selecciona uno aleatorio
+    public Camel selectRandomUnmovedCamel() {
+        List<Camel> unmovedCamels = getUnmovedCamels();
+        if (!unmovedCamels.isEmpty()) {
+            Random random = new Random();
+            int randomIndex = random.nextInt(unmovedCamels.size());
+            return unmovedCamels.get(randomIndex);
+        }
+        return null; // No hay camellos disponibles para mover
+    }
+    //tira el dado y mueve al camello que se ha introducido
+    public void tirarDado(Camel selectedCamel) {
+    	 // Generar un número aleatorio entre 1 y 3 para determinar la cantidad de casillas a mover
+        Random random = new Random();
+        int steps = random.nextInt(3) + 1;
+
+        // Calcular la nueva posición del camello
+        int newPosition = selectedCamel.getPosition() + steps;
+
+        // Mover el camello utilizando el CamelManager
+        moveCamel(selectedCamel, newPosition);
+    }
 }
 
