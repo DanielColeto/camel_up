@@ -17,6 +17,6 @@ public class PlayerView extends JPanel {
         this.add(playerAlias);
     }
     public void setPlayerAndPaint(Player player) {
-        playerAlias.setText(player.getAlias());
+        playerAlias.setText(player.getAlias() + ": " + player.getMoney() + " $");
     }
 }
