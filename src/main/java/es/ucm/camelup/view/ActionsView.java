@@ -2,8 +2,10 @@ package es.ucm.camelup.view;
 
 import javax.swing.*;
 import java.awt.*;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.net.URI;
 
 public class ActionsView extends JPanel {
     /**
@@ -11,6 +13,8 @@ public class ActionsView extends JPanel {
      */
 
     public ActionsView() {
+    	super(new BorderLayout());
+    	this.
         init();
     }
     private void init() {
@@ -27,13 +31,17 @@ public class ActionsView extends JPanel {
     	Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
     	JButton tirarDadoBtn = new JButton("Tirar dado",icono);
     	
-    	tirarDadoBtn.setHorizontalTextPosition(JLabel.CENTER);
+    	tirarDadoBtn.setHorizontalTextPosition(JLabel.LEFT);
     	tirarDadoBtn.setVerticalTextPosition(JLabel.CENTER);
+    	tirarDadoBtn.setLocation(550, 380);
     	
-    	tirarDadoBtn.setBorderPainted(false); 
-    	tirarDadoBtn.setContentAreaFilled(false); 
-    	tirarDadoBtn.setFocusPainted(false); 
-    	tirarDadoBtn.setOpaque(false);
+    	quitarFondoBtn(tirarDadoBtn);
+    	
+    	tirarDadoBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+               
+            }
+        });
         this.add(tirarDadoBtn);
     }
     public void crearApostarRondaBtn() {
@@ -41,10 +49,8 @@ public class ActionsView extends JPanel {
     	apostarRondaBtn.setHorizontalTextPosition(JLabel.CENTER);
     	apostarRondaBtn.setVerticalTextPosition(JLabel.CENTER);
     	
-    	apostarRondaBtn.setBorderPainted(false); 
-    	apostarRondaBtn.setContentAreaFilled(false); 
-    	apostarRondaBtn.setFocusPainted(false); 
-    	apostarRondaBtn.setOpaque(false);
+    	quitarFondoBtn(apostarRondaBtn);
+    	
         this.add(apostarRondaBtn);
     }
     public void crearApostarPartidaBtn() {
@@ -52,10 +58,15 @@ public class ActionsView extends JPanel {
     	apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
     	
-    	apostarPartida.setBorderPainted(false); 
-    	apostarPartida.setContentAreaFilled(false); 
-    	apostarPartida.setFocusPainted(false); 
-    	apostarPartida.setOpaque(false);
+    	quitarFondoBtn(apostarPartida);
+    	
         this.add(apostarPartida);
+    }
+    
+    private void quitarFondoBtn(JButton btn) {
+    	btn.setBorderPainted(false); 
+    	btn.setContentAreaFilled(false); 
+    	btn.setFocusPainted(false); 
+    	btn.setOpaque(false);
     }
 }
