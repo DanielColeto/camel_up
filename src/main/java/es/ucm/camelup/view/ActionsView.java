@@ -13,6 +13,7 @@ public class ActionsView extends JPanel {
      */
 	Game game;
 	GameView gameView;
+	PlayerView playerView;
     public ActionsView(Game game, GameView gameView) {
 		this.game = game;
 		this.gameView = gameView;
