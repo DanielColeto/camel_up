@@ -18,4 +18,5 @@ public class Player {
     public Integer getMoney() {
         return money;
     }
+    public String getAlias() {return alias;}
 }

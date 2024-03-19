@@ -22,16 +22,27 @@ public class ActionsView extends JPanel {
 	public void repaintView() {
 		// Repinta el tablero
 		// vacio
+		repaintPlayer();
 	}
     private void init() {
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
         this.setBackground(new Color(250,235,190));
+		initPlayerView();
         crearTirarDadoBtn();
         crearApostarRondaBtn();
         crearApostarPartidaBtn();
-        
     }
+
+	private void initPlayerView() {
+		this.playerView = new PlayerView();
+		this.add(playerView);
+		repaintPlayer();
+	}
+
+	public void repaintPlayer() {
+		playerView.setPlayerAndPaint(game.getCurrPlayer());
+	}
     
     public void crearTirarDadoBtn() {
     	Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
