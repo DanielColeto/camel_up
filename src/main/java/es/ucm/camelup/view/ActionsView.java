@@ -17,6 +17,7 @@ public class ActionsView extends JPanel {
 	GameView gameView;
 	PlayerView playerView;
     public ActionsView(Game game, GameView gameView) {
+    	super(new BorderLayout());
 		this.game = game;
 		this.gameView = gameView;
         init();
@@ -28,18 +29,17 @@ public class ActionsView extends JPanel {
 		repaintPlayer();
 	}
     private void init() {
+    	
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
-        this.setBackground(new Color(250,235,190));
-		initPlayerView();
-        crearTirarDadoBtn();
-        crearApostarRondaBtn();
-        crearApostarPartidaBtn();
+		//initPlayerView();
+		anadirBotones();
+		this.add(new JPanel(),BorderLayout.CENTER);
     }
 
 	private void initPlayerView() {
 		this.playerView = new PlayerView();
-		this.add(playerView);
+		this.add(playerView, BorderLayout.CENTER);
 		repaintPlayer();
 	}
 
@@ -47,13 +47,21 @@ public class ActionsView extends JPanel {
 		playerView.setPlayerAndPaint(game.getCurrPlayer());
 	}
     
-    public void crearTirarDadoBtn() {
+	public void anadirBotones() {
+		JPanel acciones = new JPanel(new GridLayout(3,1));
+		acciones.add(crearTirarDadoBtn());
+		acciones.add(crearApostarRondaBtn());
+		acciones.add(crearApostarPartidaBtn());
+		acciones.setBackground(new Color(250,235,190));
+		acciones.setPreferredSize(new Dimension(400, 0));
+		this.add(acciones,BorderLayout.WEST);	
+	}
+	
+    private JButton crearTirarDadoBtn() {
     	Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
-    	JButton tirarDadoBtn = new JButton("Tirar dado",icono);
+    	JButton tirarDadoBtn = new JButton(icono);
     	
-    	tirarDadoBtn.setHorizontalTextPosition(JLabel.LEFT);
-    	tirarDadoBtn.setVerticalTextPosition(JLabel.CENTER);
-    	tirarDadoBtn.setLocation(550, 380);
+    	tirarDadoBtn.setToolTipText("Tirar dado");
     	
     	quitarFondoBtn(tirarDadoBtn);
     	
@@ -62,25 +70,24 @@ public class ActionsView extends JPanel {
 				gameView.repaintViews();
 			}
 		});
-        this.add(tirarDadoBtn);
+        return tirarDadoBtn;
     }
-    public void crearApostarRondaBtn() {
+    
+    public JButton crearApostarRondaBtn() {
     	JButton apostarRondaBtn = new JButton("Apostar por ronda");
-    	apostarRondaBtn.setHorizontalTextPosition(JLabel.CENTER);
-    	apostarRondaBtn.setVerticalTextPosition(JLabel.CENTER);
     	
     	quitarFondoBtn(apostarRondaBtn);
     	
-        this.add(apostarRondaBtn);
+        return apostarRondaBtn;
     }
-    public void crearApostarPartidaBtn() {
+    public JButton crearApostarPartidaBtn() {
     	JButton apostarPartida = new JButton("Tirar dado");
     	apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
     	
     	quitarFondoBtn(apostarPartida);
     	
-        this.add(apostarPartida);
+        return apostarPartida;
     }
     
     private void quitarFondoBtn(JButton btn) {
