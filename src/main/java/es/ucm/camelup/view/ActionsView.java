@@ -6,8 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
-import java.net.URI;
 
 public class ActionsView extends JPanel {
     /**
@@ -32,9 +30,8 @@ public class ActionsView extends JPanel {
     	
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
-		//initPlayerView();
+		initPlayerView();
 		anadirBotones();
-		this.add(new JPanel(),BorderLayout.CENTER);
     }
 
 	private void initPlayerView() {
