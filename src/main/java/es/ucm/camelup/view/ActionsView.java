@@ -67,6 +67,7 @@ public class ActionsView extends JPanel {
     	
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				game.rollDice();
 				gameView.repaintViews();
 			}
 		});
