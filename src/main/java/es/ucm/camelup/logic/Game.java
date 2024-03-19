@@ -37,6 +37,10 @@ public class Game {
     public Map<Integer, Deque<Camel>> getCamels() {
         return camelManager.getCamels();
     }
-    
 
+    public void rollDice() {
+        // Logica de tirar dado
+        camelManager.tirarDado();
+        playerManager.nextPlayer();
+    }
 }

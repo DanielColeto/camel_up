@@ -160,16 +160,23 @@ public class CamelManager {
         return null; // No hay camellos disponibles para mover
     }
     //tira el dado y mueve al camello que se ha introducido
-    public void tirarDado(Camel selectedCamel) {
+    public void tirarDado() {
     	 // Generar un número aleatorio entre 1 y 3 para determinar la cantidad de casillas a mover
-        Random random = new Random();
-        int steps = random.nextInt(3) + 1;
+        Camel selectedCamel = selectRandomUnmovedCamel();
+		if (selectedCamel != null) {
+			Random random = new Random();
+			int steps = random.nextInt(3) + 1;
 
-        // Calcular la nueva posición del camello
-        int newPosition = selectedCamel.getPosition() + steps;
+			// Calcular la nueva posición del camello
+			int newPosition = selectedCamel.getPosition() + steps;
 
-       //mover el camello
-        moveCamel(selectedCamel, newPosition);
+			//mover el camello
+			moveCamel(selectedCamel, newPosition);
+			if (getCamelsRemainingToMove() == 0) {
+				// fin de etapa
+				resetHasMoved();
+			}
+		}
     }
 }
 
