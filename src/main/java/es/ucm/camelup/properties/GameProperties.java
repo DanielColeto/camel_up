@@ -1,6 +1,6 @@
 package es.ucm.camelup.properties;
 
-import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.awt.*;
 
@@ -17,10 +17,15 @@ public class GameProperties {
     public static final Integer NUM_CELLS_PAGE = 8;
     public static final Integer NUM_PAGES = 2;
     // CAMELS
-    public static int TOTAL_CAMELLOS = 5;
+    public static final CamelColor[] DEFAULT_CAMELS =
+            {CamelColor.GREEN, CamelColor.PURPLE, CamelColor.WHITE, CamelColor.RED, CamelColor.BLUE};
     public static final String CAMEL_IMAGES_FOLDER = "./imagenes/imagenes_camellos/";
     
     public static final Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
     //Tamaño de las celdas.
     public static final int CELL_SIZE = (dim.width / NUM_CELLS_PAGE) - 5;
+
+    // DADO
+    public static final int MAX_STEPS = 3;
+    public static final int MIN_STEPS = 1;
 }

@@ -5,6 +5,8 @@ import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.util.*;
 
+import static es.ucm.camelup.properties.GameProperties.*;
+
 //f
 public class CamelManager {
     /**
@@ -14,22 +16,23 @@ public class CamelManager {
 
 	private Map<Integer, Deque<Camel>> camels; // el primero de deque(first) es el de más abajo
 	private List<Camel> camelArray;
+
+	private Random random;
     
     public CamelManager() {
     	this.camelArray = new LinkedList<>();
 		this.camels = new HashMap<>();
+		this.random = new Random();
 		initialFill();
     }
 
 	/**
-	 * Relleno inicial fixme tiene que ser random
+	 * Relleno inicial (aleatorio)
 	 */
 	public void initialFill() {
-		addCamel(new Camel(CamelColor.GREEN,0));
-		addCamel(new Camel(CamelColor.PURPLE, 0));
-		addCamel(new Camel(CamelColor.WHITE,4));
-		addCamel(new Camel(CamelColor.RED,4));
-		addCamel(new Camel(CamelColor.BLUE, 15));
+		for (CamelColor col: DEFAULT_CAMELS) {
+			addCamel(new Camel(col, getRandomSteps()));
+		}
 	}
 
 	protected void clearCamels() {
@@ -159,16 +162,15 @@ public class CamelManager {
         }
         return null; // No hay camellos disponibles para mover
     }
-    //tira el dado y mueve al camello que se ha introducido
+
+	/**
+	 * 	Tira dado
+	 */
     public void tirarDado() {
-    	 // Generar un número aleatorio entre 1 y 3 para determinar la cantidad de casillas a mover
         Camel selectedCamel = selectRandomUnmovedCamel();
 		if (selectedCamel != null) {
-			Random random = new Random();
-			int steps = random.nextInt(3) + 1;
-
 			// Calcular la nueva posición del camello
-			int newPosition = selectedCamel.getPosition() + steps;
+			int newPosition = selectedCamel.getPosition() + getRandomSteps();
 
 			//mover el camello
 			moveCamel(selectedCamel, newPosition);
@@ -178,5 +180,12 @@ public class CamelManager {
 			}
 		}
     }
+
+	/**
+	 * @return numero de pasos que se moverá el camello(aleatorio)
+	 */
+	public Integer getRandomSteps() {
+		return random.nextInt(MAX_STEPS) + MIN_STEPS;
+	}
 }
 
