@@ -1,6 +1,7 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import javax.swing.*;
 import java.awt.*;
@@ -79,10 +80,18 @@ public class ActionsView extends JPanel {
         return apostarRondaBtn;
     }
     public JButton crearApostarPartidaBtn() {
-    	JButton apostarPartida = new JButton("Apostar partida");
-    	apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
+		Icon icono = new ImageIcon("./imagenes/iconos/apostar_partida.png");
+		JButton apostarPartida = new JButton(icono);
+		apostarPartida.setToolTipText("Apostar partida");
+
+		apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
-    	
+		apostarPartida.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				game.placeGameBet(CamelColor.BLUE);
+				gameView.repaintViews();
+			}
+		});
     	quitarFondoBtn(apostarPartida);
     	
         return apostarPartida;

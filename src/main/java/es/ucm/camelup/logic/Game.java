@@ -2,6 +2,7 @@ package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
@@ -42,6 +43,14 @@ public class Game {
         // Logica de tirar dado
         camelManager.tirarDado();
         playerManager.rollMoney();
+        playerManager.nextPlayer();
+    }
+
+    /**
+     * Apostar partida
+     */
+    public void placeGameBet(CamelColor color) {
+        betManager.placeGameBet(color);
         playerManager.nextPlayer();
     }
 }
