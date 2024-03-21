@@ -79,7 +79,7 @@ public class ActionsView extends JPanel {
         return apostarRondaBtn;
     }
     public JButton crearApostarPartidaBtn() {
-    	JButton apostarPartida = new JButton("Tirar dado");
+    	JButton apostarPartida = new JButton("Apostar partida");
     	apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
     	

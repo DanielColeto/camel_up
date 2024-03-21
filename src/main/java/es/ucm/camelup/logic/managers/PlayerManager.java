@@ -41,4 +41,10 @@ public class PlayerManager {
     public void nextPlayer() {
         curentPlayer = (curentPlayer + 1) % players.size();
     }
+    
+    //Añade la moneda que recibes al tirar el dado(NO SE DONDE QUEDA MEJOR PONER LA FUNCION)
+    public void rollMoney() {
+    	players.get(curentPlayer).addMoney(1);
+    	//CAMBIAR EL 1 POR CONSTANTE (NO SE DONDE QUEDA MEJOR PONER LA CONSTANTE)
+    }
 }

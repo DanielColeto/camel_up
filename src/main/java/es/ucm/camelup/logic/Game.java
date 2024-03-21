@@ -41,6 +41,7 @@ public class Game {
     public void rollDice() {
         // Logica de tirar dado
         camelManager.tirarDado();
+        playerManager.rollMoney();
         playerManager.nextPlayer();
     }
 }
