@@ -1,0 +1,99 @@
+package es.ucm.camelup.logic.gameObjects.structures;
+
+import es.ucm.camelup.logic.gameObjects.Camel;
+
+import java.util.*;
+
+public class CamelsContainer {
+    private int numUnmovedCamels;
+    private Map<Integer, CamelStack> camels;
+
+    private Random random;
+
+    public CamelsContainer() {
+        this.camels = new HashMap<>();
+        this.random = new Random();
+        this.numUnmovedCamels = 0;
+    }
+
+    public Map<Integer, CamelStack> getCamels() {
+        return camels;
+    }
+
+    public int getNumUnmovedCamels() {
+        return numUnmovedCamels;
+    }
+
+    /**
+     * Añade el camello al juego teniendo el cuenta el apilamiento
+     * @param camel - el camello que se añade
+     */
+    public void addCamel(Camel camel) {
+        // Añadimos al map
+        if (!camels.containsKey(camel.getPosition()) || camels.get(camel.getPosition()).isEmpty()) {
+            // No hay ninguno en esa posición
+            camels.put(camel.getPosition(), new CamelStack(camel));
+        } else {
+            // Ya hay algunos en esa posición - añadimos al final
+            camels.get(camel.getPosition()).addLast(camel);
+        }
+        this.numUnmovedCamels++;
+    }
+
+    //de la lista de los camellos que aun no se han movido selecciona uno aleatorio
+    public Camel selectRandomUnmovedCamel() {
+        List<Camel> unmovedCamels = getUnmovedCamels();
+        if (!unmovedCamels.isEmpty()) {
+            int randomIndex = random.nextInt(unmovedCamels.size());
+            return unmovedCamels.get(randomIndex);
+        }
+        return null; // No hay camellos disponibles para mover
+    }
+
+    /**
+     * Mueve el camello a la posición indicada,
+     * aplicando la física de apilamientos
+     * @param camel - el camello que se moverá
+     * @param newPosition - la nueva posición del camello
+     */
+    public void moveCamel(Camel camel, int newPosition) {
+        // Marcador de movimiento
+        camel.setHasMoved(true);
+        // el origen, la pila en la posición del camello
+        CamelStack from = camels.get(camel.getPosition());
+        // sacamos la pila de camellos que se moverá
+        // (el camello seleccionado y los que estan encima)
+        CamelStack moveStack = from.detachCamels(camel, newPosition);
+
+        // el destino
+        CamelStack to = camels.get(newPosition);
+        if (!camels.containsKey(newPosition) || to.isEmpty()) {
+            // No hay nadie en esa posición, le asginamos la pila moveStack
+            camels.put(newPosition, moveStack);
+        } else {
+            // Añadimos elementos de moveStack al final del stack existente
+            to.addAll(moveStack);
+        }
+
+        numUnmovedCamels--;
+
+        if (numUnmovedCamels == 0) {
+            resetHasMoved();
+        }
+    }
+    private void resetHasMoved() {
+        for (CamelStack stack: camels.values()) {
+            stack.resetHasMoved();
+        }
+    }
+
+    private List<Camel> getUnmovedCamels() {
+        List<Camel> unmoved = new ArrayList<>();
+        for (CamelStack stack: camels.values()) {
+            unmoved.addAll(stack.getUnmovedCamels());
+        }
+
+        return unmoved;
+    }
+
+}
