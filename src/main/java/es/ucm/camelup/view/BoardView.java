@@ -2,13 +2,13 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Deque;
 import java.util.Map;
 
 import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
@@ -137,21 +137,25 @@ public class BoardView extends JPanel {
      * teniendo en cuenta el efecto de apilar
      */
     private void addCamels() {
-        Map<Integer, Deque<Camel>> camellos = game.getCamels();
+        Map<Integer, CamelStack> camellos = game.getCamels();
 
-        for (Map.Entry<Integer, Deque<Camel>> entry : camellos.entrySet()) {
+        for (Map.Entry<Integer, CamelStack> entry : camellos.entrySet()) {
             if (isInCurrentPage(entry.getKey())) {
                 // si la posición está en la parte mostrada
-                int height = 0;
-                // Recorriendo la pila de base a cúspide
-                for (Camel c: entry.getValue()) {
-                    CamelView camelView = new CamelView(c, height);
-                    board.add(camelView);
-                    board.setLayer(camelView, height + 1);
-                    height++;
-                }
+                paintCamelStack(entry.getValue());
     		}
     	}
+    }
+
+    private void paintCamelStack(CamelStack stack) {
+        int height = 0;
+        // Recorriendo la pila de base a cúspide
+        for (Camel c: stack) {
+            CamelView camelView = new CamelView(c, height);
+            board.add(camelView);
+            board.setLayer(camelView, height + 1);
+            height++;
+        }
     }
 
     private boolean isInCurrentPage(int position) {

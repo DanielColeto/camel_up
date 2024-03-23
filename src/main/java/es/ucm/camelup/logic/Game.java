@@ -1,13 +1,12 @@
 package es.ucm.camelup.logic;
 
-import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 
-import java.util.Deque;
 import java.util.Map;
 
 
@@ -35,7 +34,7 @@ public class Game {
         return playerManager.getCurrPlayer();
     }
 
-    public Map<Integer, Deque<Camel>> getCamels() {
+    public Map<Integer, CamelStack> getCamels() {
         return camelManager.getCamels();
     }
 
