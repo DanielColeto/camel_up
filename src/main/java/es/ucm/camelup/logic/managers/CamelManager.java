@@ -4,6 +4,7 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.gameObjects.structures.CamelsContainer;
+import es.ucm.camelup.logic.observers.StageObserver;
 
 import java.util.*;
 
@@ -17,12 +18,14 @@ public class CamelManager {
      */
 	private CamelsContainer camelsContainer;
 	private Random random;
-    
-    public CamelManager() {
-    	this.camelsContainer = new CamelsContainer();
+	private StageObserver stageObserver;
+
+	public CamelManager(StageObserver stageObserver) {
+		this.stageObserver = stageObserver;
+		this.camelsContainer = new CamelsContainer();
 		this.random = new Random();
 		initialFill();
-    }
+	}
 
 	/**
 	 * Relleno inicial (aleatorio)
@@ -58,6 +61,10 @@ public class CamelManager {
 
 			//mover el camello
 			camelsContainer.moveCamel(selectedCamel, newPosition);
+
+			if (camelsContainer.getNumUnmovedCamels() == 0) {
+				stageObserver.nextStage();
+			}
 		}
     }
 }

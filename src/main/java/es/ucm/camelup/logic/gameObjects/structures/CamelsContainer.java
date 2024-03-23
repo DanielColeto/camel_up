@@ -5,6 +5,7 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import java.util.*;
 
 public class CamelsContainer {
+    private int camelsCount;
     private int numUnmovedCamels;
     private Map<Integer, CamelStack> camels;
 
@@ -14,6 +15,7 @@ public class CamelsContainer {
         this.camels = new HashMap<>();
         this.random = new Random();
         this.numUnmovedCamels = 0;
+        this.camelsCount = 0;
     }
 
     public Map<Integer, CamelStack> getCamels() {
@@ -38,6 +40,7 @@ public class CamelsContainer {
             camels.get(camel.getPosition()).addLast(camel);
         }
         this.numUnmovedCamels++;
+        this.camelsCount++;
     }
 
     //de la lista de los camellos que aun no se han movido selecciona uno aleatorio
@@ -78,6 +81,7 @@ public class CamelsContainer {
         numUnmovedCamels--;
 
         if (numUnmovedCamels == 0) {
+            numUnmovedCamels = camelsCount;
             resetHasMoved();
         }
     }
