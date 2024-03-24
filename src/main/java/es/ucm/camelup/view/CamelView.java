@@ -24,6 +24,17 @@ public class CamelView extends JPanel {
 				GameProperties.CELL_SIZE / 3 );
 	}
 	
+	public CamelView(Camel camello, int altura, boolean winner) {
+		this.camello = camello;
+		this.altura = altura;
+		int boolValue = winner ? 1 : 0;
+		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
+		setBounds(100, 200 - (100 * boolValue) , GameProperties.CELL_SIZE / 2,
+				GameProperties.CELL_SIZE / 3 );
+	}
+	
+	
+	
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);

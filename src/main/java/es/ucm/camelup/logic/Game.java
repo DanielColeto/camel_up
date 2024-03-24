@@ -7,6 +7,7 @@ import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.observers.StageObserver;
+import es.ucm.camelup.view.GameView;
 
 import java.util.Map;
 
@@ -20,9 +21,9 @@ public class Game {
     private PlayerManager playerManager;
     private BetManager betManager;
 
-    public Game(Integer playerCount) {
+    public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
-        this.camelManager = new CamelManager(new StageObserver(this));
+        this.camelManager = new CamelManager(new StageObserver(this), gameView);
         this.betManager = new BetManager(camelManager, playerManager);
         currentStage = 1;
     }

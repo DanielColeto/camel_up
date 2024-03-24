@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.view.EndView;
 
 import java.util.*;
 
@@ -8,7 +9,8 @@ public class CamelsContainer {
     private int camelsCount;
     private int numUnmovedCamels;
     private Map<Integer, CamelStack> camels;
-
+    
+    
     private Random random;
 
     public CamelsContainer() {
@@ -99,5 +101,21 @@ public class CamelsContainer {
 
         return unmoved;
     }
+    
+    public Camel getWinner(int position) {
+    	return camels.get(position).getLast();
+    }
 
+    public Camel getLoser() {
+    	Camel min = null;
+    	for(CamelStack stack: camels.values()) {
+    		if(!stack.isEmpty()) {
+    			Integer posActual = stack.getFirst().getPosition();
+    			if(min == null || posActual < min.getPosition()) {
+    				min = stack.getFirst();
+    			}	
+    		}
+    	}
+    	return min;
+    }
 }
