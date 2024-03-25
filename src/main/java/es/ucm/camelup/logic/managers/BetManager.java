@@ -27,11 +27,11 @@ public class BetManager {
     /**
      * Apuesta por partida
      */
-    public void placeGameBet(CamelColor color) {
+    public boolean placeGameBet(CamelColor color) {
         Player player = playerManager.getCurrPlayer();
         if (gameBets.containsKey(color)) {
             if (gameBets.get(color).contains(player)) {
-                return; // jugador ya apoosto por este camello
+                return false; // jugador ya apoosto por este camello
             } else {
                 // insertamos al final de la lista
                 gameBets.get(color).add(player);
@@ -41,6 +41,7 @@ public class BetManager {
             pls.add(player);
             gameBets.put(color, pls);
         }
+        return true;
     }
 
     /**

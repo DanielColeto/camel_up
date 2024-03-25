@@ -58,9 +58,12 @@ public class Game {
     /**
      * Apostar partida
      */
-    public void placeGameBet(CamelColor color) {
-        betManager.placeGameBet(color);
-        playerManager.nextPlayer();
+    public boolean placeGameBet(CamelColor color) {
+        boolean success = betManager.placeGameBet(color);
+        if (success) {
+            playerManager.nextPlayer();
+        }
+        return success;
     }
     
     public List<Player> getPlayers(){

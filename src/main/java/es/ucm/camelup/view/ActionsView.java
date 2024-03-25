@@ -60,21 +60,21 @@ public class ActionsView extends JPanel {
 	}
 	
     private JButton crearTirarDadoBtn() {
-    	Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
-    	JButton tirarDadoBtn = new JButton(icono);
-    	
-    	tirarDadoBtn.setToolTipText("Tirar dado");
-    	
-    	quitarFondoBtn(tirarDadoBtn);
-    	
+		Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
+		JButton tirarDadoBtn = new JButton(icono);
+
+		tirarDadoBtn.setToolTipText("Tirar dado");
+
+		quitarFondoBtn(tirarDadoBtn);
+
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.rollDice();
 				gameView.repaintViews();
 			}
 		});
-        return tirarDadoBtn;
-    }
+		return tirarDadoBtn;
+	}
     
     public JButton crearApostarRondaBtn() {
     	JButton apostarRondaBtn = new JButton("Apostar por ronda");
@@ -92,14 +92,38 @@ public class ActionsView extends JPanel {
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.placeGameBet(CamelColor.BLUE);
-				gameView.repaintViews();
+				CamelColor selected = seleccionCamelloApuesta();
+				if (selected != null) {
+					boolean success = game.placeGameBet(selected);
+					if (!success) {
+						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
+					}
+					gameView.repaintViews();
+				}
 			}
 		});
     	quitarFondoBtn(apostarPartida);
     	
         return apostarPartida;
     }
+
+	private CamelColor seleccionCamelloApuesta() {
+		CamelBetView d = new CamelBetView();
+		CamelColor result = d.showView("APUESTA PARTIDA");
+		return result;
+	}
+
+	private void showErrorDialog(String text) {
+		JDialog d = new JDialog();
+		d.setSize(300, 100);
+		d.setLocationRelativeTo(null);
+		JLabel label = new JLabel(text);
+		label.setHorizontalAlignment(SwingConstants.CENTER);
+		d.add(label);
+		d.setModal(true);
+		d.setTitle("ERROR");
+		d.setVisible(true);
+	}
     
     private void quitarFondoBtn(JButton btn) {
     	btn.setBorderPainted(false); 

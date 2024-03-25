@@ -12,8 +12,12 @@ import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 
 
 public class CamelView extends JPanel {
-	Camel camello;
+	public Camel camello;
 	int altura;
+	public CamelView(Camel camello) {
+		this.camello = camello;
+		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
+	}
 	
 	public CamelView(Camel camello, int altura) {
 		this.camello = camello;
