@@ -68,6 +68,7 @@ public class CamelManager {
 
 			if (camelsContainer.getNumUnmovedCamels() == 0) {
 				stageObserver.nextStage();
+				camelsContainer.resetForNextRound();
 			}
 			if(newPosition >= GameProperties.NUM_CELLS) {
 				Camel winner = camelsContainer.getWinner(newPosition);

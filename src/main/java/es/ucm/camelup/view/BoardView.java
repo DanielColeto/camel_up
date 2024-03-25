@@ -11,6 +11,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Map;
 
+import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
 
@@ -42,7 +43,7 @@ public class BoardView extends JPanel {
     private void initBoard() {
         this.currentPage = 0;
         this.board = new JLayeredPane();
-        this.add(board);
+        this.add(board, BorderLayout.CENTER);
         
     }
 
@@ -66,7 +67,7 @@ public class BoardView extends JPanel {
         int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * NUM_CELLS_PAGE);
         //Hueco entre celdas
         int hueco = (adicional / 7) - 1;
-
+        
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
             
             JPanel cell = new JPanel();
@@ -88,12 +89,32 @@ public class BoardView extends JPanel {
         }
         //Pintar los camellos
         this.addCamels();
+        this.addRoundCounter();
+        
         
         // Volvemos a pintar el tablero
         board.revalidate();
         board.repaint();
     }
-
+    
+    private void addRoundCounter() {
+    	//Definimos el panel dónde va el texto
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(new Color(0,0,0,0));
+        panel.setBounds(GameProperties.dim.width / 2 - 50,0,100,100);
+        
+        //Definimos el texto y su tipo de letra y tamaño
+        JLabel rondaLabel = new JLabel("RONDA  " + game.getCurrentStage());
+        
+        rondaLabel.setPreferredSize(new Dimension(20, 10));
+        rondaLabel.setFont(new Font(FONT_FAMILY, Font.TYPE1_FONT, 17));
+        
+        //Añadimos al panel particular y al panel general.
+        panel.add(rondaLabel, BorderLayout.CENTER);
+        board.add(panel,JLayeredPane.DEFAULT_LAYER);
+        
+    }
+    
     private void addMoveBtns() {
         // Añade botones de movimiento
         JPanel container = new JPanel(new FlowLayout(FlowLayout.RIGHT));

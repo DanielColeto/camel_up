@@ -81,12 +81,14 @@ public class CamelsContainer {
         }
 
         numUnmovedCamels--;
-
-        if (numUnmovedCamels == 0) {
-            numUnmovedCamels = camelsCount;
-            resetHasMoved();
-        }
     }
+    
+    
+    public void resetForNextRound() {
+    	numUnmovedCamels = camelsCount;
+    	resetHasMoved();
+    }
+    
     private void resetHasMoved() {
         for (CamelStack stack: camels.values()) {
             stack.resetHasMoved();
