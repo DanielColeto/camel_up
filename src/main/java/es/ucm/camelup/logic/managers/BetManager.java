@@ -13,7 +13,8 @@ public class BetManager {
      * Clase encargada de gestionar las apuestas
      * (por etapa, por partida)
      */
-
+	private static final Integer[] GAME_PRIZES = {8, 5, 3, 2};
+	private static final Integer[] ROUND_PRIZES = {5, 3, 2};
     private Map<CamelColor, List<Player>> gameBets;
     private CamelManager camelManager;
     private PlayerManager playerManager;
@@ -48,4 +49,30 @@ public class BetManager {
     public void placeRoundBet() {
 
     }
+    
+    /**Suma el dinero que se obtiene al final de la partida.
+    *Para cada Color revisa quién ha apostado por él y le da su dinero
+    *correspondiente.
+    **/
+    public void checkGameBets(CamelColor winner, CamelColor loser) {
+    	for(CamelColor key: gameBets.keySet()) {
+    		if(key == winner || key == loser) {
+    			int i = 0;
+    			for(Player c: gameBets.get(key)) {
+            		if(i < 4) {
+            			c.addMoney(GAME_PRIZES[i]);
+            		}
+            		else {
+            			c.addMoney(1);
+            		}
+            	}
+    		}
+    		else {
+    			for(Player c: gameBets.get(key)) {
+            		c.addMoney(-1);
+            	}
+    		}
+    	}
+    }
+    
 }

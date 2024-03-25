@@ -1,12 +1,12 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.gameObjects.structures.CamelsContainer;
 import es.ucm.camelup.logic.observers.StageObserver;
 import es.ucm.camelup.properties.GameProperties;
-import es.ucm.camelup.view.GameView;
 
 import java.util.*;
 
@@ -18,16 +18,16 @@ public class CamelManager {
      * Clase encargada de gestionar las operaciones
      * directamente relacionadas con los camellos
      */
-	private GameView gameView;
+	private Game game;
 	private CamelsContainer camelsContainer;
 	private Random random;
 	private StageObserver stageObserver;
 
-	public CamelManager(StageObserver stageObserver, GameView gameView) {
+	public CamelManager(StageObserver stageObserver, Game game) {
 		this.stageObserver = stageObserver;
 		this.camelsContainer = new CamelsContainer();
 		this.random = new Random();
-		this.gameView = gameView;
+		this.game = game;
 		initialFill();
 	}
 
@@ -73,7 +73,7 @@ public class CamelManager {
 			if(newPosition >= GameProperties.NUM_CELLS) {
 				Camel winner = camelsContainer.getWinner(newPosition);
 				Camel loser = camelsContainer.getLoser();
-				gameView.addEndPane(winner, loser);
+				game.endGame(winner, loser);
 			}
 		}
     }

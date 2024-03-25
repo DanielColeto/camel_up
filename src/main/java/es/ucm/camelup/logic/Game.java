@@ -1,5 +1,6 @@
 package es.ucm.camelup.logic;
 
+import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
@@ -21,11 +22,13 @@ public class Game {
     private CamelManager camelManager;
     private PlayerManager playerManager;
     private BetManager betManager;
+    private GameView gameView;
 
     public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
-        this.camelManager = new CamelManager(new StageObserver(this), gameView);
+        this.camelManager = new CamelManager(new StageObserver(this), this);
         this.betManager = new BetManager(camelManager, playerManager);
+        this.gameView = gameView;
         currentStage = 1;
     }
     
@@ -63,6 +66,13 @@ public class Game {
     public List<Player> getPlayers(){
     	return playerManager.getPlayers();
     }
-    
+    /**
+     * Para el final de partida de momento comprobamos las apuestas de partida
+     * y pintamos en un recuadro al camello ganador y al perdedor.
+     * */
+    public void endGame(Camel winner, Camel loser) {
+    	betManager.checkGameBets(winner.color, loser.color);
+    	gameView.addEndPane(winner, loser);
+    }
 
 }
