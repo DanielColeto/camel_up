@@ -65,6 +65,7 @@ public class BetManager {
             		else {
             			c.addMoney(1);
             		}
+            		i++;
             	}
     		}
     		else {
