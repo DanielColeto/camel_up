@@ -1,6 +1,7 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.properties.GameProperties;
 
@@ -16,6 +17,7 @@ public class ActionsView extends JPanel {
 	Game game;
 	GameView gameView;
 	MultiplePlayersView multiplePlayersView;
+	JPanel acciones;
     public ActionsView(Game game, GameView gameView) {
     	super(new BorderLayout());
 		this.game = game;
@@ -48,7 +50,7 @@ public class ActionsView extends JPanel {
 	}
     
 	public void anadirBotones() {
-		JPanel acciones = new JPanel(new GridLayout(3,1));
+		acciones = new JPanel(new GridLayout(3,1));
 		acciones.add(crearTirarDadoBtn());
 		acciones.add(crearApostarRondaBtn());
 		acciones.add(crearApostarPartidaBtn());
@@ -106,6 +108,13 @@ public class ActionsView extends JPanel {
     	btn.setOpaque(false);
     }
     
+    
+    public void changeToEndView(Camel winner, Camel loser) {
+    	this.remove(acciones);
+    	this.multiplePlayersView.removePanelTurno();
+    	EndView endView = new EndView(winner, loser);
+    	this.add(endView,BorderLayout.WEST);	
+    }
     
     
 }

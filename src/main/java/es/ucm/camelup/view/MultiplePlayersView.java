@@ -41,4 +41,8 @@ public class MultiplePlayersView extends JPanel {
 			panelMomentaneo.add(new PlayerView(c));
 		}
 	}
+	
+	public void removePanelTurno() {
+		this.remove(turnoView);
+	}
 }

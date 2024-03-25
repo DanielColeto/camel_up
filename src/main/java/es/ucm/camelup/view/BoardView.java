@@ -23,14 +23,12 @@ public class BoardView extends JPanel {
     JButton moveLeftBtn;
     JButton moveRightBtn;
     Game game;
-    GameView gameView;
     /**
      * Representa la vista del tablero
      */
-    public BoardView(Game game, GameView gameView) {
+    public BoardView(Game game) {
         super(new BorderLayout());
         this.game = game;
-        this.gameView = gameView;
         init();
     }
 

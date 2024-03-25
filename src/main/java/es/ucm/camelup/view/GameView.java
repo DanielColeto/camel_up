@@ -16,9 +16,8 @@ public class GameView extends JPanel {
     private BoardView boardView;
     private ActionsView actionsView;
     private ToolbarView toolbarView;
-    private EndView endView;
 
-    public GameView(Integer nPlayers, MainView mainView) {
+    public GameView(Integer nPlayers) {
         super(new BorderLayout());
         this.game = new Game(nPlayers, this);
         init();
@@ -31,7 +30,7 @@ public class GameView extends JPanel {
     }
 
     private void addBoard() {
-        this.boardView = new BoardView(game, this);
+        this.boardView = new BoardView(game);
         this.add(boardView, BorderLayout.CENTER);
     }
 
@@ -47,10 +46,8 @@ public class GameView extends JPanel {
     
     public void addEndPane(Camel winner, Camel loser) {
     	if(actionsView != null) {
-    		this.remove(actionsView);
+    		actionsView.changeToEndView(winner, loser);
     	}
-    	this.endView = new EndView(winner, loser);
-    	this.add(endView, BorderLayout.SOUTH);
     }
 
     public void repaintViews() {
