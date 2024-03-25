@@ -9,6 +9,7 @@ import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.observers.StageObserver;
 import es.ucm.camelup.view.GameView;
 
+import java.util.List;
 import java.util.Map;
 
 
@@ -58,4 +59,10 @@ public class Game {
         betManager.placeGameBet(color);
         playerManager.nextPlayer();
     }
+    
+    public List<Player> getPlayers(){
+    	return playerManager.getPlayers();
+    }
+    
+
 }

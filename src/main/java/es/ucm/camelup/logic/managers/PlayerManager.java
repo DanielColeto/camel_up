@@ -25,7 +25,7 @@ public class PlayerManager {
      */
     private void init(Integer playerCount) {
         for (int i = 0; i < playerCount; i++) {
-            players.add(new Player("Player " + (i + 1)));
+            players.add(new Player("JUGADOR " + (i + 1)));
         }
         // fixme decide who is first ... no hace falta
         this.curentPlayer = 0;
@@ -46,5 +46,9 @@ public class PlayerManager {
     public void rollMoney() {
     	players.get(curentPlayer).addMoney(1);
     	//CAMBIAR EL 1 POR CONSTANTE (NO SE DONDE QUEDA MEJOR PONER LA CONSTANTE)
+    }
+    
+    public List<Player> getPlayers() {
+    	return players;
     }
 }

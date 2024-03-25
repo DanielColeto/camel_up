@@ -9,14 +9,17 @@ public class PlayerView extends JPanel {
      * Vista encargada de mostrar el jugador actual
      */
     JLabel playerAlias;
-    public PlayerView() {
+    Player player;
+    public PlayerView(Player player) {
+    	this.player = player;
         init();
     }
     private void init() {
         this.playerAlias = new JLabel();
         this.add(playerAlias);
+        setPlayerAndPaint();
     }
-    public void setPlayerAndPaint(Player player) {
+    private void setPlayerAndPaint() {
         playerAlias.setText(player.getAlias() + ": " + player.getMoney() + " $");
     }
 }

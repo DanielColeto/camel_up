@@ -2,6 +2,7 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,7 +15,7 @@ public class ActionsView extends JPanel {
      */
 	Game game;
 	GameView gameView;
-	PlayerView playerView;
+	MultiplePlayersView multiplePlayersView;
     public ActionsView(Game game, GameView gameView) {
     	super(new BorderLayout());
 		this.game = game;
@@ -25,10 +26,9 @@ public class ActionsView extends JPanel {
 	public void repaintView() {
 		// Repinta el tablero
 		// vacio
-		repaintPlayer();
+		multiplePlayersView.repaintAll();
 	}
     private void init() {
-    	
         this.setPreferredSize(new Dimension(500, 350));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
 		initPlayerView();
@@ -36,13 +36,15 @@ public class ActionsView extends JPanel {
     }
 
 	private void initPlayerView() {
-		this.playerView = new PlayerView();
-		this.add(playerView, BorderLayout.CENTER);
-		repaintPlayer();
+		this.multiplePlayersView = new MultiplePlayersView(GameProperties.DEF_PLAYER_COUNT, game);
+		//repaintPlayer();
+		this.add(multiplePlayersView, BorderLayout.CENTER);
+		
 	}
 
 	public void repaintPlayer() {
-		playerView.setPlayerAndPaint(game.getCurrPlayer());
+		
+		//playerView.pintarTurnoActual(game.getCurrPlayer());
 	}
     
 	public void anadirBotones() {
@@ -103,4 +105,7 @@ public class ActionsView extends JPanel {
     	btn.setFocusPainted(false); 
     	btn.setOpaque(false);
     }
+    
+    
+    
 }
