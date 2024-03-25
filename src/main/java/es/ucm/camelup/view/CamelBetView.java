@@ -2,9 +2,12 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.view.dto.BetDto;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
@@ -12,9 +15,10 @@ import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
 
 public class CamelBetView extends JDialog implements MouseListener {
 
-    private CamelColor selColor;
+    private BetDto betDto;
 
-    public CamelColor showView(String title) {
+    public BetDto showView(String title) {
+        this.betDto = new BetDto();
         init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
@@ -22,7 +26,7 @@ public class CamelBetView extends JDialog implements MouseListener {
         setModal(true);
         setVisible(true);
 
-        return selColor;
+        return betDto;
     }
 
     private void init() {
@@ -40,16 +44,53 @@ public class CamelBetView extends JDialog implements MouseListener {
         this.add(camelList, BorderLayout.CENTER);
     }
 
+    private void showWinLoseSelection(CamelView selectedCamel) {
+        JPanel camelPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        camelPanel.add(selectedCamel);
+
+        JButton win = new JButton("GANARÁ");
+        JButton lose = new JButton("PERDERÁ");
+        win.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                betDto.forWin = true;
+                setVisible(false);
+                dispose();
+            }
+        });
+
+        lose.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                betDto.forWin = false;
+                setVisible(false);
+                dispose();
+            }
+        });
+        JPanel container = new JPanel(new BorderLayout());
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        btnPanel.add(win);
+        btnPanel.add(lose);
+
+        container.add(camelPanel, BorderLayout.NORTH);
+        container.add(btnPanel, BorderLayout.CENTER);
+        this.setContentPane(container);
+
+    }
+
+    private void selectCamel(MouseEvent e) {
+        CamelView cView = ((CamelView) e.getSource());
+        betDto.color = cView.camello.color;
+        showWinLoseSelection(cView);
+        this.repaint();
+        this.revalidate();
+    }
     @Override
     public void mouseClicked(MouseEvent e) {
-        selColor = ((CamelView) e.getSource()).camello.color;
-        setVisible(false);
-        dispose();
+        selectCamel(e);
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-
+        selectCamel(e);
     }
 
     @Override

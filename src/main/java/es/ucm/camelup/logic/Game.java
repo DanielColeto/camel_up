@@ -58,8 +58,8 @@ public class Game {
     /**
      * Apostar partida
      */
-    public boolean placeGameBet(CamelColor color) {
-        boolean success = betManager.placeGameBet(color);
+    public boolean placeGameBet(CamelColor color, boolean forWin) {
+        boolean success = betManager.placeGameBet(color, forWin);
         if (success) {
             playerManager.nextPlayer();
         }

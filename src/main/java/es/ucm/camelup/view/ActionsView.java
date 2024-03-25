@@ -2,8 +2,8 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.properties.GameProperties;
+import es.ucm.camelup.view.dto.BetDto;
 
 import javax.swing.*;
 import java.awt.*;
@@ -92,9 +92,9 @@ public class ActionsView extends JPanel {
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				CamelColor selected = seleccionCamelloApuesta();
-				if (selected != null) {
-					boolean success = game.placeGameBet(selected);
+				BetDto bet = seleccionCamelloApuesta();
+				if (bet.color != null && bet.forWin != null) {
+					boolean success = game.placeGameBet(bet.color, bet.forWin);
 					if (!success) {
 						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
 					}
@@ -107,9 +107,9 @@ public class ActionsView extends JPanel {
         return apostarPartida;
     }
 
-	private CamelColor seleccionCamelloApuesta() {
+	private BetDto seleccionCamelloApuesta() {
 		CamelBetView d = new CamelBetView();
-		CamelColor result = d.showView("APUESTA PARTIDA");
+		BetDto result = d.showView("APUESTA PARTIDA");
 		return result;
 	}
 

@@ -1,5 +1,6 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
@@ -15,7 +16,7 @@ public class BetManager {
      */
 	private static final Integer[] GAME_PRIZES = {8, 5, 3, 2};
 	private static final Integer[] ROUND_PRIZES = {5, 3, 2};
-    private Map<CamelColor, List<Player>> gameBets;
+    private Map<CamelColor, List<Bet>> gameBets;
     private CamelManager camelManager;
     private PlayerManager playerManager;
     public BetManager(CamelManager camelManager, PlayerManager playerManager) {
@@ -27,19 +28,20 @@ public class BetManager {
     /**
      * Apuesta por partida
      */
-    public boolean placeGameBet(CamelColor color) {
+    public boolean placeGameBet(CamelColor color, boolean forWin) {
         Player player = playerManager.getCurrPlayer();
+        Bet bet = new Bet(forWin, player);
         if (gameBets.containsKey(color)) {
-            if (gameBets.get(color).contains(player)) {
+            if (gameBets.get(color).contains(bet)) {
                 return false; // jugador ya apoosto por este camello
             } else {
                 // insertamos al final de la lista
-                gameBets.get(color).add(player);
+                gameBets.get(color).add(bet);
             }
         } else {
-            List<Player> pls = new ArrayList<>();
-            pls.add(player);
-            gameBets.put(color, pls);
+            List<Bet> bets = new ArrayList<>();
+            bets.add(bet);
+            gameBets.put(color, bets);
         }
         return true;
     }
@@ -59,19 +61,23 @@ public class BetManager {
     	for(CamelColor key: gameBets.keySet()) {
     		if(key == winner || key == loser) {
     			int i = 0;
-    			for(Player c: gameBets.get(key)) {
-            		if(i < 4) {
-            			c.addMoney(GAME_PRIZES[i]);
-            		}
-            		else {
-            			c.addMoney(1);
-            		}
-            		i++;
+                boolean isWinnerCamel = key == winner;
+    			for(Bet b: gameBets.get(key)) {
+            		if (b.forWin == isWinnerCamel) {
+                        if (i < 4) {
+                            b.player.addMoney(GAME_PRIZES[i]);
+                        } else {
+                            b.player.addMoney(1);
+                        }
+                        i++;
+                    } else {
+                        b.player.subtractMoney(1);
+                    }
             	}
     		}
     		else {
-    			for(Player c: gameBets.get(key)) {
-            		c.addMoney(-1);
+    			for(Bet b: gameBets.get(key)) {
+            		b.player.subtractMoney(1);
             	}
     		}
     	}
