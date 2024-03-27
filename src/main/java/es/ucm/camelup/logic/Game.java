@@ -77,5 +77,9 @@ public class Game {
     	betManager.checkGameBets(winner.color, loser.color);
     	gameView.addEndPane(winner, loser);
     }
-
+    
+    public List<CamelColor> remainingColorCamelsToMove(){
+    	
+    	return camelManager.getRemainingCamelColorsToMove();
+    }
 }

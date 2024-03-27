@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.view.EndView;
 
 import java.util.*;
@@ -119,5 +120,13 @@ public class CamelsContainer {
     		}
     	}
     	return min;
+    }
+    
+    public List<CamelColor> getListOfUnmovedColorCamels(){
+    	List<CamelColor> listaColores = new ArrayList<>();
+    	for(Camel c: getUnmovedCamels()) {
+    		listaColores.add(c.color);
+    	}
+    	return listaColores;   
     }
 }

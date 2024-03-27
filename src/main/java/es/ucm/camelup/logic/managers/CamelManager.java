@@ -77,5 +77,9 @@ public class CamelManager {
 			}
 		}
     }
+    
+    public List<CamelColor> getRemainingCamelColorsToMove(){
+    	return camelsContainer.getListOfUnmovedColorCamels();
+    }
 }
 
