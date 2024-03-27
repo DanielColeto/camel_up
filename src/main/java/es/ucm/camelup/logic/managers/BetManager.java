@@ -59,23 +59,42 @@ public class BetManager {
     **/
     public void checkGameBets(CamelColor winner, CamelColor loser) {
     	for(CamelColor key: gameBets.keySet()) {
+    		//Si la key es de ganador o perdedor
     		if(key == winner || key == loser) {
-    			int i = 0;
-                boolean isWinnerCamel = key == winner;
+    			int i_winner = 0;
+    			int i_loser = 0;
+    			
+    			//isWinnerCamel será true cuando estemos en la key de ganador
+                boolean isWinnerCamel = (key == winner);
+                
     			for(Bet b: gameBets.get(key)) {
+    				//Este condicional se hace true si la apuesta de ganador se hace cuando estamos en la key de ganador
+    				//O cuando la apuesta de perdedor se hace cuando estamos en la key de perdedor.
             		if (b.forWin == isWinnerCamel) {
-                        if (i < 4) {
-                            b.player.addMoney(GAME_PRIZES[i]);
-                        } else {
-                            b.player.addMoney(1);
+            			//Comprobamos en cual de las dos estamos y sumamos el dinero correspondiente a cada jugador.
+                        if(isWinnerCamel) {
+		                	if (i_winner < 4) {
+		                    b.player.addMoney(GAME_PRIZES[i_winner]);
+		                	} else {
+		                		b.player.addMoney(1);
+		                	}
+		                	i_winner++;
                         }
-                        i++;
+                        else {
+                        	if (i_loser < 4) {
+    		                    b.player.addMoney(GAME_PRIZES[i_loser]);
+		                	} else {
+		                		b.player.addMoney(1);
+		                	}
+                        	i_loser++;
+                        }
+                        
                     } else {
                         b.player.subtractMoney(1);
                     }
             	}
     		}
-    		else {
+    		else { //Sino es de ganador o perdedor, restamos -1 a todos los que hayan apostado por estos camellos.
     			for(Bet b: gameBets.get(key)) {
             		b.player.subtractMoney(1);
             	}
