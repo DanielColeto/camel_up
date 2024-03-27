@@ -46,13 +46,38 @@ public class WelcomeView extends JPanel {
         play.setPreferredSize(new Dimension(100, 50));
         play.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // Inicia el juego
-                mainView.initGame(DEF_PLAYER_COUNT);
+            	panelSelectNumeroDeJugadores();
             }
         });
         buttonMenu.add(play);
 
         this.add(titlePane, BorderLayout.NORTH);
         this.add(buttonMenu, BorderLayout.SOUTH);
+    }
+    
+    private void panelSelectNumeroDeJugadores() {
+    	this.removeAll();
+    	
+    	JPanel selectPlayers = new JPanel(new GridLayout(2,2,10,10));
+    	for(Integer i = 2; i <=5; i++) {
+    		JButton boton = new JButton(i + " JUGADORES");
+    		boton.setForeground(Color.BLUE);
+    		selectPlayers.add(boton);
+    		Integer num_jugadores = i;
+    		boton.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					mainView.initGame(num_jugadores);
+				}
+    		});
+    	}
+    	this.add(selectPlayers,BorderLayout.CENTER);
+    	JLabel num_jugLabel = new JLabel("ELECCIÓN NÚMERO DE JUGADORES");
+    	num_jugLabel.setForeground(Color.MAGENTA);
+		num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
+		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+    	this.add(num_jugLabel, BorderLayout.NORTH);
+    	
+    	this.revalidate();
+    	this.repaint();
     }
 }
