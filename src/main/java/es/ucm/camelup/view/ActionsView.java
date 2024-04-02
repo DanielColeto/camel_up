@@ -50,8 +50,9 @@ public class ActionsView extends JPanel {
 	}
     
 	public void anadirBotones() {
-		acciones = new JPanel(new GridLayout(3,1));
+		acciones = new JPanel(new GridLayout(4,1));
 		acciones.add(crearTirarDadoBtn());
+		acciones.add(crearPonerLosetaBtn());
 		acciones.add(crearApostarRondaBtn());
 		acciones.add(crearApostarPartidaBtn());
 		acciones.setBackground(new Color(250,235,190));
@@ -122,6 +123,31 @@ public class ActionsView extends JPanel {
     	quitarFondoBtn(apostarPartida);
     	
         return apostarPartida;
+    }
+    
+    public JButton crearPonerLosetaBtn() {
+		Icon icono = new ImageIcon("./imagenes/iconos/poner_loseta.gif");
+		JButton ponerLoseta = new JButton(icono);
+		ponerLoseta.setToolTipText("Poner loseta");
+
+		ponerLoseta.setHorizontalTextPosition(JLabel.CENTER);
+		ponerLoseta.setVerticalTextPosition(JLabel.CENTER);
+		
+		/*ponerLoseta.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				BetDto bet = seleccionCamelloApuesta("APOSTAR RONDA");
+				if (bet.color != null && bet.forWin != null) {
+					boolean success = game.placeGameBet(bet.color, bet.forWin);
+					if (!success) {
+						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
+					}
+					gameView.repaintViews();
+				}
+			}
+		});*/
+    	quitarFondoBtn(ponerLoseta);
+    	
+        return ponerLoseta;
     }
 
     private BetDto seleccionCamelloApuesta(String texto) {
