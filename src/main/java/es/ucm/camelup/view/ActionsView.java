@@ -77,11 +77,28 @@ public class ActionsView extends JPanel {
 	}
     
     public JButton crearApostarRondaBtn() {
-    	JButton apostarRondaBtn = new JButton("Apostar por ronda");
+		Icon icono = new ImageIcon("./imagenes/iconos/apostar_ronda.gif");
+		JButton apostarRonda = new JButton(icono);
+		apostarRonda.setToolTipText("Apostar ronda");
+
+		apostarRonda.setHorizontalTextPosition(JLabel.CENTER);
+		apostarRonda.setVerticalTextPosition(JLabel.CENTER);
+		
+		apostarRonda.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				BetDto bet = seleccionCamelloApuesta("APOSTAR RONDA");
+				if (bet.color != null && bet.forWin != null) {
+					boolean success = game.placeGameBet(bet.color, bet.forWin);
+					if (!success) {
+						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
+					}
+					gameView.repaintViews();
+				}
+			}
+		});
+    	quitarFondoBtn(apostarRonda);
     	
-    	quitarFondoBtn(apostarRondaBtn);
-    	
-        return apostarRondaBtn;
+        return apostarRonda;
     }
     public JButton crearApostarPartidaBtn() {
 		Icon icono = new ImageIcon("./imagenes/iconos/apostar_partida.png");
@@ -92,7 +109,7 @@ public class ActionsView extends JPanel {
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				BetDto bet = seleccionCamelloApuesta();
+				BetDto bet = seleccionCamelloApuesta("APOSTAR PARTIDA");
 				if (bet.color != null && bet.forWin != null) {
 					boolean success = game.placeGameBet(bet.color, bet.forWin);
 					if (!success) {
@@ -107,9 +124,9 @@ public class ActionsView extends JPanel {
         return apostarPartida;
     }
 
-	private BetDto seleccionCamelloApuesta() {
+    private BetDto seleccionCamelloApuesta(String texto) {
 		CamelBetView d = new CamelBetView();
-		BetDto result = d.showView("APUESTA PARTIDA");
+		BetDto result = d.showView(texto);
 		return result;
 	}
 
