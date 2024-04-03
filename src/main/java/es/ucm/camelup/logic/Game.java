@@ -1,5 +1,9 @@
 package es.ucm.camelup.logic;
 
+import es.ucm.camelup.logic.events.AllCamelsMovedEvent;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.events.GameEndedEvent;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
@@ -7,14 +11,13 @@ import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
-import es.ucm.camelup.logic.observers.StageObserver;
 import es.ucm.camelup.view.GameView;
 
 import java.util.List;
 import java.util.Map;
 
 
-public class Game {
+public class Game implements EventListener {
     /**
      * Clase que representa el Juego
      */
@@ -26,7 +29,8 @@ public class Game {
 
     public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
-        this.camelManager = new CamelManager(new StageObserver(this), this);
+        this.camelManager = new CamelManager();
+        camelManager.subscribe(this);
         this.betManager = new BetManager(camelManager, playerManager);
         this.gameView = gameView;
         currentStage = 1;
@@ -81,5 +85,14 @@ public class Game {
     public List<CamelColor> remainingColorCamelsToMove(){
     	
     	return camelManager.getRemainingCamelColorsToMove();
+    }
+
+    @Override
+    public void update(Event event) {
+        if (event instanceof AllCamelsMovedEvent) {
+            nextStage();
+        } else if (event instanceof GameEndedEvent ev) {
+            endGame(ev.winner, ev.loser);
+        }
     }
 }

@@ -1,14 +1,19 @@
 package es.ucm.camelup.logic.managers;
 
-import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.events.AllCamelsMovedEvent;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.events.GameEndedEvent;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.gameObjects.structures.CamelsContainer;
-import es.ucm.camelup.logic.observers.StageObserver;
 import es.ucm.camelup.properties.GameProperties;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 
@@ -18,17 +23,29 @@ public class CamelManager {
      * Clase encargada de gestionar las operaciones
      * directamente relacionadas con los camellos
      */
-	private Game game;
 	private CamelsContainer camelsContainer;
 	private Random random;
-	private StageObserver stageObserver;
-
-	public CamelManager(StageObserver stageObserver, Game game) {
-		this.stageObserver = stageObserver;
+	private List<EventListener> observadores;
+	public CamelManager() {
+		this.observadores = new ArrayList<>();
 		this.camelsContainer = new CamelsContainer();
 		this.random = new Random();
-		this.game = game;
 		initialFill();
+	}
+
+	public void subscribe(EventListener el) {
+		if (!observadores.contains(el))
+			observadores.add(el);
+	}
+
+	public void unsubscribe(EventListener el) {
+		observadores.remove(el);
+	}
+
+	public void notifyObservers(Event ev) {
+		for (EventListener el: observadores) {
+			el.update(ev);
+		}
 	}
 
 	/**
@@ -67,13 +84,13 @@ public class CamelManager {
 			camelsContainer.moveCamel(selectedCamel, newPosition);
 
 			if (camelsContainer.getNumUnmovedCamels() == 0) {
-				stageObserver.nextStage();
+				notifyObservers(new AllCamelsMovedEvent());
 				camelsContainer.resetForNextRound();
 			}
 			if(newPosition >= GameProperties.NUM_CELLS) {
 				Camel winner = camelsContainer.getWinner(newPosition);
 				Camel loser = camelsContainer.getLoser();
-				game.endGame(winner, loser);
+				notifyObservers(new GameEndedEvent(winner, loser));
 			}
 		}
     }
