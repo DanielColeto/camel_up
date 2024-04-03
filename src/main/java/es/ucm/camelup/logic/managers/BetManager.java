@@ -61,34 +61,20 @@ public class BetManager {
     	for(CamelColor key: gameBets.keySet()) {
     		//Si la key es de ganador o perdedor
     		if(key == winner || key == loser) {
-    			int i_winner = 0;
-    			int i_loser = 0;
-    			
     			//isWinnerCamel será true cuando estemos en la key de ganador
                 boolean isWinnerCamel = (key == winner);
-                
+
+    			int i = 0;
     			for(Bet b: gameBets.get(key)) {
     				//Este condicional se hace true si la apuesta de ganador se hace cuando estamos en la key de ganador
     				//O cuando la apuesta de perdedor se hace cuando estamos en la key de perdedor.
             		if (b.forWin == isWinnerCamel) {
-            			//Comprobamos en cual de las dos estamos y sumamos el dinero correspondiente a cada jugador.
-                        if(isWinnerCamel) {
-		                	if (i_winner < 4) {
-		                    b.player.addMoney(GAME_PRIZES[i_winner]);
-		                	} else {
-		                		b.player.addMoney(1);
-		                	}
-		                	i_winner++;
+                        if (i < 4) {
+                            b.player.addMoney(GAME_PRIZES[i]);
+                        } else {
+                            b.player.addMoney(1);
                         }
-                        else {
-                        	if (i_loser < 4) {
-    		                    b.player.addMoney(GAME_PRIZES[i_loser]);
-		                	} else {
-		                		b.player.addMoney(1);
-		                	}
-                        	i_loser++;
-                        }
-                        
+                        i++;
                     } else {
                         b.player.subtractMoney(1);
                     }
