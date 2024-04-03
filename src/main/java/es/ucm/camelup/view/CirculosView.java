@@ -1,20 +1,21 @@
 package es.ucm.camelup.view;
 
-import java.awt.*;
-import java.awt.geom.*;
-
-import javax.swing.*;
-
+import es.ucm.camelup.logic.events.*;
+import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
-public class CirculosView extends JPanel {
+import javax.swing.*;
+import java.awt.*;
+import java.awt.geom.Ellipse2D;
+
+public class CirculosView extends JPanel implements EventListener {
     private static final Integer ladoCirculo = 50;
-	private Color color;
+	private CamelColor color;
     private boolean relleno;
     private Integer ladoPanel;
 
     public CirculosView(CamelColor color, boolean relleno, Integer ladoPanel) {
-        this.color = camelColorToColor(color);
+        this.color = color;
         this.relleno = relleno; 
         this.ladoPanel = ladoPanel;
     }
@@ -46,7 +47,7 @@ public class CirculosView extends JPanel {
         Ellipse2D.Double circle = new Ellipse2D.Double((ladoPanel - ladoCirculo) / 2,(ladoPanel - ladoCirculo) / 2, ladoCirculo, ladoCirculo);
 
         if (relleno) {
-            g2d.setColor(color);
+            g2d.setColor(camelColorToColor(color));
             g2d.fill(circle); 
         }
 
@@ -54,5 +55,20 @@ public class CirculosView extends JPanel {
 
         g2d.setColor(Color.BLACK);
         g2d.draw(circle);
+    }
+
+    @Override
+    public void update(Event event) {
+        if (event instanceof CamelMovedEvent ce) {
+            if (ce.camel.color.equals(color)) {
+                this.relleno = false;
+                this.validate();
+                this.repaint();
+            }
+        } else if (event instanceof StageEndedEvent) {
+            this.relleno = true;
+            this.validate();
+            this.repaint();
+        }
     }
 }

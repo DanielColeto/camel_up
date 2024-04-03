@@ -2,7 +2,6 @@ package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-import es.ucm.camelup.view.EndView;
 
 import java.util.*;
 
@@ -61,10 +60,12 @@ public class CamelsContainer {
      * aplicando la física de apilamientos
      * @param camel - el camello que se moverá
      * @param newPosition - la nueva posición del camello
+     * @return devuelve la altura nueva del camello (empieza desde 0)
      */
-    public void moveCamel(Camel camel, int newPosition) {
+    public Integer moveCamel(Camel camel, int newPosition) {
         // Marcador de movimiento
         camel.setHasMoved(true);
+        numUnmovedCamels--;
         // el origen, la pila en la posición del camello
         CamelStack from = camels.get(camel.getPosition());
         // sacamos la pila de camellos que se moverá
@@ -73,15 +74,17 @@ public class CamelsContainer {
 
         // el destino
         CamelStack to = camels.get(newPosition);
+        Integer height = 0;
         if (!camels.containsKey(newPosition) || to.isEmpty()) {
             // No hay nadie en esa posición, le asginamos la pila moveStack
             camels.put(newPosition, moveStack);
         } else {
             // Añadimos elementos de moveStack al final del stack existente
             to.addAll(moveStack);
+            height = to.size() - 1;
         }
 
-        numUnmovedCamels--;
+        return height;
     }
     
     

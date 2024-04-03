@@ -1,9 +1,6 @@
 package es.ucm.camelup.logic;
 
-import es.ucm.camelup.logic.events.AllCamelsMovedEvent;
-import es.ucm.camelup.logic.events.Event;
-import es.ucm.camelup.logic.events.EventListener;
-import es.ucm.camelup.logic.events.GameEndedEvent;
+import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
@@ -13,6 +10,7 @@ import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.view.GameView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -27,6 +25,8 @@ public class Game implements EventListener {
     private BetManager betManager;
     private GameView gameView;
 
+    List<EventListener> observadores = new ArrayList<>();
+
     public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
         this.camelManager = new CamelManager();
@@ -34,6 +34,21 @@ public class Game implements EventListener {
         this.betManager = new BetManager(camelManager, playerManager);
         this.gameView = gameView;
         currentStage = 1;
+    }
+
+    public void subscribe(EventListener el) {
+        if (!observadores.contains(el))
+            observadores.add(el);
+    }
+
+    /*public void unsubscribe(EventListener el) {
+        observadores.remove(el);
+    }*/
+
+    public void notifyObservers(Event ev) {
+        for (EventListener el: observadores) {
+            el.update(ev);
+        }
     }
     
     public int getCurrentStage() {
@@ -81,18 +96,18 @@ public class Game implements EventListener {
     	betManager.checkGameBets(winner.color, loser.color);
     	gameView.addEndPane(winner, loser);
     }
-    
-    public List<CamelColor> remainingColorCamelsToMove(){
-    	
-    	return camelManager.getRemainingCamelColorsToMove();
-    }
+
 
     @Override
     public void update(Event event) {
         if (event instanceof AllCamelsMovedEvent) {
             nextStage();
+            notifyObservers(new StageEndedEvent(currentStage));
         } else if (event instanceof GameEndedEvent ev) {
             endGame(ev.winner, ev.loser);
+        } else if (event instanceof CamelMovedEvent) {
+            // pasamos evento a los demás
+            notifyObservers(event);
         }
     }
 }

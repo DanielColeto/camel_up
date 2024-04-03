@@ -1,9 +1,6 @@
 package es.ucm.camelup.logic.managers;
 
-import es.ucm.camelup.logic.events.AllCamelsMovedEvent;
-import es.ucm.camelup.logic.events.Event;
-import es.ucm.camelup.logic.events.EventListener;
-import es.ucm.camelup.logic.events.GameEndedEvent;
+import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
@@ -25,9 +22,9 @@ public class CamelManager {
      */
 	private CamelsContainer camelsContainer;
 	private Random random;
-	private List<EventListener> observadores;
+	List<EventListener> observadores = new ArrayList<>();
+
 	public CamelManager() {
-		this.observadores = new ArrayList<>();
 		this.camelsContainer = new CamelsContainer();
 		this.random = new Random();
 		initialFill();
@@ -38,9 +35,9 @@ public class CamelManager {
 			observadores.add(el);
 	}
 
-	public void unsubscribe(EventListener el) {
+	/*public void unsubscribe(EventListener el) {
 		observadores.remove(el);
-	}
+	}*/
 
 	public void notifyObservers(Event ev) {
 		for (EventListener el: observadores) {
@@ -81,7 +78,8 @@ public class CamelManager {
 			int newPosition = selectedCamel.getPosition() + getRandomSteps();
 
 			//mover el camello
-			camelsContainer.moveCamel(selectedCamel, newPosition);
+			Integer newHeight = camelsContainer.moveCamel(selectedCamel, newPosition);
+			notifyObservers(new CamelMovedEvent(selectedCamel, newHeight));
 
 			if (camelsContainer.getNumUnmovedCamels() == 0) {
 				notifyObservers(new AllCamelsMovedEvent());

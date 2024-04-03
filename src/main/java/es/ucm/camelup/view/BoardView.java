@@ -2,7 +2,6 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.*;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.properties.GameProperties;
 
@@ -10,20 +9,15 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.List;
 import java.util.Map;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
-import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
-import static es.ucm.camelup.properties.GameProperties.NUM_PAGES;
+import static es.ucm.camelup.properties.GameProperties.*;
 
 public class BoardView extends JPanel {
-	
-	private static final CamelColor [] ORDEN_CAMELLOS = {CamelColor.BLUE, CamelColor.GREEN, CamelColor.PURPLE, CamelColor.RED, CamelColor.WHITE};
     Integer currentPage;
     //Ahora el board es un JLayeredPane donde vamos a ir agregando paneles en diferentes alturas.s
     JLayeredPane board;
-
+    JPanel bottomBar; // tiene las flechitas y panel de camellos movidos
     JButton moveLeftBtn;
     JButton moveRightBtn;
     Game game;
@@ -38,15 +32,22 @@ public class BoardView extends JPanel {
 
     private void init() {
         initBoard();
+        initBottomBar();
         displayCells();
+        addCamelsRemainingToMove();
+        addRoundCounter();
         addMoveBtns();
+    }
+
+    private void initBottomBar() {
+        this.bottomBar = new JPanel(new BorderLayout());
+        this.add(bottomBar, BorderLayout.SOUTH);
     }
 
     private void initBoard() {
         this.currentPage = 0;
         this.board = new JLayeredPane();
         this.add(board, BorderLayout.CENTER);
-        
     }
 
     public void repaintView() {
@@ -91,45 +92,28 @@ public class BoardView extends JPanel {
         }
         //Pintar los camellos
         this.addCamels();
-        this.addRoundCounter();
-        this.addCamelsRemainingToMove();
-        
         // Volvemos a pintar el tablero
         board.revalidate();
         board.repaint();
     }
     
     private void addRoundCounter() {
-    	//Definimos el panel dónde va el texto
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(new Color(0,0,0,0));
-        panel.setBounds(GameProperties.dim.width / 2 - 50,0,100,100);
-        
-        //Definimos el texto y su tipo de letra y tamaño
-        JLabel rondaLabel = new JLabel("RONDA  " + game.getCurrentStage());
-        
-        rondaLabel.setPreferredSize(new Dimension(20, 10));
-        rondaLabel.setFont(new Font(FONT_FAMILY, Font.TYPE1_FONT, 17));
-
-        //Añadimos al panel particular y al panel general.        
-        panel.add(rondaLabel, BorderLayout.CENTER);
-        board.add(panel,JLayeredPane.DEFAULT_LAYER);
+        RondaView rondaView = new RondaView();
+        game.subscribe(rondaView);
+        this.add(rondaView,BorderLayout.NORTH);
     }
     
     private void addCamelsRemainingToMove() {
-    	List<CamelColor> lista_colores_sin_mover = game.remainingColorCamelsToMove();
-    	
-    	for(int i = 0; i < ORDEN_CAMELLOS.length; i++) {
-    		boolean filled = false;
-    		if(lista_colores_sin_mover.contains(ORDEN_CAMELLOS[i])) {
-    			filled = true;
-    			
-    		}
-    		CirculosView camello = new CirculosView(ORDEN_CAMELLOS[i], filled, 75);
-			camello.setBackground(new Color(250,235,190));
-			camello.setBounds(50 + i * 75,300,75,75);
-			board.add(camello, JLayeredPane.PALETTE_LAYER);
+        JPanel container = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        for(int i = 0; i < DEFAULT_CAMELS.length; i++) {
+    		CirculosView camello = new CirculosView(DEFAULT_CAMELS[i], true, 75);
+			game.subscribe(camello); // para quitar color al moverlos o colorear al acabar ronda
+            camello.setBackground(new Color(250,235,190));
+			//camello.setBounds(50 + i * 75,300,75,75);
+            camello.setPreferredSize(new Dimension(75, 75));
+            container.add(camello);
     	}
+        bottomBar.add(container, BorderLayout.WEST);
     }
     
     private void addMoveBtns() {
@@ -161,7 +145,7 @@ public class BoardView extends JPanel {
         validateButtons();
         container.add(moveLeftBtn);
         container.add(moveRightBtn);
-        this.add(container, BorderLayout.SOUTH);
+        bottomBar.add(container, BorderLayout.EAST);
     }
 
     private void validateButtons() {
