@@ -16,13 +16,15 @@ public class BetManager {
      */
 	private static final Integer[] GAME_PRIZES = {8, 5, 3, 2};
 	private static final Integer[] ROUND_PRIZES = {5, 3, 2};
-    private Map<CamelColor, List<Bet>> gameBets;
+	private Map<CamelColor, List<Bet>> gameBets;
+    private Map<CamelColor, List<Bet>> roundBets;
     private CamelManager camelManager;
     private PlayerManager playerManager;
     public BetManager(CamelManager camelManager, PlayerManager playerManager) {
         this.camelManager = camelManager;
         this.playerManager = playerManager;
         this.gameBets = new HashMap<>();
+        this.roundBets = new HashMap<>();
     }
 
     /**
@@ -31,61 +33,54 @@ public class BetManager {
     public boolean placeGameBet(CamelColor color, boolean forWin) {
         Player player = playerManager.getCurrPlayer();
         Bet bet = new Bet(forWin, player);
-        if (gameBets.containsKey(color)) {
-            if (gameBets.get(color).contains(bet)) {
-                return false; // jugador ya apoosto por este camello
+        return addBet(gameBets, color, bet);
+    }
+
+    public boolean placeRoundBet(CamelColor color, boolean forWin) {
+        Player player = playerManager.getCurrPlayer();
+        Bet bet = new Bet(forWin, player);
+        return addBet(roundBets, color, bet);
+    }
+
+    private boolean addBet(Map<CamelColor, List<Bet>> betMap, CamelColor color, Bet bet) {
+        if (betMap.containsKey(color)) {
+            if (betMap.get(color).contains(bet)) {
+                return false; // El jugador ya apostó por este camello
             } else {
-                // insertamos al final de la lista
-                gameBets.get(color).add(bet);
+                betMap.get(color).add(bet); // Insertamos al final de la lista
             }
         } else {
             List<Bet> bets = new ArrayList<>();
             bets.add(bet);
-            gameBets.put(color, bets);
+            betMap.put(color, bets);
         }
         return true;
     }
 
-    /**
-     * Apuesta por ronda
-     */
-    public void placeRoundBet() {
-
-    }
-    
-    /**Suma el dinero que se obtiene al final de la partida.
-    *Para cada Color revisa quién ha apostado por él y le da su dinero
-    *correspondiente.
-    **/
     public void checkGameBets(CamelColor winner, CamelColor loser) {
-    	for(CamelColor key: gameBets.keySet()) {
-    		//Si la key es de ganador o perdedor
-    		if(key == winner || key == loser) {
-    			//isWinnerCamel será true cuando estemos en la key de ganador
-                boolean isWinnerCamel = (key == winner);
-
-    			int i = 0;
-    			for(Bet b: gameBets.get(key)) {
-    				//Este condicional se hace true si la apuesta de ganador se hace cuando estamos en la key de ganador
-    				//O cuando la apuesta de perdedor se hace cuando estamos en la key de perdedor.
-            		if (b.forWin == isWinnerCamel) {
-                        if (i < 4) {
-                            b.player.addMoney(GAME_PRIZES[i]);
-                        } else {
-                            b.player.addMoney(1);
-                        }
-                        i++;
-                    } else {
-                        b.player.subtractMoney(1);
-                    }
-            	}
-    		}
-    		else { //Sino es de ganador o perdedor, restamos -1 a todos los que hayan apostado por estos camellos.
-    			for(Bet b: gameBets.get(key)) {
-            		b.player.subtractMoney(1);
-            	}
-    		}
-    	}
+        checkBets(gameBets, winner, loser, GAME_PRIZES);
     }
-    
+
+    public void checkRoundBets(CamelColor winner, CamelColor loser) {
+        checkBets(roundBets, winner, loser, ROUND_PRIZES);
+    }
+
+    private void checkBets(Map<CamelColor, List<Bet>> betMap, CamelColor winner, CamelColor loser, Integer[] prizes) {
+        for (CamelColor key : betMap.keySet()) {
+            boolean isWinnerCamel = (key == winner);
+            int i = 0;
+            for (Bet b : betMap.get(key)) {
+                if (b.forWin == isWinnerCamel) {
+                    if (i < prizes.length) {
+                        b.player.addMoney(prizes[i]);
+                    } else {
+                        b.player.addMoney(1);
+                    }
+                    i++;
+                } else {
+                    b.player.subtractMoney(1);
+                }
+            }
+        }
+    }
 }
