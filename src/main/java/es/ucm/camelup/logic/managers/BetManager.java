@@ -47,7 +47,7 @@ public class BetManager {
             if (betMap.get(color).contains(bet)) {
                 return false; // El jugador ya apostó por este camello
             } else {
-                betMap.get(color).add(bet); // Insertamos al final de la lista
+                betMap.get(color).add(bet); //Insertamos al final de la lista
             }
         } else {
             List<Bet> bets = new ArrayList<>();
