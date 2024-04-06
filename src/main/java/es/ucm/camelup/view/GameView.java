@@ -1,10 +1,11 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
-import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 public class GameView extends JPanel {
     /**
@@ -47,6 +48,8 @@ public class GameView extends JPanel {
     public void addEndPane(Camel winner, Camel loser) {
     	if(actionsView != null) {
     		actionsView.changeToEndView(winner, loser);
+    		//PONER UNA VENTANA EMERGENTE QUE PONGA EL GANADOR DE LA PARTIDA??
+    		this.showWinnerDialog();
     	}
     }
 
@@ -57,4 +60,35 @@ public class GameView extends JPanel {
         toolbarView.repaintView();
     }
     
+	private void showWinnerDialog() {
+		List<Player> winners = game.getWinner();
+		JDialog d = new JDialog();
+		d.setSize(300, 100);
+		d.setLocationRelativeTo(null);
+		JLabel label = new JLabel();
+		if(winners.size() == 1) {
+			label.setText("GANADOR: " + winners.get(0).getAlias());
+		}
+		else {
+			label.setText("GANADORES: ");
+			String ganadores = "";
+			int i = 0;
+			for(Player p: winners) {
+				if(i == 0) {
+					ganadores +=  p.getAlias();
+					i++;
+				}
+				else {
+					ganadores += ", " + p.getAlias();
+				}
+				
+			}
+			label.setText(label.getText() + ganadores);
+		}
+		label.setHorizontalAlignment(SwingConstants.CENTER);
+		d.add(label);
+		d.setModal(false);
+		d.setTitle("GAME STATS");
+		d.setVisible(true);
+	}
 }

@@ -69,8 +69,8 @@ public class Game implements EventListener {
 
     public void rollDice() {
         // Logica de tirar dado
-        camelManager.tirarDado();
-        playerManager.rollMoney();
+    	playerManager.rollMoney();
+    	camelManager.tirarDado();
         playerManager.nextPlayer();
     }
 
@@ -109,5 +109,9 @@ public class Game implements EventListener {
             // pasamos evento a los demás
             notifyObservers(event);
         }
+    }
+    
+    public List<Player> getWinner() {
+    	return playerManager.getWinner();
     }
 }

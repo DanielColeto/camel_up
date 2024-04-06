@@ -75,7 +75,7 @@ public class BoardView extends JPanel {
             
             JPanel cell = new JPanel();
             cell.setBackground(Color.ORANGE);
-        	cell.setBounds(i* GameProperties.CELL_SIZE +  hueco * (i + 1) , GameProperties.CELL_SIZE 
+        	cell.setBounds(i* GameProperties.CELL_SIZE +  hueco * (i + 1) , GameProperties.CELL_SIZE - 30
         			,GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
         	
             //Se crea el label que indicará el número de la casilla.

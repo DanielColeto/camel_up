@@ -51,4 +51,20 @@ public class PlayerManager {
     public List<Player> getPlayers() {
     	return players;
     }
-}
+    
+    public List<Player> getWinner(){
+    	List<Player> res = new ArrayList();
+    	Integer max = 0;
+    	for(Player p: this.players) {
+    		if (p.getMoney() > max) {
+    			max = p.getMoney();
+    		}
+    	}
+    	for(Player p: this.players) {
+    		if (p.getMoney() == max) {
+    			res.add(p);
+    		}
+    	}
+    	return res;
+    }
+}	

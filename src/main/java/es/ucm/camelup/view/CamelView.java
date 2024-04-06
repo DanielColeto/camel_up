@@ -24,7 +24,7 @@ public class CamelView extends JPanel {
 		this.altura = altura;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
 		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.getPosition() % NUM_CELLS_PAGE )* GameProperties.CELL_SIZE,
-				GameProperties.CELL_SIZE - altura * 30, GameProperties.CELL_SIZE / 2,
+				GameProperties.CELL_SIZE - 30 - altura * 30, GameProperties.CELL_SIZE / 2,
 				GameProperties.CELL_SIZE / 3 );
 	}
 	
