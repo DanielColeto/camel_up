@@ -133,19 +133,14 @@ public class ActionsView extends JPanel {
 		ponerLoseta.setHorizontalTextPosition(JLabel.CENTER);
 		ponerLoseta.setVerticalTextPosition(JLabel.CENTER);
 		
-		/*ponerLoseta.addActionListener(new ActionListener() {
+		quitarFondoBtn(ponerLoseta);
+		
+		ponerLoseta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				BetDto bet = seleccionCamelloApuesta("APOSTAR RONDA");
-				if (bet.color != null && bet.forWin != null) {
-					boolean success = game.placeGameBet(bet.color, bet.forWin);
-					if (!success) {
-						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
-					}
-					gameView.repaintViews();
-				}
+				PutTileView losetas = new PutTileView();
+				gameView.repaintViews();	
 			}
-		});*/
-    	quitarFondoBtn(ponerLoseta);
+		});
     	
         return ponerLoseta;
     }
