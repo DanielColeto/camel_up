@@ -8,13 +8,13 @@ import java.util.*;
 public class CamelsContainer {
     private int camelsCount;
     private int numUnmovedCamels;
-    private Map<Integer, CamelStack> camels;
+    private SortedMap<Integer, CamelStack> camels; // ordenado por posición
     
     
     private Random random;
 
     public CamelsContainer() {
-        this.camels = new HashMap<>();
+        this.camels = new TreeMap<>();
         this.random = new Random();
         this.numUnmovedCamels = 0;
         this.camelsCount = 0;
@@ -107,29 +107,42 @@ public class CamelsContainer {
 
         return unmoved;
     }
-    
+
+    /**
+     * Devuelve la lista de colores de camellos(identificador)
+     * ordenados de ÚLTIMO a PRIMERO
+     */
+    public List<CamelColor> getOrderedCamelList() {
+        List<CamelColor> standings = new ArrayList<>();
+        for(CamelStack stack: camels.values()) {
+            for (Camel camel: stack) {
+                standings.add(camel.color);
+            }
+        }
+
+        return standings;
+    }
+
+
     public Camel getWinner(int position) {
     	return camels.get(position).getLast();
     }
 
     public Camel getLoser() {
-    	Camel min = null;
     	for(CamelStack stack: camels.values()) {
     		if(!stack.isEmpty()) {
-    			Integer posActual = stack.getFirst().getPosition();
-    			if(min == null || posActual < min.getPosition()) {
-    				min = stack.getFirst();
-    			}	
+    			return stack.getFirst();
     		}
     	}
-    	return min;
+
+        return null;
     }
-    
-    public List<CamelColor> getListOfUnmovedColorCamels(){
+
+    /*public List<CamelColor> getListOfUnmovedColorCamels(){
     	List<CamelColor> listaColores = new ArrayList<>();
     	for(Camel c: getUnmovedCamels()) {
     		listaColores.add(c.color);
     	}
-    	return listaColores;   
-    }
+    	return listaColores;
+    }*/
 }

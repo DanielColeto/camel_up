@@ -5,10 +5,9 @@ import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import org.junit.Before;
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
-
-import java.util.ArrayList;
 import java.util.List;
+
+import static org.junit.Assert.assertEquals;
 
 public class CamelsContainerTest {
     private CamelsContainer camelsContainer;
@@ -72,6 +71,31 @@ public class CamelsContainerTest {
         camelsContainer.addCamel(camel2);
         camelsContainer.moveCamel(camel1, 2);
         assertEquals(1, camelsContainer.getNumUnmovedCamels());
+    }
+
+    @Test
+    public void getOrderedCamelListTest1() {
+        // prueba de lista de camellos ordenados sin mover
+        Camel camel1 = new Camel(CamelColor.BLUE, 0);
+        Camel camel2 = new Camel(CamelColor.GREEN, 1);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        List<CamelColor> list = camelsContainer.getOrderedCamelList();
+        assertEquals(list.get(0), CamelColor.BLUE); // el ultimo es AZUL
+        assertEquals(list.get(1), CamelColor.GREEN);
+    }
+
+    @Test
+    public void getOrderedCamelListTest2() {
+        // prueba de lista de camellos ordenados moviendo un camello
+        Camel camel1 = new Camel(CamelColor.BLUE, 0);
+        Camel camel2 = new Camel(CamelColor.GREEN, 1);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        camelsContainer.moveCamel(camel1, 2); // avanzamos AZUL, es primero
+        List<CamelColor> list = camelsContainer.getOrderedCamelList();
+        assertEquals(list.get(0), CamelColor.GREEN); // el ultimo es VERDE
+        assertEquals(list.get(1), CamelColor.BLUE);
     }
     
     /**
