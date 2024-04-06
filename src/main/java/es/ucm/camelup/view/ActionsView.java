@@ -1,9 +1,9 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.properties.GameProperties;
-import es.ucm.camelup.view.dto.BetDto;
 
 import javax.swing.*;
 import java.awt.*;
@@ -87,9 +87,9 @@ public class ActionsView extends JPanel {
 		
 		apostarRonda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				BetDto bet = seleccionCamelloApuesta("APOSTAR RONDA");
-				if (bet.color != null && bet.forWin != null) {
-					boolean success = game.placeGameBet(bet.color, bet.forWin);
+				Bet bet = seleccionCamelloApuesta("APOSTAR RONDA", false);
+				if (bet != null) {
+					boolean success = game.placeRoundBet(bet);
 					if (!success) {
 						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
 					}
@@ -110,9 +110,9 @@ public class ActionsView extends JPanel {
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				BetDto bet = seleccionCamelloApuesta("APOSTAR PARTIDA");
-				if (bet.color != null && bet.forWin != null) {
-					boolean success = game.placeGameBet(bet.color, bet.forWin);
+				Bet bet = seleccionCamelloApuesta("APOSTAR PARTIDA", true);
+				if (bet != null) {
+					boolean success = game.placeGameBet(bet);
 					if (!success) {
 						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
 					}
@@ -145,10 +145,14 @@ public class ActionsView extends JPanel {
         return ponerLoseta;
     }
 
-    private BetDto seleccionCamelloApuesta(String texto) {
+    private Bet seleccionCamelloApuesta(String texto, boolean isGameBet) {
 		CamelBetView d = new CamelBetView();
-		BetDto result = d.showView(texto);
-		return result;
+		Bet bet = d.showView(texto, isGameBet);
+		if (bet.camelColor == null || (isGameBet && bet.forWin == null)) {
+			bet = null;
+		}
+
+		return bet;
 	}
 
 	private void showErrorDialog(String text) {

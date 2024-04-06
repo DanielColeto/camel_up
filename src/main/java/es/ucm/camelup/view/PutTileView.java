@@ -1,30 +1,12 @@
 
 package es.ucm.camelup.view;
 
-import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
-
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.event.MouseAdapter;
-
-import javax.swing.JButton;
-import javax.swing.ImageIcon;
-import javax.imageio.ImageIO;
-import java.awt.Image;
-import javax.swing.JLabel;
-import javax.swing.JDialog;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-
-import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-import es.ucm.camelup.view.dto.BetDto;
+import java.awt.event.MouseEvent;
 
 public class PutTileView extends JDialog{
 	

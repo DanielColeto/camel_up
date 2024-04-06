@@ -1,8 +1,8 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-import es.ucm.camelup.view.dto.BetDto;
 
 import javax.swing.*;
 import java.awt.*;
@@ -15,10 +15,12 @@ import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
 
 public class CamelBetView extends JDialog implements MouseListener {
 
-    private BetDto betDto;
+    private Bet bet;
+    private boolean isGameBet; // si la apuesta es por partida
 
-    public BetDto showView(String title) {
-        this.betDto = new BetDto();
+    public Bet showView(String title, boolean isGameBet) {
+        this.bet = new Bet();
+        this.isGameBet = isGameBet;
         init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
@@ -26,7 +28,7 @@ public class CamelBetView extends JDialog implements MouseListener {
         setModal(true);
         setVisible(true);
 
-        return betDto;
+        return bet;
     }
 
     private void init() {
@@ -52,7 +54,7 @@ public class CamelBetView extends JDialog implements MouseListener {
         JButton lose = new JButton("PERDERÁ");
         win.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                betDto.forWin = true;
+                bet.forWin = true;
                 setVisible(false);
                 dispose();
             }
@@ -60,7 +62,7 @@ public class CamelBetView extends JDialog implements MouseListener {
 
         lose.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                betDto.forWin = false;
+                bet.forWin = false;
                 setVisible(false);
                 dispose();
             }
@@ -78,8 +80,13 @@ public class CamelBetView extends JDialog implements MouseListener {
 
     private void selectCamel(MouseEvent e) {
         CamelView cView = ((CamelView) e.getSource());
-        betDto.color = cView.camello.color;
-        showWinLoseSelection(cView);
+        bet.camelColor = cView.camello.color;
+        if (isGameBet) {
+            // Si es apuesta por partida
+            showWinLoseSelection(cView);
+        } else {
+            dispose();
+        }
         this.repaint();
         this.revalidate();
     }

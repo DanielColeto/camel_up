@@ -1,7 +1,6 @@
 package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Bet;
-import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.util.ArrayList;
@@ -30,16 +29,12 @@ public class BetManager {
     /**
      * Apuesta por partida
      */
-    public boolean placeGameBet(CamelColor color, boolean forWin) {
-        Player player = playerManager.getCurrPlayer();
-        Bet bet = new Bet(forWin, player);
-        return addBet(gameBets, color, bet);
+    public boolean placeGameBet(Bet bet) {
+        return addBet(gameBets, bet.camelColor, bet);
     }
 
-    public boolean placeRoundBet(CamelColor color, boolean forWin) {
-        Player player = playerManager.getCurrPlayer();
-        Bet bet = new Bet(forWin, player);
-        return addBet(roundBets, color, bet);
+    public boolean placeRoundBet(Bet bet) {
+        return addBet(roundBets, bet.camelColor, bet);
     }
 
     private boolean addBet(Map<CamelColor, List<Bet>> betMap, CamelColor color, Bet bet) {
@@ -63,6 +58,13 @@ public class BetManager {
 
     public void checkRoundBets(CamelColor winner, CamelColor loser) {
         checkBets(roundBets, winner, loser, ROUND_PRIZES);
+    }
+
+    /**
+     * Vacía las apuestas por ronda
+     */
+    public void clearRoundBets() {
+        roundBets.clear();
     }
 
     private void checkBets(Map<CamelColor, List<Bet>> betMap, CamelColor winner, CamelColor loser, Integer[] prizes) {

@@ -1,13 +1,11 @@
 package es.ucm.camelup.logic.gameObjects;
 
-public class Bet {
-    public boolean forWin;
-    public Player player;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
-    public Bet(boolean forWin, Player player) {
-        this.forWin = forWin;
-        this.player = player;
-    }
+public class Bet {
+    public Boolean forWin;
+    public CamelColor camelColor;
+    public Player player;
 
     public boolean equals(Object obj) {
         if (obj == null) {

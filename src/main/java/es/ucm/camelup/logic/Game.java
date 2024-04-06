@@ -1,9 +1,9 @@
 package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.events.*;
+import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
@@ -76,9 +76,26 @@ public class Game implements EventListener {
 
     /**
      * Apostar partida
+     * @param bet apuesta a añadir
+     * @return devuelve true si no hay errores
      */
-    public boolean placeGameBet(CamelColor color, boolean forWin) {
-        boolean success = betManager.placeGameBet(color, forWin);
+    public boolean placeGameBet(Bet bet) {
+        bet.player = getCurrPlayer(); // especifica dueño de la apuesta
+        boolean success = betManager.placeGameBet(bet);
+        if (success) {
+            playerManager.nextPlayer();
+        }
+        return success;
+    }
+
+    /**
+     * Apostar ronda
+     * @param bet apuesta a añadir
+     * @return devuelve true si no hay errores
+     */
+    public boolean placeRoundBet(Bet bet) {
+        bet.player = getCurrPlayer(); // especifica dueño de la apuesta
+        boolean success = betManager.placeRoundBet(bet);
         if (success) {
             playerManager.nextPlayer();
         }
@@ -93,8 +110,19 @@ public class Game implements EventListener {
      * y pintamos en un recuadro al camello ganador y al perdedor.
      * */
     public void endGame(Camel winner, Camel loser) {
-    	betManager.checkGameBets(winner.color, loser.color);
+        //betManager.checkRoundBets();
+        //betManager.clearRoundBets();
+        betManager.checkGameBets(winner.color, loser.color);
     	gameView.addEndPane(winner, loser);
+    }
+
+    /**
+     * Fin de ronda
+     */
+    public void endRound() {
+        //betManager.checkRoundBets();
+        betManager.clearRoundBets();
+        notifyObservers(new StageEndedEvent(currentStage));
     }
 
 
@@ -102,7 +130,7 @@ public class Game implements EventListener {
     public void update(Event event) {
         if (event instanceof AllCamelsMovedEvent) {
             nextStage();
-            notifyObservers(new StageEndedEvent(currentStage));
+            endRound();
         } else if (event instanceof GameEndedEvent ev) {
             endGame(ev.winner, ev.loser);
         } else if (event instanceof CamelMovedEvent) {
