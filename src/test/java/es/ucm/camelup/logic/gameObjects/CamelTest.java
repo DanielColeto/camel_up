@@ -24,4 +24,10 @@ public class CamelTest {
     public void testGetPosition() {
         assertEquals(camel.getPosition(), 0);
     }
+    
+    @Test
+    public void testHasMoved() {
+    	this.camel.setHasMoved(true);
+    	assertEquals(true, this.camel.getHasMoved());
+    }
 }

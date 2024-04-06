@@ -7,6 +7,9 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CamelsContainerTest {
     private CamelsContainer camelsContainer;
     @Before
@@ -59,7 +62,7 @@ public class CamelsContainerTest {
         assertEquals(2, camel4.getPosition());
         assertEquals(2, camel2.getPosition());
     }
-
+    
     @Test
     public void remainingTest() {
         // numero de camellos que faltan por mover
@@ -70,4 +73,71 @@ public class CamelsContainerTest {
         camelsContainer.moveCamel(camel1, 2);
         assertEquals(1, camelsContainer.getNumUnmovedCamels());
     }
+    
+    /**
+     * Estos test son válidos pero la función no la usamos de momento (a no ser que la recuperemos).
+     * /
+    /*
+    @Test
+    public void getUnmovedColorCamelsTest1() {
+    	Camel camel1 = new Camel(CamelColor.GREEN, 0);
+    	camelsContainer.addCamel(camel1);
+    	List<CamelColor> colorSinMover = camelsContainer.getListOfUnmovedColorCamels();
+    	assertEquals(true, colorSinMover.contains(CamelColor.GREEN));
+    }
+    
+    @Test
+    public void getUnmovedColorCamelsTest2() {
+    	//Lista de todos los colores de los camellos
+    	List<CamelColor> listaColores = new ArrayList(5);
+    	Camel camel1 = new Camel(CamelColor.GREEN, 0);
+    	listaColores.add(camel1.color);
+    	Camel camel2 = new Camel(CamelColor.RED, 0);
+    	listaColores.add(camel2.color);
+    	Camel camel3 = new Camel(CamelColor.PURPLE, 0);
+    	listaColores.add(camel3.color);
+    	Camel camel4 = new Camel(CamelColor.WHITE, 0);
+    	listaColores.add(camel4.color);
+    	Camel camel5 = new Camel(CamelColor.BLUE, 0);
+    	listaColores.add(camel5.color);
+    	camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        camelsContainer.addCamel(camel3);
+        camelsContainer.addCamel(camel4);
+        camelsContainer.addCamel(camel5);
+        //Lista de los camellos sin mover. --> Seran todos los colores al principio.
+    	List<CamelColor> colorSinMover = camelsContainer.getListOfUnmovedColorCamels();
+    	
+    	assertEquals(true, listaColores.containsAll(colorSinMover));
+    }
+    
+    @Test
+    public void getUnmovedColorCamelsTest3() {
+    	//Lista de todos los colores de los camellos
+    	List<CamelColor> listaColores = new ArrayList(5);
+    	Camel camel1 = new Camel(CamelColor.GREEN, 0);
+    	listaColores.add(camel1.color);
+    	Camel camel2 = new Camel(CamelColor.RED, 0);
+    	listaColores.add(camel2.color);
+    	Camel camel3 = new Camel(CamelColor.PURPLE, 0);
+    	listaColores.add(camel3.color);
+    	Camel camel4 = new Camel(CamelColor.WHITE, 0);
+    	//listaColores.add(camel4.color);
+    	Camel camel5 = new Camel(CamelColor.BLUE, 0);
+    	//listaColores.add(camel5.color);
+    	camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        camelsContainer.addCamel(camel3);
+        camelsContainer.addCamel(camel4);
+        camelsContainer.addCamel(camel5);
+        
+        camelsContainer.moveCamel(camel4, 2);
+        camelsContainer.moveCamel(camel5,  3);
+        
+        //Lista de los camellos sin mover. 
+    	List<CamelColor> colorSinMover = camelsContainer.getListOfUnmovedColorCamels();
+    	
+    	assertEquals(true, listaColores.containsAll(colorSinMover));
+    }
+    */
 }
