@@ -21,7 +21,7 @@ public class Player {
     }
     public String getAlias() {return alias;}
     public Boolean placedTile() {
-        return tilePosition.equals(-1);
+        return !tilePosition.equals(-1);
     }
     public Integer getTilePosition() {
         return tilePosition;
