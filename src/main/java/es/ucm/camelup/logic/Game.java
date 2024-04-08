@@ -33,6 +33,7 @@ public class Game implements EventListener {
     public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
         this.camelManager = new CamelManager();
+        this.tileManager = new TileManager();
         camelManager.subscribe(this);
         this.betManager = new BetManager();
         this.gameView = gameView;
@@ -108,7 +109,7 @@ public class Game implements EventListener {
     
     public boolean addTile(Tile tile) {
     	tile.player = getCurrPlayer();
-    	boolean success = tileManager.addTile(0, tile);
+    	boolean success = tileManager.addTile(tile);
     	if (success) {
     		playerManager.nextPlayer();
     	}

@@ -12,8 +12,8 @@ public class TileManager {
     public TileManager() {
     }
     
-    public boolean addTile(int posicion, Tile tile) {
-    	Tiles[posicion] = tile;
+    public boolean addTile(Tile tile) {
+    	Tiles[tile.position] = tile;
     	return true;
     }
     

@@ -164,10 +164,10 @@ public class ActionsView extends JPanel {
 
 	private Tile seleccionLoseta() {
 		PutTileView tileView = new PutTileView();
-		Tile tile = null;//tileView//.showView(texto, isGameBet);
-		/*if (tile.position == null || tile.ahead == null) {
+		Tile tile = tileView.showView();
+		if (tile.position == null || tile.ahead == null) {
 			tile = null;
-		}*/
+		}
 
 		return tile;
 	}
