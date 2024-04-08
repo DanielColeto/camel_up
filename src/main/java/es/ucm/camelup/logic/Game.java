@@ -142,4 +142,12 @@ public class Game implements EventListener {
     public List<Player> getWinner() {
     	return playerManager.getWinner();
     }
+    /*
+    public void restartGame() {
+    	Integer numPlayers = playerManager.getPlayers().size();
+    	GameView newGameView = new GameView(numPlayers);
+    	new Game(numPlayers, newGameView);
+    	newGameView.repaintViews();
+    }
+	*/
 }

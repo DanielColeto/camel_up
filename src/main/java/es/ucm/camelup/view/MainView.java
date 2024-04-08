@@ -17,7 +17,7 @@ public class MainView extends JFrame {
         initFrame();
     }
 
-    private void initFrame() {
+    public void initFrame() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setView(new WelcomeView(this), false);
 
@@ -27,7 +27,7 @@ public class MainView extends JFrame {
 
     public void initGame(Integer nPlayers) {
         // Mostramos el tablero
-        setView(new GameView(nPlayers), true);
+        setView(new GameView(nPlayers, this), true);
     }
 
     private void setView(Container pane, Boolean fullScreen) {

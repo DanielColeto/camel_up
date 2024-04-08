@@ -5,6 +5,8 @@ import es.ucm.camelup.logic.gameObjects.*;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.List;
 
 public class GameView extends JPanel {
@@ -18,16 +20,16 @@ public class GameView extends JPanel {
     private ActionsView actionsView;
     private ToolbarView toolbarView;
 
-    public GameView(Integer nPlayers) {
+    public GameView(Integer nPlayers, MainView mainView) {
         super(new BorderLayout());
         this.game = new Game(nPlayers, this);
-        init();
+        init(mainView);
     }
 
-    private void init() {
+    private void init(MainView mainView) {
         addBoard();
         addActionsPane();
-        addMenuBar();
+        addMenuBar(mainView);
     }
 
     private void addBoard() {
@@ -35,8 +37,8 @@ public class GameView extends JPanel {
         this.add(boardView, BorderLayout.CENTER);
     }
 
-    private void addMenuBar() {
-        this.toolbarView = new ToolbarView(this);
+    private void addMenuBar(MainView mainView) {
+        this.toolbarView = new ToolbarView(this, mainView);
         this.add(toolbarView, BorderLayout.NORTH);
     }
 
@@ -61,10 +63,17 @@ public class GameView extends JPanel {
     }
     
 	private void showWinnerDialog() {
+		//Lista de ganadores
 		List<Player> winners = game.getWinner();
+		
+		//JDialog que sale al acabarse la partida
 		JDialog d = new JDialog();
-		d.setSize(300, 100);
+		d.setSize(500, 120);
 		d.setLocationRelativeTo(null);
+		//Panel que añadimos al JDialog para que sea más sencillo modificar las cosas con forma de rejilla 2,1.
+		JPanel panelJdialog = new JPanel(new GridLayout(2,1));
+		
+		//Configuramos el texto de los ganadores.
 		JLabel label = new JLabel();
 		if(winners.size() == 1) {
 			label.setText("GANADOR: " + winners.get(0).getAlias());
@@ -86,9 +95,26 @@ public class GameView extends JPanel {
 			label.setText(label.getText() + ganadores);
 		}
 		label.setHorizontalAlignment(SwingConstants.CENTER);
-		d.add(label);
+		panelJdialog.add(label);
+		/*
+		//Boton que añadimos a la rejilla.
+		JButton boton = new JButton("JUGAR DE NUEVO");
+		boton.setSize(new Dimension(600,60));
+		boton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				game.restartGame();
+			}
+		});
+		panelJdialog.add(boton);
+		*/
+		//Añadimos el panel y especificaciones del JDialog.
+		d.add(panelJdialog);
 		d.setModal(false);
 		d.setTitle("GAME STATS");
 		d.setVisible(true);
+		
+		
 	}
+	
+	
 }

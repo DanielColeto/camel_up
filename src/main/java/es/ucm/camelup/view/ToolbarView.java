@@ -12,9 +12,11 @@ public class ToolbarView extends JPanel {
      * Represental la vista del menu superior
      */
     GameView gameView;
-    public ToolbarView(GameView gameView) {
+    MainView mainView;
+    public ToolbarView(GameView gameView, MainView mainView) {
         super(new FlowLayout(FlowLayout.LEFT));
         this.gameView = gameView;
+        this.mainView = mainView;
         init();
     }
     public void repaintView() {
@@ -44,5 +46,13 @@ public class ToolbarView extends JPanel {
         });
         this.add(rulesBtn);
         this.add(exitBtn);
+        
+        JButton restartGame = new JButton("Reiniciar partida");
+        restartGame.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+            	mainView.initFrame();
+            }
+        });
+        this.add(restartGame);
     }
 }
