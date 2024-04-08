@@ -28,21 +28,11 @@ public class TileManager {
         }
 
         if (tile.player.placedTile()) {
-            moveTile(tile.player.getTilePosition(), tile.position);
-        } else {
-            tiles.put(tile.position, tile);
+            // elimina la loseta anterior si existia
+            tiles.put(tile.player.getTilePosition(), null);
         }
-    }
 
-    /**
-     * Mueve la loseta existente a otra posición
-     * @param oldPos posición actual
-     * @param newPos posición deseada
-     */
-    public void moveTile(Integer oldPos, Integer newPos) {
-        Tile tile = tiles.get(oldPos);
-        tiles.put(oldPos, null);
-        tiles.put(newPos, tile);
+        tiles.put(tile.position, tile);
     }
     
     public Tile tileInPosition(int posicion) {
