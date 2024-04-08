@@ -3,6 +3,7 @@ package es.ucm.camelup.view;
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
@@ -132,13 +133,19 @@ public class ActionsView extends JPanel {
 
 		ponerLoseta.setHorizontalTextPosition(JLabel.CENTER);
 		ponerLoseta.setVerticalTextPosition(JLabel.CENTER);
-		
+
 		quitarFondoBtn(ponerLoseta);
 		
 		ponerLoseta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				PutTileView losetas = new PutTileView();
-				gameView.repaintViews();	
+				Tile tile = seleccionLoseta();
+				if (tile != null) {
+					boolean success = game.addTile(tile);
+					if (!success) {
+						showErrorDialog("<html>No se puede colocar la loseta en la posición seleccionada</html>");
+					}
+					gameView.repaintViews();
+				}
 			}
 		});
     	
@@ -153,6 +160,16 @@ public class ActionsView extends JPanel {
 		}
 
 		return bet;
+	}
+
+	private Tile seleccionLoseta() {
+		PutTileView tileView = new PutTileView();
+		Tile tile = null;//tileView//.showView(texto, isGameBet);
+		/*if (tile.position == null || tile.ahead == null) {
+			tile = null;
+		}*/
+
+		return tile;
 	}
 
 	private void showErrorDialog(String text) {
