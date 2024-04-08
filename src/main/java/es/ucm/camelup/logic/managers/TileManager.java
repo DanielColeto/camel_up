@@ -23,7 +23,7 @@ public class TileManager {
             // el orden importa
             throw new TilePositionNotChanged(tile.position);
         }
-        if (tiles.get(tile.position) == null) {
+        if (tiles.get(tile.position) != null) {
             throw new PositionAlreadyHasTile(tile.position + 1);
         }
 
