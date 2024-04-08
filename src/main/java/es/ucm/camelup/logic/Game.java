@@ -165,4 +165,8 @@ public class Game implements EventListener {
     }
 	*/
     
+    public Tile tileInPosition(int position) {
+    	return tileManager.tileInPosition(position);
+    }
+    
 }

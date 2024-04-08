@@ -2,6 +2,7 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.properties.GameProperties;
 
@@ -74,7 +75,22 @@ public class BoardView extends JPanel {
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
             
             JPanel cell = new JPanel();
-            cell.setBackground(Color.ORANGE);
+            Color colorCelda = Color.ORANGE;
+            
+            Tile tile = game.tileInPosition((currentPage * NUM_CELLS_PAGE) + i);
+            
+            if(tile != null) {
+            	if(tile.ahead) {
+            		colorCelda = Color.GREEN;
+            	}
+            	else {
+            		colorCelda = Color.RED;
+            	}
+            	JLabel labelPlayer = new JLabel(tile.player.getAlias());
+            	cell.add(labelPlayer);
+            }
+            
+            cell.setBackground(colorCelda);
         	cell.setBounds(i* GameProperties.CELL_SIZE +  hueco * (i + 1) , GameProperties.CELL_SIZE - 30
         			,GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
         	
