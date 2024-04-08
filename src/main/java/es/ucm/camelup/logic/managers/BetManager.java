@@ -80,37 +80,41 @@ public class BetManager {
     }
 
 
-	public boolean placeRoundBet(CamelColor color, PlayerManager playerManager,Bet bet) {
-	    // Verifica si ya hay tres apuestas para el camello especificado en esta ronda
-	    if (roundBets.containsKey(color) && roundBets.get(color).size() >= 3) {
-	        return false;
-	    }
-	
-	    // Obtiene el jugador actual del PlayerManager
-	    Player currentPlayer = playerManager.getCurrPlayer();
-	
-	    return addBet(roundBets, color, bet);
-	}
-	
-	public void checkRoundBets(CamelColor winner) {
-	    // Verifica si hay apuestas para el camello ganador en esta ronda
-	    if (roundBets.containsKey(winner)) {
-	        // Obtiene la lista de apuestas para el camello ganador
-	        List<Bet> bets = roundBets.get(winner);
-	        
-	        // Calcula el número de apuestas para el camello ganador en esta ronda
-	        int betCount = bets.size();
+    public boolean placeRoundBet(Bet bet) {
+        CamelColor color = bet.camelColor;
 
-	        // Calcula los premios en función del número de apuestas
-	        int[] prizes = {5, 3, 2}; // Premios por orden: 5, 3, 2
-	        for (int i = 0; i < Math.min(betCount, prizes.length); i++) {
-	            // Obtiene el jugador que realizó la apuesta en la posición i
-	            Player player = bets.get(i).player;
-	            
-	            // Otorga el premio al jugador
-	            player.addMoney(prizes[i]);
-	        }
-	    }
-	}
+        // Verifica si ya hay tres apuestas para el camello especificado en esta ronda
+        if (roundBets.containsKey(color) && roundBets.get(color).size() >= 3) {
+            return false; // Se ha alcanzado el límite de apuestas para este camello en esta ronda
+        }
 
+        // Añade la apuesta a la lista de apuestas por ronda
+        List<Bet> bets = roundBets.getOrDefault(color, new ArrayList<>());
+        bets.add(bet);
+        roundBets.put(color, bets);
+        
+        return true;
+    }
+	
+    public void checkRoundBets(CamelColor winner) {
+        // Verifica si hay apuestas para el camello ganador en esta ronda
+        if (roundBets.containsKey(winner)) {
+            // Obtiene la lista de apuestas para el camello ganador
+            List<Bet> bets = roundBets.get(winner);
+            
+            // Calcula el número de apuestas para el camello ganador en esta ronda
+            int betCount = bets.size();
+
+            // Calcula los premios en función del número de apuestas
+            int[] prizes = {5, 3, 2}; // Premios por orden: 5, 3, 2
+            for (int i = 0; i < Math.min(betCount, prizes.length); i++) {
+                // Obtiene el jugador que realizó la apuesta en la posición i
+                Player player = bets.get(i).player;
+                
+                // Otorga el premio al jugador
+                player.addMoney(prizes[i]);
+            }
+        }
+
+}
 }
