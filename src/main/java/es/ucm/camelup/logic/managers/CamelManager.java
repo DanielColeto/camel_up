@@ -78,15 +78,20 @@ public class CamelManager {
         Camel selectedCamel = camelsContainer.selectRandomUnmovedCamel();
 		if (selectedCamel != null) {
 			// Calcular la nueva posición del camello
-			int newPosition = selectedCamel.getPosition() + getRandomSteps();
-			tileManager.recibirRecompensa(newPosition);
+			int newPosition = selectedCamel.getPosition() + 1;
 			
 			//Calcula la nueva posicion despues de caer en el Tile. Se podría cambiar para visualizar al camello yendo al tile y moviendose despues.
 			//newPosition = posicionModificadaPorTile(newPosition);
 			
 			//mover el camello
-			Integer newHeight = camelsContainer.moveCamel(selectedCamel, newPosition);
-			notifyObservers(new CamelMovedEvent(selectedCamel, newHeight));
+			camelsContainer.moveCamel(selectedCamel, newPosition);
+
+			Tile tile = tileManager.recibirRecompensa(newPosition);
+			// si hay una loseta - saltar
+			if (tile != null)
+				camelsContainer.tileJump(tile);
+
+			notifyObservers(new CamelMovedEvent(selectedCamel));//, newHeight));
 
 			if (camelsContainer.getNumUnmovedCamels() == 0) {
 				Camel winner = camelsContainer.getWinner();
