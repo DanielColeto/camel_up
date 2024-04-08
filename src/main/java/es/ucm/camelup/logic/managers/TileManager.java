@@ -46,13 +46,13 @@ public class TileManager {
     }
     
     public Tile tileInPosition(int posicion) {
-    	return Tiles[posicion];
+    	return tiles.get(posicion);
     }
     
     public void recibirRecompensa(int posicion) {
-    	if(Tiles[posicion] != null) {
+    	if(tiles.get(posicion) != null) {
     		//De momento hacemos que añada 1 moneda, da igual el numero de camellos que la pisen.
-    		Tiles[posicion].player.addMoney(1);
+    		tiles.get(posicion).player.addMoney(1);
     	}
     }
   
