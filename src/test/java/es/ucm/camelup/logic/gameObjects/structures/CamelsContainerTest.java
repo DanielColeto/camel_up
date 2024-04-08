@@ -117,7 +117,7 @@ public class CamelsContainerTest {
         camelsContainer.addCamel(camel2);
         camelsContainer.moveCamel(camel1, 17); 
         camelsContainer.moveCamel(camel2, 17); 
-        assertEquals(camel2, camelsContainer.getWinner(17));
+        assertEquals(camel2, camelsContainer.getWinner());
     }
     
     @Test

@@ -97,11 +97,11 @@ public class BetManager {
     }
 	
     public void checkRoundBets(CamelColor winner, CamelColor runnerUp) {
-        for (CamelColor key : gameBets.keySet()) {
+        for (CamelColor key : roundBets.keySet()) {
             if (key == winner) {
                 // si ha quedado primero
                 int i = 0;
-                for (Bet b : gameBets.get(key)) {
+                for (Bet b : roundBets.get(key)) {
                     if (i < ROUND_PRIZES.length)
                         b.player.addMoney(ROUND_PRIZES[i]);
                     else {
@@ -111,11 +111,11 @@ public class BetManager {
                 }
             } else if (key == runnerUp) {
                 // si ha quedado segundo
-                for (Bet b : gameBets.get(key)) {
+                for (Bet b : roundBets.get(key)) {
                     b.player.addMoney(RUNNER_UP_ROUND_PRIZE);
                 }
             } else {
-                for (Bet b : gameBets.get(key)) {
+                for (Bet b : roundBets.get(key)) {
                     b.player.subtractMoney(BET_FAIL_FINE);
                 }
             }

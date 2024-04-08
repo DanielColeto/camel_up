@@ -121,18 +121,20 @@ public class CamelsContainer {
     }
 
 
-    public Camel getWinner(int position) {
-    	return camels.get(position).getLast();
+    public Camel getWinner() {
+        List<Camel> ordList = getOrderedCamelList();
+    	return ordList.isEmpty() ? null : ordList.get(ordList.size() - 1);
+    }
+
+    public Camel getRunnerUp() {
+        // Segundo puesto
+        List<Camel> ordList = getOrderedCamelList();
+        return ordList.isEmpty() ? null : ordList.get(ordList.size() - 2);
     }
 
     public Camel getLoser() {
-    	for(CamelStack stack: camels.values()) {
-    		if(!stack.isEmpty()) {
-    			return stack.getFirst();
-    		}
-    	}
-
-        return null;
+        List<Camel> ordList = getOrderedCamelList();
+        return ordList.isEmpty() ? null : ordList.get(0);
     }
 
     /*public List<CamelColor> getListOfUnmovedColorCamels(){

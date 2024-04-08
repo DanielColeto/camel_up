@@ -122,8 +122,8 @@ public class Game implements EventListener {
      * Para el final de partida de momento comprobamos las apuestas de partida
      * y pintamos en un recuadro al camello ganador y al perdedor.
      * */
-    public void endGame(Camel winner, Camel loser) {
-        //betManager.checkRoundBets();
+    public void endGame(Camel winner, Camel runnerUp, Camel loser) {
+        betManager.checkRoundBets(winner.color, runnerUp.color);
         betManager.clearRoundBets();
         betManager.checkGameBets(winner.color, loser.color);
     	gameView.addEndPane(winner, loser);
@@ -132,8 +132,8 @@ public class Game implements EventListener {
     /**
      * Fin de ronda
      */
-    public void endRound() {
-        //betManager.checkRoundBets();
+    public void endRound(Camel winner, Camel runnerUp) {
+        betManager.checkRoundBets(winner.color, runnerUp.color);
         betManager.clearRoundBets();
         notifyObservers(new StageEndedEvent(currentStage));
     }
@@ -141,11 +141,11 @@ public class Game implements EventListener {
 
     @Override
     public void update(Event event) {
-        if (event instanceof AllCamelsMovedEvent) {
+        if (event instanceof AllCamelsMovedEvent ev) {
             nextStage();
-            endRound();
+            endRound(ev.winner, ev.runnerUp);
         } else if (event instanceof GameEndedEvent ev) {
-            endGame(ev.winner, ev.loser);
+            endGame(ev.winner, ev.runnerUp, ev.loser);
         } else if (event instanceof CamelMovedEvent) {
             // pasamos evento a los demás
             notifyObservers(event);

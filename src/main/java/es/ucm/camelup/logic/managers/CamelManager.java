@@ -82,13 +82,16 @@ public class CamelManager {
 			notifyObservers(new CamelMovedEvent(selectedCamel, newHeight));
 
 			if (camelsContainer.getNumUnmovedCamels() == 0) {
-				notifyObservers(new AllCamelsMovedEvent());
+				Camel winner = camelsContainer.getWinner();
+				Camel runnerUp = camelsContainer.getRunnerUp();
+				notifyObservers(new AllCamelsMovedEvent(winner, runnerUp));
 				camelsContainer.resetForNextRound();
 			}
 			if(newPosition >= GameProperties.NUM_CELLS) {
-				Camel winner = camelsContainer.getWinner(newPosition);
+				Camel winner = camelsContainer.getWinner();
+				Camel runnerUp = camelsContainer.getRunnerUp();
 				Camel loser = camelsContainer.getLoser();
-				notifyObservers(new GameEndedEvent(winner, loser));
+				notifyObservers(new GameEndedEvent(winner, runnerUp, loser));
 			}
 		}
     }
