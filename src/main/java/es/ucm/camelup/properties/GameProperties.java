@@ -29,4 +29,7 @@ public class GameProperties {
     // DADO
     public static final int MAX_STEPS = 3;
     public static final int MIN_STEPS = 1;
+
+    // APUESTAS
+    public static final int MAX_ROUND_BETS_CAMEL = 3;
 }

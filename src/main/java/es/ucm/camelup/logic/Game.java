@@ -2,14 +2,14 @@ package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Bet;
-import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.managers.BetManager;
-import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
+import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.view.GameView;
 
 import java.util.ArrayList;
@@ -34,7 +34,7 @@ public class Game implements EventListener {
         this.playerManager = new PlayerManager(playerCount);
         this.camelManager = new CamelManager();
         camelManager.subscribe(this);
-        this.betManager = new BetManager(camelManager, playerManager);
+        this.betManager = new BetManager();
         this.gameView = gameView;
         currentStage = 1;
     }
@@ -99,7 +99,7 @@ public class Game implements EventListener {
     */
     public boolean placeRoundBet(Bet bet) {
         bet.player = getCurrPlayer(); // especifica dueño de la apuesta
-        boolean success = betManager.placeRoundBet(null, playerManager, bet);
+        boolean success = betManager.placeRoundBet(bet);
         if (success) {
             playerManager.nextPlayer();
         }
@@ -124,7 +124,7 @@ public class Game implements EventListener {
      * */
     public void endGame(Camel winner, Camel loser) {
         //betManager.checkRoundBets();
-        //betManager.clearRoundBets();
+        betManager.clearRoundBets();
         betManager.checkGameBets(winner.color, loser.color);
     	gameView.addEndPane(winner, loser);
     }

@@ -82,9 +82,9 @@ public class CamelsContainerTest {
         Camel camel2 = new Camel(CamelColor.GREEN, 1);
         camelsContainer.addCamel(camel1);
         camelsContainer.addCamel(camel2);
-        List<CamelColor> list = camelsContainer.getOrderedCamelList();
-        assertEquals(list.get(0), CamelColor.BLUE); // el ultimo es AZUL
-        assertEquals(list.get(1), CamelColor.GREEN);
+        List<Camel> list = camelsContainer.getOrderedCamelList();
+        assertEquals(list.get(0).color, CamelColor.BLUE); // el ultimo es AZUL
+        assertEquals(list.get(1).color, CamelColor.GREEN);
     }
 
     @Test
@@ -95,9 +95,9 @@ public class CamelsContainerTest {
         camelsContainer.addCamel(camel1);
         camelsContainer.addCamel(camel2);
         camelsContainer.moveCamel(camel1, 2); // avanzamos AZUL, es primero
-        List<CamelColor> list = camelsContainer.getOrderedCamelList();
-        assertEquals(list.get(0), CamelColor.GREEN); // el ultimo es VERDE
-        assertEquals(list.get(1), CamelColor.BLUE);
+        List<Camel> list = camelsContainer.getOrderedCamelList();
+        assertEquals(list.get(0).color, CamelColor.GREEN); // el ultimo es VERDE
+        assertEquals(list.get(1).color, CamelColor.BLUE);
     }
     
     @Test

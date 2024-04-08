@@ -2,7 +2,6 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Bet;
-import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.properties.GameProperties;
 
@@ -92,7 +91,7 @@ public class ActionsView extends JPanel {
 				if (bet != null) {
 					boolean success = game.placeRoundBet(bet);
 					if (!success) {
-						showErrorDialog("<html>Ya ha apostado por este camello<br>en esta partida. Vuelva a apostar</html>");
+						showErrorDialog("<html>Se ha superado el límite de apuestas por este camello.<br>Vuelva a apostar.</html>");
 					}
 					gameView.repaintViews();
 				}

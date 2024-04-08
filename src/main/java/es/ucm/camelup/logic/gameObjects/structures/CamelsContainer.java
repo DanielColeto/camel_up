@@ -1,7 +1,6 @@
 package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.util.*;
 
@@ -112,12 +111,10 @@ public class CamelsContainer {
      * Devuelve la lista de colores de camellos(identificador)
      * ordenados de ÚLTIMO a PRIMERO
      */
-    public List<CamelColor> getOrderedCamelList() {
-        List<CamelColor> standings = new ArrayList<>();
+    public List<Camel> getOrderedCamelList() {
+        List<Camel> standings = new ArrayList<>();
         for(CamelStack stack: camels.values()) {
-            for (Camel camel: stack) {
-                standings.add(camel.color);
-            }
+            standings.addAll(stack);
         }
 
         return standings;

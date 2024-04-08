@@ -2,12 +2,13 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
-import es.ucm.camelup.logic.gameObjects.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static es.ucm.camelup.properties.GameProperties.MAX_ROUND_BETS_CAMEL;
 
 public class BetManager {
     /**
@@ -16,13 +17,11 @@ public class BetManager {
      */
 	private static final Integer[] GAME_PRIZES = {8, 5, 3, 2};
 	private static final Integer[] ROUND_PRIZES = {5, 3, 2};
+    private static final Integer RUNNER_UP_ROUND_PRIZE = 1;
+    private static final Integer BET_FAIL_FINE = 1; // multa fallo apuesta ronda
 	private Map<CamelColor, List<Bet>> gameBets;
     private Map<CamelColor, List<Bet>> roundBets;
-    private CamelManager camelManager;
-    private PlayerManager playerManager;
-    public BetManager(CamelManager camelManager, PlayerManager playerManager) {
-        this.camelManager = camelManager;
-        this.playerManager = playerManager;
+    public BetManager() {
         this.gameBets = new HashMap<>();
         this.roundBets = new HashMap<>();
     }
@@ -50,7 +49,28 @@ public class BetManager {
     }
 
     public void checkGameBets(CamelColor winner, CamelColor loser) {
-        checkBets(gameBets, winner, loser, GAME_PRIZES);
+        for (CamelColor key : gameBets.keySet()) {
+            if (key == winner || key == loser) {
+                boolean isWinnerCamel = (key == winner);
+                int i = 0;
+                for (Bet b : gameBets.get(key)) {
+                    if (b.forWin == isWinnerCamel) {
+                        if (i < GAME_PRIZES.length) {
+                            b.player.addMoney(GAME_PRIZES[i]);
+                        } else {
+                            b.player.addMoney(1);
+                        }
+                        i++;
+                    } else {
+                        b.player.subtractMoney(BET_FAIL_FINE);
+                    }
+                }
+            } else {
+                for (Bet b : gameBets.get(key)) {
+                    b.player.subtractMoney(BET_FAIL_FINE);
+                }
+            }
+        }
     }
 
     /**
@@ -60,32 +80,12 @@ public class BetManager {
         roundBets.clear();
     }
 
-    private void checkBets(Map<CamelColor, List<Bet>> betMap, CamelColor winner, CamelColor loser, Integer[] prizes) {
-        for (CamelColor key : betMap.keySet()) {
-            boolean isWinnerCamel = (key == winner);
-            int i = 0;
-            for (Bet b : betMap.get(key)) {
-                if (b.forWin == isWinnerCamel) {
-                    if (i < prizes.length) {
-                        b.player.addMoney(prizes[i]);
-                    } else {
-                        b.player.addMoney(1);
-                    }
-                    i++;
-                } else {
-                    b.player.subtractMoney(1);
-                }
-            }
-        }
-    }
-
 
     public boolean placeRoundBet(Bet bet) {
         CamelColor color = bet.camelColor;
-
-        // Verifica si ya hay tres apuestas para el camello especificado en esta ronda
-        if (roundBets.containsKey(color) && roundBets.get(color).size() >= 3) {
-            return false; // Se ha alcanzado el límite de apuestas para este camello en esta ronda
+        if (roundBets.containsKey(color) && roundBets.get(color).size() >= MAX_ROUND_BETS_CAMEL) {
+            // Se ha alcanzado el límite de apuestas para este camello en esta ronda
+            return false;
         }
 
         // Añade la apuesta a la lista de apuestas por ronda
@@ -96,25 +96,30 @@ public class BetManager {
         return true;
     }
 	
-    public void checkRoundBets(CamelColor winner) {
-        // Verifica si hay apuestas para el camello ganador en esta ronda
-        if (roundBets.containsKey(winner)) {
-            // Obtiene la lista de apuestas para el camello ganador
-            List<Bet> bets = roundBets.get(winner);
-            
-            // Calcula el número de apuestas para el camello ganador en esta ronda
-            int betCount = bets.size();
-
-            // Calcula los premios en función del número de apuestas
-            int[] prizes = {5, 3, 2}; // Premios por orden: 5, 3, 2
-            for (int i = 0; i < Math.min(betCount, prizes.length); i++) {
-                // Obtiene el jugador que realizó la apuesta en la posición i
-                Player player = bets.get(i).player;
-                
-                // Otorga el premio al jugador
-                player.addMoney(prizes[i]);
+    public void checkRoundBets(CamelColor winner, CamelColor runnerUp) {
+        for (CamelColor key : gameBets.keySet()) {
+            if (key == winner) {
+                // si ha quedado primero
+                int i = 0;
+                for (Bet b : gameBets.get(key)) {
+                    if (i < ROUND_PRIZES.length)
+                        b.player.addMoney(ROUND_PRIZES[i]);
+                    else {
+                        b.player.addMoney(1);
+                    }
+                    i++;
+                }
+            } else if (key == runnerUp) {
+                // si ha quedado segundo
+                for (Bet b : gameBets.get(key)) {
+                    b.player.addMoney(RUNNER_UP_ROUND_PRIZE);
+                }
+            } else {
+                for (Bet b : gameBets.get(key)) {
+                    b.player.subtractMoney(BET_FAIL_FINE);
+                }
             }
         }
+    }
 
-}
 }
