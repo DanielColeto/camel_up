@@ -23,10 +23,10 @@ public class PutTileView extends JDialog{
 	
     private void init() {
     	JPanel losetas = new JPanel(new GridLayout(4, 4));
-    	losetas.setPreferredSize(new Dimension(10, 220));
-
-        for (int i = 0; i < 16; i++) { //Creamos una matriz con las idstintas losetas que se pueden selecionar
-        	ImageIcon imageIcon = new ImageIcon("./imagenes/iconos/poner_loseta.gif"); 
+    	losetas.setPreferredSize(new Dimension(100, 200));
+    	losetas.setBackground(new Color(251,176,92));
+        for (int img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las idstintas losetas que se pueden selecionar
+        	ImageIcon imageIcon = new ImageIcon("./imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".png"); 
             Image image = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
             ImageIcon scaledImageIcon = new ImageIcon(image);
             JLabel label = new JLabel(scaledImageIcon);
@@ -42,7 +42,7 @@ public class PutTileView extends JDialog{
         JLabel title = new JLabel("SELECCIONE LA CASILLA");
         title.setHorizontalAlignment(SwingConstants.CENTER);
         
-        //Añadimos el titulo y las casillas a la ventana
+        //Anadimos el titulo y las casillas a la ventana
         this.add(title, BorderLayout.NORTH);
         this.add(losetas, BorderLayout.NORTH);
         

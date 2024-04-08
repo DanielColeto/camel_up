@@ -56,8 +56,8 @@ public class ActionsView extends JPanel {
 		acciones.add(crearApostarRondaBtn());
 		acciones.add(crearApostarPartidaBtn());
 		acciones.setBackground(new Color(250,235,190));
-		acciones.setPreferredSize(new Dimension(400, 0));
-		this.add(acciones,BorderLayout.WEST);	
+		acciones.setPreferredSize(new Dimension(170, 0));
+		this.add(acciones,BorderLayout.WEST);
 	}
 	
     private JButton crearTirarDadoBtn() {
