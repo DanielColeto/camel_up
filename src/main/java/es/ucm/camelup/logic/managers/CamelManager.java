@@ -78,7 +78,7 @@ public class CamelManager {
         Camel selectedCamel = camelsContainer.selectRandomUnmovedCamel();
 		if (selectedCamel != null) {
 			// Calcular la nueva posición del camello
-			int newPosition = selectedCamel.getPosition() + 1;
+			int newPosition = selectedCamel.getPosition() + getRandomSteps();
 			
 			//Calcula la nueva posicion despues de caer en el Tile. Se podría cambiar para visualizar al camello yendo al tile y moviendose despues.
 			//newPosition = posicionModificadaPorTile(newPosition);
