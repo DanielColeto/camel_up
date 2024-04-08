@@ -2,10 +2,12 @@ package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Bet;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.managers.BetManager;
+import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.view.GameView;
@@ -23,6 +25,7 @@ public class Game implements EventListener {
     private CamelManager camelManager;
     private PlayerManager playerManager;
     private BetManager betManager;
+    private TileManager tileManager;
     private GameView gameView;
 
     List<EventListener> observadores = new ArrayList<>();
@@ -92,13 +95,23 @@ public class Game implements EventListener {
      * Apostar ronda
      * @param bet apuesta a añadir
      * @return devuelve true si no hay errores
-     */
+     
+    */
     public boolean placeRoundBet(Bet bet) {
         bet.player = getCurrPlayer(); // especifica dueño de la apuesta
-        boolean success = betManager.placeRoundBet(bet);
+        boolean success = betManager.placeRoundBet(null, playerManager, bet);
         if (success) {
             playerManager.nextPlayer();
         }
+        return success;
+    }
+    
+    public boolean addTile(Tile tile) {
+    	tile.player = getCurrPlayer();
+    	boolean success = tileManager.addTile(0, tile);
+    	if (success) {
+    		playerManager.nextPlayer();
+    	}
         return success;
     }
     
