@@ -2,6 +2,7 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.logic.gameObjects.Player;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,10 +34,6 @@ public class BetManager {
         return addBet(gameBets, bet.camelColor, bet);
     }
 
-    public boolean placeRoundBet(Bet bet) {
-        return addBet(roundBets, bet.camelColor, bet);
-    }
-
     private boolean addBet(Map<CamelColor, List<Bet>> betMap, CamelColor color, Bet bet) {
         if (betMap.containsKey(color)) {
             if (betMap.get(color).contains(bet)) {
@@ -54,10 +51,6 @@ public class BetManager {
 
     public void checkGameBets(CamelColor winner, CamelColor loser) {
         checkBets(gameBets, winner, loser, GAME_PRIZES);
-    }
-
-    public void checkRoundBets(CamelColor winner, CamelColor loser) {
-        checkBets(roundBets, winner, loser, ROUND_PRIZES);
     }
 
     /**
@@ -85,4 +78,39 @@ public class BetManager {
             }
         }
     }
+
+
+	public boolean placeRoundBet(CamelColor color, PlayerManager playerManager,Bet bet) {
+	    // Verifica si ya hay tres apuestas para el camello especificado en esta ronda
+	    if (roundBets.containsKey(color) && roundBets.get(color).size() >= 3) {
+	        return false;
+	    }
+	
+	    // Obtiene el jugador actual del PlayerManager
+	    Player currentPlayer = playerManager.getCurrPlayer();
+	
+	    return addBet(roundBets, color, bet);
+	}
+	
+	public void checkRoundBets(CamelColor winner) {
+	    // Verifica si hay apuestas para el camello ganador en esta ronda
+	    if (roundBets.containsKey(winner)) {
+	        // Obtiene la lista de apuestas para el camello ganador
+	        List<Bet> bets = roundBets.get(winner);
+	        
+	        // Calcula el número de apuestas para el camello ganador en esta ronda
+	        int betCount = bets.size();
+
+	        // Calcula los premios en función del número de apuestas
+	        int[] prizes = {5, 3, 2}; // Premios por orden: 5, 3, 2
+	        for (int i = 0; i < Math.min(betCount, prizes.length); i++) {
+	            // Obtiene el jugador que realizó la apuesta en la posición i
+	            Player player = bets.get(i).player;
+	            
+	            // Otorga el premio al jugador
+	            player.addMoney(prizes[i]);
+	        }
+	    }
+	}
+
 }

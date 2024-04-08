@@ -6,7 +6,8 @@ public class Bet {
     public Boolean forWin;
     public CamelColor camelColor;
     public Player player;
-
+    
+    
     public boolean equals(Object obj) {
         if (obj == null) {
             return false;
