@@ -4,7 +4,7 @@ public class Player {
     /**
      * Clase que representa el jugador
      */
-	private boolean tilePlaced = false;
+	private Integer tilePosition = -1; // si es -1 - no ha colocado losetas
     private Integer money = 0;
     private String alias;
     public Player(String alias) {
@@ -19,11 +19,14 @@ public class Player {
     public Integer getMoney() {
         return money;
     }
-    public String getAlias() {return alias;}    
-    public boolean getPlacedTile() {
-    	return tilePlaced;
+    public String getAlias() {return alias;}
+    public Boolean placedTile() {
+        return tilePosition.equals(-1);
     }
-    public void setTilePlaced(boolean tilePlaced) {
-    	this.tilePlaced = tilePlaced;
+    public Integer getTilePosition() {
+        return tilePosition;
+    }
+    public void setTilePosition(Integer tilePosition) {
+        this.tilePosition = tilePosition;
     }
 }

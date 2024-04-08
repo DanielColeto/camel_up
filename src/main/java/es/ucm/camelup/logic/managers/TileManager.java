@@ -1,26 +1,48 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
+import es.ucm.camelup.logic.exceptions.TileException;
+import es.ucm.camelup.logic.exceptions.TilePositionNotChanged;
 import es.ucm.camelup.logic.gameObjects.Tile;
 
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Clase encargada de almacenar las losetas
+ */
 public class TileManager {
-    /**
-     * 
-     * 
-     */
-	Tile Tiles[] = new Tile[16];
+	Map<Integer, Tile> tiles; // diccionario de losetas con clave posición
 
     public TileManager() {
+        this.tiles = new HashMap<>();
     }
     
-    public boolean addTile(Tile tile) {
-    	Tiles[tile.position] = tile;
-    	return true;
+    public void addTile(Tile tile) throws TileException {
+        if (tile.player.getTilePosition().equals(tile.position)) {
+            // el orden importa
+            throw new TilePositionNotChanged(tile.position);
+        }
+        if (tiles.get(tile.position) == null) {
+            throw new PositionAlreadyHasTile(tile.position + 1);
+        }
+
+        if (tile.player.placedTile()) {
+            moveTile(tile.player.getTilePosition(), tile.position);
+        } else {
+            tiles.put(tile.position, tile);
+        }
     }
-    
-    public boolean moveTile(int posicion, Tile tile) {
-    	Tiles[tile.position] = null;
-    	Tiles[posicion] = tile;
-    	return true;
+
+    /**
+     * Mueve la loseta existente a otra posición
+     * @param oldPos posición actual
+     * @param newPos posición deseada
+     */
+    public void moveTile(Integer oldPos, Integer newPos) {
+        Tile tile = tiles.get(oldPos);
+        tiles.put(oldPos, null);
+        tiles.put(newPos, tile);
     }
   
 }   

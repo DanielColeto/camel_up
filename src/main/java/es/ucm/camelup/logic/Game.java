@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.events.*;
+import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
@@ -107,13 +108,12 @@ public class Game implements EventListener {
         return success;
     }
     
-    public boolean addTile(Tile tile) {
+    public void addTile(Tile tile) throws TileException
+    {
     	tile.player = getCurrPlayer();
-    	boolean success = tileManager.addTile(tile);
-    	if (success) {
-    		playerManager.nextPlayer();
-    	}
-        return success;
+    	tileManager.addTile(tile);
+        getCurrPlayer().setTilePosition(tile.position);
+        playerManager.nextPlayer();
     }
     
     public List<Player> getPlayers(){

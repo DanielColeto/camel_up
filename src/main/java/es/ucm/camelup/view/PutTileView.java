@@ -1,6 +1,7 @@
 
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.Tile;
 
 import javax.swing.*;
@@ -15,11 +16,15 @@ public class PutTileView extends JDialog{
 	JPanel TileView;
     private Tile tile;
 
-	public PutTileView(){
+	public PutTileView(Player player){
 		init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
-        this.setTitle("Colocar loseta");
+        String title = "Colocar loseta";
+        if (player.placedTile()) {
+            title = "Mover loseta";
+        }
+        this.setTitle(title);
 	}
     public Tile showView() {
         this.tile = new Tile();
