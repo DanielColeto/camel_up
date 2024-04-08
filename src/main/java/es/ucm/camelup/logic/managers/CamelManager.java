@@ -2,6 +2,7 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.gameObjects.structures.CamelsContainer;
@@ -22,10 +23,12 @@ public class CamelManager {
      */
 	private CamelsContainer camelsContainer;
 	private Random random;
+	private TileManager tileManager;
 	List<EventListener> observadores = new ArrayList<>();
 
-	public CamelManager() {
+	public CamelManager(TileManager tileManager) {
 		this.camelsContainer = new CamelsContainer();
+		this.tileManager = tileManager;
 		this.random = new Random();
 		initialFill();
 	}
@@ -76,7 +79,11 @@ public class CamelManager {
 		if (selectedCamel != null) {
 			// Calcular la nueva posición del camello
 			int newPosition = selectedCamel.getPosition() + getRandomSteps();
-
+			tileManager.recibirRecompensa(newPosition);
+			
+			//Calcula la nueva posicion despues de caer en el Tile. Se podría cambiar para visualizar al camello yendo al tile y moviendose despues.
+			//newPosition = posicionModificadaPorTile(newPosition);
+			
 			//mover el camello
 			Integer newHeight = camelsContainer.moveCamel(selectedCamel, newPosition);
 			notifyObservers(new CamelMovedEvent(selectedCamel, newHeight));
@@ -99,5 +106,18 @@ public class CamelManager {
     /*public List<CamelColor> getRemainingCamelColorsToMove(){
     	return camelsContainer.getListOfUnmovedColorCamels();
     }*/
+    
+    private int posicionModificadaPorTile(int posicion) {
+    	Tile tile = tileManager.tileInPosition(posicion);
+    	int posicionNueva = posicion;
+    	int boolAentero;
+    	if(tile != null) {
+    		boolAentero = tile.ahead ? 1 : -1;
+    		posicionNueva += boolAentero;
+    	}
+    	return posicionNueva;
+    	
+    }
+    
 }
 

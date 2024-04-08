@@ -44,6 +44,17 @@ public class TileManager {
         tiles.put(oldPos, null);
         tiles.put(newPos, tile);
     }
+    
+    public Tile tileInPosition(int posicion) {
+    	return Tiles[posicion];
+    }
+    
+    public void recibirRecompensa(int posicion) {
+    	if(Tiles[posicion] != null) {
+    		//De momento hacemos que añada 1 moneda, da igual el numero de camellos que la pisen.
+    		Tiles[posicion].player.addMoney(1);
+    	}
+    }
   
 }   
 

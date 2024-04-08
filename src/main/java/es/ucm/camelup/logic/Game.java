@@ -33,8 +33,8 @@ public class Game implements EventListener {
 
     public Game(Integer playerCount, GameView gameView) {
         this.playerManager = new PlayerManager(playerCount);
-        this.camelManager = new CamelManager();
         this.tileManager = new TileManager();
+        this.camelManager = new CamelManager(tileManager);
         camelManager.subscribe(this);
         this.betManager = new BetManager();
         this.gameView = gameView;
@@ -164,4 +164,5 @@ public class Game implements EventListener {
     	newGameView.repaintViews();
     }
 	*/
+    
 }
