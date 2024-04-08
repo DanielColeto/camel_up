@@ -4,6 +4,7 @@ public class Player {
     /**
      * Clase que representa el jugador
      */
+	private boolean tilePlaced = false;
     private Integer money = 0;
     private String alias;
     public Player(String alias) {
@@ -18,5 +19,11 @@ public class Player {
     public Integer getMoney() {
         return money;
     }
-    public String getAlias() {return alias;}
+    public String getAlias() {return alias;}    
+    public boolean getPlacedTile() {
+    	return tilePlaced;
+    }
+    public void setTilePlaced(boolean tilePlaced) {
+    	this.tilePlaced = tilePlaced;
+    }
 }
