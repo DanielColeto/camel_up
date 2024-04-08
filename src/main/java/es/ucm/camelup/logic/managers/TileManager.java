@@ -18,7 +18,7 @@ public class TileManager {
     }
     
     public boolean moveTile(int posicion, Tile tile) {
-    	Tiles[tile.getPosition()] = null;
+    	Tiles[tile.position] = null;
     	Tiles[posicion] = tile;
     	return true;
     }
