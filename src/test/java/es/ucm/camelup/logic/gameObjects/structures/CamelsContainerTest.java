@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import org.junit.Before;
 import org.junit.Test;
@@ -128,6 +129,82 @@ public class CamelsContainerTest {
         camelsContainer.addCamel(camel2);
         assertEquals(true, camelsContainer.getCamels().get(2).contains(camelsContainer.selectRandomUnmovedCamel()));
 
+    }
+
+    /**
+     * Salto hacia delante
+     */
+    @Test
+    public void tileJumpTest1() {
+        Camel camel1 = new Camel(CamelColor.BLUE, 2);
+        Camel camel2 = new Camel(CamelColor.GREEN, 2);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        Tile tile = new Tile();
+        tile.position = 2;
+        tile.ahead = true;
+        camelsContainer.tileJump(tile);
+
+        assertEquals(3, camel1.getPosition());
+        assertEquals(3, camel2.getPosition());
+    }
+
+    /**
+     * Salto hacia atras
+     */
+    @Test
+    public void tileJumpTest2() {
+        Camel camel1 = new Camel(CamelColor.BLUE, 2);
+        Camel camel2 = new Camel(CamelColor.GREEN, 2);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        Tile tile = new Tile();
+        tile.position = 2;
+        tile.ahead = false;
+        camelsContainer.tileJump(tile);
+
+        assertEquals(1, camel1.getPosition());
+        assertEquals(1, camel2.getPosition());
+    }
+
+    /**
+     * Salto hacia atras con un camello detras
+     */
+    @Test
+    public void tileJumpTest3() {
+        Camel camel1 = new Camel(CamelColor.BLUE, 1);
+        Camel camel2 = new Camel(CamelColor.GREEN, 2);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        Tile tile = new Tile();
+        tile.position = 2;
+        tile.ahead = false;
+        camelsContainer.tileJump(tile);
+
+        camelsContainer.moveCamel(camel1, 2);
+        assertEquals(2, camel1.getPosition());
+        // el 2 no se mueve porque estaba por debajo del 1
+        assertEquals(1, camel2.getPosition());
+    }
+
+    /**
+     * Salto hacia delante con un camello delante
+     */
+    @Test
+    public void tileJumpTest4() {
+        Camel camel1 = new Camel(CamelColor.BLUE, 1);
+        Camel camel2 = new Camel(CamelColor.GREEN, 2);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        Tile tile = new Tile();
+        tile.position = 1;
+        tile.ahead = true;
+        camelsContainer.tileJump(tile);
+
+        camelsContainer.moveCamel(camel2, 3);
+        // estan apilados(el 1 sobre el 2), ambos se mueven
+        assertEquals(3, camel1.getPosition());
+        assertEquals(3, camel2.getPosition());
     }
     
     

@@ -22,6 +22,10 @@ public class CamelStack extends ArrayDeque<Camel> {
         this.forEach(cam -> cam.setHasMoved(false));
     }
 
+    public void setAllChildrenPosition(int newPosition) {
+        this.forEach(cam -> cam.setPosition(newPosition));
+    }
+
     /**
      * Selecciona del array de camellos todos los que tienen el valor hasMOved a false
      * @return un nuevo array que contiene los camellos que aun no se han movido

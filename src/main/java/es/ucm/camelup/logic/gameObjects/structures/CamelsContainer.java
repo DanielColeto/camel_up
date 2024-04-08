@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Tile;
 
 import java.util.*;
 
@@ -84,6 +85,35 @@ public class CamelsContainer {
         }
 
         return height;
+    }
+
+    /**
+     * Salto sobre la loseta
+     */
+    public void tileJump(Tile tile) {
+        // el origen, la pila en la posición del camello
+        CamelStack jumpingCamels = camels.get(tile.position);
+        camels.remove(tile.position); // ya no hay camellos en esa posición
+
+        Integer newPosition = tile.ahead ? tile.position + 1 : tile.position - 1;
+        jumpingCamels.setAllChildrenPosition(newPosition);
+
+        // el destino
+        CamelStack to = camels.get(newPosition);
+
+        if (!camels.containsKey(newPosition) || to.isEmpty()) {
+            // No hay nadie en esa posición, le asginamos la pila saltante
+            camels.put(newPosition, jumpingCamels);
+        } else {
+            if (tile.ahead) {
+                // Si es hacia delante - se mete encima de la pila actual
+                to.addAll(jumpingCamels);
+            } else {
+                // Si es hacia atras - se mete por debajo de la pila actual
+                jumpingCamels.addAll(to);
+                camels.put(newPosition, jumpingCamels);
+            }
+        }
     }
     
     
