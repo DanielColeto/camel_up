@@ -21,6 +21,8 @@ public class CamelsContainerTest {
         camelsContainer.addCamel(new Camel(CamelColor.GREEN, 0));
         camelsContainer.addCamel(new Camel(CamelColor.RED, 1));
         camelsContainer.addCamel(new Camel(CamelColor.BLUE, 1));
+        assertEquals(2, camelsContainer.getCamels().size());
+        //2 porque solo hay 2 claves, al haber camellos en 2 posiciones
     }
 
     @Test
@@ -97,6 +99,37 @@ public class CamelsContainerTest {
         assertEquals(list.get(0), CamelColor.GREEN); // el ultimo es VERDE
         assertEquals(list.get(1), CamelColor.BLUE);
     }
+    
+    @Test
+    public void getLoserTest() {
+    	Camel camel1 = new Camel(CamelColor.BLUE, 5);
+        Camel camel2 = new Camel(CamelColor.GREEN, 8);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        assertEquals(camel1, camelsContainer.getLoser());
+    }
+    
+    @Test
+    public void getWinnerTest() {
+    	Camel camel1 = new Camel(CamelColor.BLUE, 15);
+        Camel camel2 = new Camel(CamelColor.GREEN, 15);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        camelsContainer.moveCamel(camel1, 17); 
+        camelsContainer.moveCamel(camel2, 17); 
+        assertEquals(camel2, camelsContainer.getWinner(17));
+    }
+    
+    @Test
+    public void selectRandomUnmovedCamelsTest() {
+    	Camel camel1 = new Camel(CamelColor.BLUE, 2);
+        Camel camel2 = new Camel(CamelColor.GREEN, 2);
+        camelsContainer.addCamel(camel1);
+        camelsContainer.addCamel(camel2);
+        assertEquals(true, camelsContainer.getCamels().get(2).contains(camelsContainer.selectRandomUnmovedCamel()));
+
+    }
+    
     
     /**
      * Estos test son válidos pero la función no la usamos de momento (a no ser que la recuperemos).
