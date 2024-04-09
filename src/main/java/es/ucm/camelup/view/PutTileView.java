@@ -14,7 +14,7 @@ import java.awt.event.MouseEvent;
 public class PutTileView extends JDialog{
 	
 	JPanel TileView;
-    private Tile tile;
+    private Tile tile;    
 
 	public PutTileView(Player player){
 		init();
@@ -35,22 +35,26 @@ public class PutTileView extends JDialog{
     }
 	
     private void init() {
+    	//JLayeredPane container = new JLayeredPane();
     	JPanel losetas = new JPanel(new GridLayout(4, 4));
     	losetas.setPreferredSize(new Dimension(100, 200));
     	losetas.setBackground(new Color(251,176,92));
+    	
+    	this.getContentPane().setBackground(new Color(251,176,92));
+    	
         for (Integer img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las idstintas losetas que se pueden selecionar
-        	/*
-        	ImageIcon imageIcon = new ImageIcon("./imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".png");
-            Image image = imageIcon.getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-            ImageIcon scaledImageIcon = new ImageIcon(image);
-            JLabel label = new JLabel(scaledImageIcon);
-            */
-            JLabel label = new JLabel(img_casilla.toString(), SwingConstants.CENTER);
+        	
+        	ImageIcon imageIcon = new ImageIcon("./imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".gif");
+        
+            JLabel label = new JLabel(imageIcon);
+            
+            label.setName(Integer.toString(img_casilla));
             label.setPreferredSize(new Dimension(50, 50));
-            label.setBorder(BorderFactory.createLineBorder(Color.black));
+            
             label.addMouseListener(new MouseAdapter() {
                 public void mouseClicked(MouseEvent me) {
-                    showDirectionSelection(label);
+                	//showConfirmation(label);
+                	showDirectionSelection(label);
                   }
                 });
             losetas.add(label);
@@ -60,19 +64,26 @@ public class PutTileView extends JDialog{
         JLabel title = new JLabel("SELECCIONE LA CASILLA");
         title.setHorizontalAlignment(SwingConstants.CENTER);
         
-        //Anadimos el titulo y las casillas a la ventana
-        this.add(title, BorderLayout.NORTH);
-        this.add(losetas, BorderLayout.NORTH);
-        
+        //Anadimos las casillas a la ventanas
+        //container.add(title, BorderLayout.NORTH, JLayeredPane.DEFAULT_LAYER);
+        //container.add(losetas, BorderLayout.CENTER, JLayeredPane.DEFAULT_LAYER);
+        this.add(title, BorderLayout.NORTH, JLayeredPane.DEFAULT_LAYER);
+        this.add(losetas, BorderLayout.CENTER, JLayeredPane.DEFAULT_LAYER);
+        //this.add(container, BorderLayout.NORTH);
     }
     private void showDirectionSelection(JLabel pressed) {
-        this.tile.position = Integer.parseInt(pressed.getText()) - 1; // la posición seleccionada
+        this.tile.position = Integer.parseInt(pressed.getName()) - 1; // la posición seleccionada
 
         JPanel tilePanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        tilePanel.setBackground(new Color(251,176,92));
         tilePanel.add(pressed);
 
         JButton backward = new JButton("<-"); // hacia atras
+        backward.setToolTipText("Retrocede");
+        
         JButton forward = new JButton("->"); // hacia delante
+        forward.setToolTipText("Avanza");
+        
         forward.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 tile.ahead = true;
@@ -92,11 +103,55 @@ public class PutTileView extends JDialog{
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         btnPanel.add(backward);
         btnPanel.add(forward);
-
+        
+        btnPanel.setBackground(new Color(251,176,92));
+        
         container.add(tilePanel, BorderLayout.NORTH);
         container.add(btnPanel, BorderLayout.CENTER);
+        
         this.setContentPane(container);
         this.repaint();
         this.revalidate();
     }
+    
+    /*private void showConfirmation(JLabel pressed) {
+        JPanel confirmationPanel = new JPanel();
+
+        JLabel confirmationMsg = new JLabel("Seguro que quiere seleccionar la casilla " + pressed.getName() + "?");
+        confirmationMsg.setHorizontalAlignment(SwingConstants.CENTER);
+
+        //Creamos los botones para que el usuario pueda confirmar si ha seleccionado la casilla orrecta
+        JButton confirm = new JButton("SI");
+        JButton nConfirm = new JButton("NO");
+
+        confirm.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+            	showDirectionSelection(pressed);
+            }
+        });
+
+        nConfirm.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                confirmationPanel.setVisible(false); // Si el usuario se ha equivocado de casilla, dejamos que vuelva a seleccionar
+            }
+        });
+
+        confirmationPanel.setLayout(new BorderLayout());
+        confirmationPanel.add(confirmationMsg, BorderLayout.NORTH);
+
+        //Creamos un panel para los botones
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        btnPanel.setBackground(new Color(251,176,92));
+        btnPanel.add(confirm);
+        btnPanel.add(nConfirm);
+ 
+        confirmationPanel.add(btnPanel, BorderLayout.CENTER);
+        confirmationPanel.setBackground(new Color(251,176,92));
+
+        this.add(confirmationPanel, BorderLayout.CENTER);
+
+        //Para que se se observen los cambios en tiempo real
+        this.revalidate();
+        this.repaint();
+    }*/
 }
