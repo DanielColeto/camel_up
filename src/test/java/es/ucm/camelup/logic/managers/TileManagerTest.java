@@ -1,6 +1,7 @@
 
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.exceptions.AdjacentTiles;
 import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TileNotChanged;
@@ -112,6 +113,50 @@ public class TileManagerTest {
         tile2.ahead = false;
 
         tileManager.addTile(tile2);
+    }
+
+    /**
+     * Usuario intenta colocar la loseta adyacente a otra existente
+     */
+    @Test(expected = AdjacentTiles.class)
+    public void addTileTest5() throws TileException {
+        Player player1 = new Player("pl1");
+        Player player2 = new Player("pl2");
+        Tile tile1 = new Tile();
+        tile1.player = player1;
+        tile1.position = 0;
+        tile1.ahead = true;
+
+        tileManager.addTile(tile1);
+
+        Tile tile2 = new Tile();
+        tile2.player = player2;
+        tile2.position = 1;
+        tile2.ahead = true;
+
+        tileManager.addTile(tile2); // error - 2 losetas seguidas
+    }
+
+    /**
+     * Usuario intenta colocar la loseta adyacente a otra existente
+     */
+    @Test(expected = AdjacentTiles.class)
+    public void addTileTest6() throws TileException {
+        Player player1 = new Player("pl1");
+        Player player2 = new Player("pl2");
+        Tile tile1 = new Tile();
+        tile1.player = player1;
+        tile1.position = 6;
+        tile1.ahead = false;
+
+        tileManager.addTile(tile1);
+
+        Tile tile2 = new Tile();
+        tile2.player = player2;
+        tile2.position = 5;
+        tile2.ahead = true;
+
+        tileManager.addTile(tile2); // error - 2 losetas seguidas
     }
   
 	 @Test

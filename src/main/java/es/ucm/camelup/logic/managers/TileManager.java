@@ -1,5 +1,6 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.exceptions.AdjacentTiles;
 import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TileNotChanged;
@@ -20,6 +21,10 @@ public class TileManager {
     
     public void addTile(Tile tile) throws TileException {
         // loseta actual del jugador (si existe)
+        if (hasAdjacentTiles(tile.position)) {
+            throw new AdjacentTiles(getAdjacentTile(tile.position).position);
+        }
+
         if (tile.player.getTilePosition().equals(tile.position)) {
             // la loseta actual está en la posición nueva
             Tile previous = tiles.get(tile.player.getTilePosition());
@@ -42,6 +47,30 @@ public class TileManager {
         tile.player.setTilePosition(tile.position);
 
         tiles.put(tile.position, tile);
+    }
+
+    /**
+     * Función para determinar si la posición tiene losetas adyacentes
+     * @param position la posición que se revisa
+     * @return true, si tiene losetas adyacentes
+     */
+    private boolean hasAdjacentTiles(int position) {
+        return getAdjacentTile(position) != null;
+    }
+
+    /**
+     * Devuelve la loseta adyacente a la posición seleccionada
+     * @param position la posición que se analiza
+     * @return loseta adyacente
+     */
+    private Tile getAdjacentTile(int position) {
+        if (tiles.get(position - 1) != null) {
+            return tiles.get(position - 1); // devuelve anterior
+        } else if (tiles.get(position + 1) != null) {
+            return tiles.get(position + 1); // devuelve siguiente
+        }
+
+        return null;
     }
     
     public Tile tileInPosition(int posicion) {
