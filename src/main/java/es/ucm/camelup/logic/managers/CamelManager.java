@@ -65,6 +65,20 @@ public class CamelManager {
 	}
 
 	/**
+	 * @param position la posición del tablero a revisar
+	 * @return true, si existe un camello en esta posición
+	 */
+	public boolean positionHasCamel(int position) {
+		boolean result = true;
+		CamelStack stack = camelsContainer.getCamels().get(position);
+		if (stack == null || stack.isEmpty()) {
+			result = false;
+		}
+
+		return result;
+	}
+
+	/**
 	 * @return numero de pasos que se moverá el camello(aleatorio)
 	 */
 	private Integer getRandomSteps() {

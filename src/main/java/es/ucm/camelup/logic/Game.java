@@ -2,6 +2,7 @@ package es.ucm.camelup.logic;
 
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.exceptions.TileException;
+import es.ucm.camelup.logic.exceptions.TilePlacedOnCamel;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
@@ -111,9 +112,14 @@ public class Game implements EventListener {
     public void addTile(Tile tile) throws TileException
     {
     	tile.player = getCurrPlayer();
-    	tileManager.addTile(tile);
-        getCurrPlayer().setTilePosition(tile.position);
-        playerManager.nextPlayer();
+        if (!camelManager.positionHasCamel(tile.position)) {
+            tileManager.addTile(tile);
+            getCurrPlayer().setTilePosition(tile.position);
+            playerManager.nextPlayer();
+        } else {
+            // si hay un camello en esa posición
+            throw new TilePlacedOnCamel(tile.position);
+        }
     }
     
     public List<Player> getPlayers(){

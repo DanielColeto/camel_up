@@ -5,6 +5,6 @@ package es.ucm.camelup.logic.exceptions;
  */
 public class TilePositionNotChanged extends TileException {
     public TilePositionNotChanged(Integer position) {
-        super("<html>Su loseta ya estaba puesta en la posición " + position +".</html>");
+        super("<html>Su loseta ya estaba puesta en la posición " + (position + 1) +".</html>");
     }
 }

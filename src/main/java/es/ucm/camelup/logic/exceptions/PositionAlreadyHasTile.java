@@ -5,6 +5,6 @@ package es.ucm.camelup.logic.exceptions;
  */
 public class PositionAlreadyHasTile extends TileException {
     public PositionAlreadyHasTile(Integer position) {
-        super("<html>Ya hay una loseta en la posición " + position +".</html>");
+        super("<html>Ya hay una loseta en la posición " + (position + 1) +".</html>");
     }
 }

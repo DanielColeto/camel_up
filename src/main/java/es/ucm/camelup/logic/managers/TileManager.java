@@ -24,7 +24,7 @@ public class TileManager {
             throw new TilePositionNotChanged(tile.position);
         }
         if (tiles.get(tile.position) != null) {
-            throw new PositionAlreadyHasTile(tile.position + 1);
+            throw new PositionAlreadyHasTile(tile.position);
         }
 
         if (tile.player.placedTile()) {
