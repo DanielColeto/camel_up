@@ -1,15 +1,15 @@
 
 package es.ucm.camelup.logic.managers;
+
 import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
-import es.ucm.camelup.logic.exceptions.TilePositionNotChanged;
+import es.ucm.camelup.logic.exceptions.TileNotChanged;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.Tile;
-
-import static org.junit.Assert.assertEquals;
-
 import org.junit.Before;
 import org.junit.Test;
+
+import static org.junit.Assert.assertEquals;
 
 public class TileManagerTest {
     private TileManager tileManager;
@@ -22,15 +22,22 @@ public class TileManagerTest {
     /**
      * Usuario intenta mover su loseta en el mismo sitio
      */
-    @Test(expected = TilePositionNotChanged.class)
+    @Test(expected = TileNotChanged.class)
     public void addTileTest1() throws TileException {
         Player player = new Player("pl1");
-        player.setTilePosition(0);
         Tile tile1 = new Tile();
         tile1.player = player;
         tile1.position = 0;
         tile1.ahead = true;
+
         tileManager.addTile(tile1);
+
+        Tile tile2 = new Tile();
+        tile2.player = player;
+        tile2.position = 0;
+        tile2.ahead = true;
+
+        tileManager.addTile(tile2);
     }
 
     /**
@@ -69,7 +76,6 @@ public class TileManagerTest {
         tile1.position = 0;
         tile1.ahead = true;
         tileManager.addTile(tile1);
-        pl1.setTilePosition(tile1.position);
 
         Tile tile2 = new Tile();
         tile2.player = pl1;
@@ -77,7 +83,6 @@ public class TileManagerTest {
         tile2.ahead = false;
 
         tileManager.addTile(tile2);
-        pl1.setTilePosition(tile2.position);
 
         Tile tile3 = new Tile();
         tile3.player = pl2;
@@ -86,6 +91,27 @@ public class TileManagerTest {
 
         // ahora se puede poner en esa posición, pues se ha movido
         tileManager.addTile(tile3);
+    }
+
+    /**
+     * Usuario intenta cambiar de sentido la loseta colocada
+     */
+    @Test
+    public void addTileTest4() throws TileException {
+        Player player = new Player("pl1");
+        Tile tile1 = new Tile();
+        tile1.player = player;
+        tile1.position = 0;
+        tile1.ahead = true;
+
+        tileManager.addTile(tile1);
+
+        Tile tile2 = new Tile();
+        tile2.player = player;
+        tile2.position = 0;
+        tile2.ahead = false;
+
+        tileManager.addTile(tile2);
     }
   
 	 @Test

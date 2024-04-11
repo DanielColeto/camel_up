@@ -2,7 +2,7 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
-import es.ucm.camelup.logic.exceptions.TilePositionNotChanged;
+import es.ucm.camelup.logic.exceptions.TileNotChanged;
 import es.ucm.camelup.logic.gameObjects.Tile;
 
 import java.util.HashMap;
@@ -19,18 +19,27 @@ public class TileManager {
     }
     
     public void addTile(Tile tile) throws TileException {
+        // loseta actual del jugador (si existe)
         if (tile.player.getTilePosition().equals(tile.position)) {
-            // el orden importa
-            throw new TilePositionNotChanged(tile.position);
-        }
-        if (tiles.get(tile.position) != null) {
+            // la loseta actual está en la posición nueva
+            Tile previous = tiles.get(tile.player.getTilePosition());
+
+            if (previous != null && previous.equals(tile)) {
+                throw new TileNotChanged(tile.position);
+            }
+        } else if (tiles.get(tile.position) != null) {
             throw new PositionAlreadyHasTile(tile.position);
         }
+
+
+
 
         if (tile.player.placedTile()) {
             // elimina la loseta anterior si existia
             tiles.put(tile.player.getTilePosition(), null);
         }
+
+        tile.player.setTilePosition(tile.position);
 
         tiles.put(tile.position, tile);
     }

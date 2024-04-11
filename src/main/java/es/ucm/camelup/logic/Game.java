@@ -114,7 +114,6 @@ public class Game implements EventListener {
     	tile.player = getCurrPlayer();
         if (!camelManager.positionHasCamel(tile.position)) {
             tileManager.addTile(tile);
-            getCurrPlayer().setTilePosition(tile.position);
             playerManager.nextPlayer();
         } else {
             // si hay un camello en esa posición
