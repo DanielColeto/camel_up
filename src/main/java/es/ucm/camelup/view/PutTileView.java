@@ -13,7 +13,8 @@ import java.awt.event.MouseEvent;
 
 public class PutTileView extends JDialog{
 	
-	JLayeredPane TileView;
+	private JLayeredPane TileView;
+	private JPanel btnPanel;
     private Tile tile;    
 
 	public PutTileView(Player player){
@@ -43,7 +44,7 @@ public class PutTileView extends JDialog{
     	
     	this.getContentPane().setBackground(new Color(251,176,92));
     	
-        for (Integer img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las idstintas losetas que se pueden selecionar
+        for (Integer img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las distintas losetas que se pueden selecionar
         	
         	ImageIcon imageIcon = new ImageIcon("./imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".gif");
         
@@ -65,7 +66,7 @@ public class PutTileView extends JDialog{
         title.setHorizontalAlignment(SwingConstants.CENTER);
         
         //Anadimos las casillas a la ventanas
-        title.setBounds(0, 0, 500, 50); // Set bounds for title
+        title.setBounds(0, 0, 500, 50); 
         losetas.setBounds(0, 50, 500, 200);
         TileView.add(title, JLayeredPane.DEFAULT_LAYER);
         TileView.add(losetas, JLayeredPane.DEFAULT_LAYER);
@@ -73,17 +74,17 @@ public class PutTileView extends JDialog{
         this.add(TileView);
     }
     private void showDirectionSelection(JLabel pressed) {
-        this.tile.position = Integer.parseInt(pressed.getName()) - 1; // la posicion seleccionada
+        this.tile.position = Integer.parseInt(pressed.getName()) - 1; //la posicion seleccionada
 
         //Creamos el botón hacia atrás
     	ImageIcon imageRetrocede = new ImageIcon("./imagenes/auxiliares/flecha_izquierda.png");
-        JButton backward = new JButton(imageRetrocede); // hacia atras
+        JButton backward = new JButton(imageRetrocede); 
         backward.setBackground(new Color(252, 197, 26));
         backward.setToolTipText("Retrocede");
         
         //Creamos el botón hacia delante
     	ImageIcon imageAvanza = new ImageIcon("./imagenes/auxiliares/flecha_derecha.png");
-        JButton forward = new JButton(imageAvanza); // hacia delante
+        JButton forward = new JButton(imageAvanza); 
         forward.setBackground(new Color(252, 197, 26));
         forward.setToolTipText("Avanza");
         
@@ -105,15 +106,23 @@ public class PutTileView extends JDialog{
         });
 
         //Creamos el JPanel con los botones de avanzar y retroceder
-        JPanel btnPanel = new JPanel(new GridLayout(2,1));
-        btnPanel.add(backward);
-        btnPanel.add(forward);
-        btnPanel.setOpaque(false);
+        JPanel newButtonPanel = new JPanel(new GridLayout(2,1));
+        newButtonPanel.add(backward);
+        newButtonPanel.add(forward);
+        newButtonPanel.setOpaque(false);
         
         //Colocamos los botones a la derecha de la casilla seleccionada
         int label_posX = pressed.getBounds().x;
         int label_posY = pressed.getBounds().y;
-        btnPanel.setBounds(label_posX + 80, label_posY + 60, 25, 30);
+        newButtonPanel.setBounds(label_posX + 80, label_posY + 60, 25, 30);
+        
+        
+        //Si el jugador ya habia presionado otra casilla, quitamos los botones de avanzar y retroceder de la anterior casilla
+        if (btnPanel != null) {
+        	TileView.remove(btnPanel);
+        }
+
+        btnPanel = newButtonPanel;
         
         TileView.add(btnPanel, JLayeredPane.PALETTE_LAYER);
         
