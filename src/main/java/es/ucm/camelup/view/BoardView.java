@@ -10,14 +10,17 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 
 public class BoardView extends JPanel {
     Integer currentPage;
-    //Ahora el board es un JLayeredPane donde vamos a ir agregando paneles en diferentes alturas.s
-    JLayeredPane board;
+    JPanel board;
+    // Cada cell contiene un camello y la casilla
+    List<JLayeredPane> cells = new ArrayList<>();
     JPanel bottomBar; // tiene las flechitas y panel de camellos movidos
     JButton moveLeftBtn;
     JButton moveRightBtn;
@@ -47,7 +50,7 @@ public class BoardView extends JPanel {
 
     private void initBoard() {
         this.currentPage = 0;
-        this.board = new JLayeredPane();
+        this.board = new JPanel(new GridLayout(1, NUM_CELLS_PAGE));
         this.add(board, BorderLayout.CENTER);
     }
 
@@ -61,17 +64,11 @@ public class BoardView extends JPanel {
         // Dibuja el tablero
         // Eliminamos celdas(si tiene)
         board.removeAll();
-        // Fondo del JLayeredPane transparente
-        board.setBackground(new Color(0, 0, 0, 0));
-        //Dimension de la pantalla en la que se está ejecutando el programa
-        //Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
-        //Tamaño de las celdas.
-        //int cellSize = (dim.width / NUM_CELLS_PAGE) - 5;
+        cells.clear();
         //Espacio que queda
-        int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * NUM_CELLS_PAGE);
+        //int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * NUM_CELLS_PAGE);
         //Hueco entre celdas
-        int hueco = (adicional / 7) - 1;
-        
+        //int hueco = (adicional / 7) - 1;
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
             
             JPanel cell = new JPanel();
@@ -91,20 +88,23 @@ public class BoardView extends JPanel {
             }
             
             cell.setBackground(colorCelda);
-        	cell.setBounds(i* GameProperties.CELL_SIZE +  hueco * (i + 1) , GameProperties.CELL_SIZE - 30
-        			,GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
-        	
+            // i * GameProperties.CELL_SIZE +  hueco * (i + 1)
+        	cell.setBounds(0 , GameProperties.CELL_SIZE - 30, GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
             //Se crea el label que indicará el número de la casilla.
         	JLabel label = new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1)));
         	//Se ajusta para que el Label esté abajo de la casilla y los camellos no tapen el número.
         	label.setBorder(BorderFactory.createEmptyBorder(60, 10, 10, 10));
             cell.add(label);
          
-            cell.setBorder(BorderFactory.createLineBorder(Color.black));    
-            //Se añade cada celda al JLayeredPane en la Default_Layer
-            board.add(cell, JLayeredPane.DEFAULT_LAYER);
-            board.setLayer(cell, 0);
+            cell.setBorder(BorderFactory.createLineBorder(Color.black));
 
+            JLayeredPane container = new JLayeredPane();
+            cells.add(container);
+
+            container.add(cell);
+            container.setLayer(cell, JLayeredPane.DEFAULT_LAYER);
+
+            board.add(container);
         }
         //Pintar los camellos
         this.addCamels();
@@ -190,8 +190,9 @@ public class BoardView extends JPanel {
         // Recorriendo la pila de base a cúspide
         for (Camel c: stack) {
             CamelView camelView = new CamelView(c, height);
-            board.add(camelView);
-            board.setLayer(camelView, height + 1);
+            JLayeredPane container = cells.get(c.getPosition());
+            container.add(camelView);
+            container.setLayer(camelView, height + 1);
             height++;
         }
     }

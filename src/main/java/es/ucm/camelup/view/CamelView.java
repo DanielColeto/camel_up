@@ -8,7 +8,6 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
-import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 
 
 public class CamelView extends JPanel {
@@ -23,7 +22,7 @@ public class CamelView extends JPanel {
 		this.camello = camello;
 		this.altura = altura;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
-		setBounds(GameProperties.CELL_SIZE / 2 - 20 + (camello.getPosition() % NUM_CELLS_PAGE )* GameProperties.CELL_SIZE,
+		setBounds(0,
 				GameProperties.CELL_SIZE - 30 - altura * 30, GameProperties.CELL_SIZE / 2,
 				GameProperties.CELL_SIZE / 3 );
 	}
