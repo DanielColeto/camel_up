@@ -9,6 +9,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -51,6 +53,7 @@ public class BoardView extends JPanel {
         this.currentPage = 0;
         this.board = new JPanel(new GridLayout(1, NUM_CELLS_PAGE));
         this.add(board, BorderLayout.CENTER);
+        addLayeredCells();
     }
 
     public void repaintView() {
@@ -59,25 +62,49 @@ public class BoardView extends JPanel {
         validateButtons();
     }
 
+    private void addLayeredCells() {
+        // No se eliminarán del tablero, cada uno se encargará de borrar su contenido
+        for (int i = 0; i < NUM_CELLS_PAGE; i++) {
+            JLayeredPane container = new JLayeredPane();
+            cells.add(container);
+        }
+    }
     private void displayCells() {
         // Dibuja el tablero
-        // Eliminamos celdas(si tiene)
-        board.removeAll();
-        cells.clear();
+
         //Espacio que queda
         //int adicional = GameProperties.dim.width - (GameProperties.CELL_SIZE * NUM_CELLS_PAGE);
         //Hueco entre celdas
         //int hueco = (adicional / 7) - 1;
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
+            JLayeredPane container = cells.get(i);
+            // al hace removeall la anchura y altura se borran, las guardamos
+            int prevWidth = container.getWidth();
+            int prevHeight = container.getHeight();
+            // borramos la casilla y los camellos
+            container.removeAll();
 
             Tile tile = game.tileInPosition((currentPage * NUM_CELLS_PAGE) + i);
             CellView cell = new CellView(tile, (currentPage * NUM_CELLS_PAGE) + (i + 1));
-
-            JLayeredPane container = new JLayeredPane();
-            cells.add(container);
+            cell.resizeCell(prevWidth, prevHeight);
 
             container.add(cell);
             container.setLayer(cell, JLayeredPane.DEFAULT_LAYER);
+            // Para redimnesionar al reducir/ampliar la ventana
+            container.addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentResized(ComponentEvent e) {
+                    cell.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+                @Override
+                public void componentMoved(ComponentEvent e) {
+                    cell.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+                @Override
+                public void componentShown(ComponentEvent e) {
+                    cell.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+            });
 
             board.add(container);
         }
@@ -165,9 +192,26 @@ public class BoardView extends JPanel {
         // Recorriendo la pila de base a cúspide
         for (Camel c: stack) {
             CamelView camelView = new CamelView(c, height);
-            JLayeredPane container = cells.get(c.getPosition());
+            JLayeredPane container = cells.get(c.getPosition() % NUM_CELLS_PAGE);
+            camelView.resizeCell(container.getWidth(), container.getHeight());
+
             container.add(camelView);
             container.setLayer(camelView, height + 1);
+            // Para redimnesionar al reducir/ampliar la ventana
+            container.addComponentListener(new ComponentAdapter() {
+                @Override
+                public void componentResized(ComponentEvent e) {
+                    camelView.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+                @Override
+                public void componentMoved(ComponentEvent e) {
+                    camelView.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+                @Override
+                public void componentShown(ComponentEvent e) {
+                    camelView.resizeCell(e.getComponent().getWidth(), e.getComponent().getHeight());
+                }
+            });
             height++;
         }
     }

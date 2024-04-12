@@ -13,6 +13,7 @@ import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
 public class CamelView extends JPanel {
 	public Camel camello;
 	int altura;
+	int panelHeight = GameProperties.CELL_SIZE / 3; // no cambia la altura
 	public CamelView(Camel camello) {
 		this.camello = camello;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
@@ -22,7 +23,7 @@ public class CamelView extends JPanel {
 		this.camello = camello;
 		this.altura = altura;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
-		setBounds(0,
+		setBounds(5,
 				GameProperties.CELL_SIZE - 30 - altura * 30, GameProperties.CELL_SIZE / 2,
 				GameProperties.CELL_SIZE / 3 );
 	}
@@ -46,9 +47,11 @@ public class CamelView extends JPanel {
         ImagenTransformacion imagenProcesada = escalarEInvertirImagen();
         //Pintamos
         g2d.drawImage(imagenProcesada.getImage(), imagenProcesada.getTransformation(), this);
-        
-    }
-    
+	}
+
+	public void resizeCell(int parWidth, int parHeight) {
+		this.setBounds(5, parHeight - panelHeight - altura * 30 - 20, parWidth, panelHeight);
+	}
     
     
     private ImagenTransformacion escalarEInvertirImagen() {

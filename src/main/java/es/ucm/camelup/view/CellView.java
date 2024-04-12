@@ -9,6 +9,7 @@ import java.awt.*;
 public class CellView extends JPanel {
     Tile tile;
     int position;
+    int panelHeight = GameProperties.CELL_SIZE / 2; // la altura no cambia
     public CellView(Tile tile, int position) {
         this.tile = tile;
         this.position = position;
@@ -29,7 +30,7 @@ public class CellView extends JPanel {
 
         this.setBackground(colorCelda);
         // i * GameProperties.CELL_SIZE +  hueco * (i + 1)
-        this.setBounds(0 , GameProperties.CELL_SIZE - 30, GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
+        //this.setBounds(0 , GameProperties.CELL_SIZE - 30, GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
         //Se crea el label que indicará el número de la casilla.
         JLabel label = new JLabel(String.valueOf(position));
         //Se ajusta para que el Label esté abajo de la casilla y los camellos no tapen el número.
@@ -39,9 +40,7 @@ public class CellView extends JPanel {
         this.setBorder(BorderFactory.createLineBorder(Color.black));
     }
 
-    @Override
-    public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        this.setBounds(0, GameProperties.CELL_SIZE - 30, getParent().getWidth(), GameProperties.CELL_SIZE / 2);
+    public void resizeCell(int parWidth, int parHeight) {
+        this.setBounds(0, parHeight - panelHeight, parWidth, panelHeight);
     }
 }
