@@ -4,7 +4,6 @@ import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
-import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
 import java.awt.*;
@@ -70,33 +69,9 @@ public class BoardView extends JPanel {
         //Hueco entre celdas
         //int hueco = (adicional / 7) - 1;
         for (int i = 0; i < NUM_CELLS_PAGE; i++) {
-            
-            JPanel cell = new JPanel();
-            Color colorCelda = Color.ORANGE;
-            
+
             Tile tile = game.tileInPosition((currentPage * NUM_CELLS_PAGE) + i);
-            
-            if(tile != null) {
-            	if(tile.ahead) {
-            		colorCelda = Color.GREEN;
-            	}
-            	else {
-            		colorCelda = Color.RED;
-            	}
-            	JLabel labelPlayer = new JLabel(tile.player.getAlias());
-            	cell.add(labelPlayer);
-            }
-            
-            cell.setBackground(colorCelda);
-            // i * GameProperties.CELL_SIZE +  hueco * (i + 1)
-        	cell.setBounds(0 , GameProperties.CELL_SIZE - 30, GameProperties.CELL_SIZE, GameProperties.CELL_SIZE / 2);
-            //Se crea el label que indicará el número de la casilla.
-        	JLabel label = new JLabel(String.valueOf((currentPage * NUM_CELLS_PAGE) + (i + 1)));
-        	//Se ajusta para que el Label esté abajo de la casilla y los camellos no tapen el número.
-        	label.setBorder(BorderFactory.createEmptyBorder(60, 10, 10, 10));
-            cell.add(label);
-         
-            cell.setBorder(BorderFactory.createLineBorder(Color.black));
+            CellView cell = new CellView(tile, (currentPage * NUM_CELLS_PAGE) + (i + 1));
 
             JLayeredPane container = new JLayeredPane();
             cells.add(container);
