@@ -13,7 +13,7 @@ import java.awt.event.MouseEvent;
 
 public class PutTileView extends JDialog{
 	
-	JPanel TileView;
+	JLayeredPane TileView;
     private Tile tile;    
 
 	public PutTileView(Player player){
@@ -35,10 +35,11 @@ public class PutTileView extends JDialog{
     }
 	
     private void init() {
-    	//JLayeredPane container = new JLayeredPane();
+    	TileView = new JLayeredPane();
+    	
     	JPanel losetas = new JPanel(new GridLayout(4, 4));
     	losetas.setPreferredSize(new Dimension(100, 200));
-    	losetas.setBackground(new Color(251,176,92));
+    	losetas.setOpaque(false);
     	
     	this.getContentPane().setBackground(new Color(251,176,92));
     	
@@ -53,7 +54,6 @@ public class PutTileView extends JDialog{
             
             label.addMouseListener(new MouseAdapter() {
                 public void mouseClicked(MouseEvent me) {
-                	//showConfirmation(label);
                 	showDirectionSelection(label);
                   }
                 });
@@ -65,25 +65,29 @@ public class PutTileView extends JDialog{
         title.setHorizontalAlignment(SwingConstants.CENTER);
         
         //Anadimos las casillas a la ventanas
-        //container.add(title, BorderLayout.NORTH, JLayeredPane.DEFAULT_LAYER);
-        //container.add(losetas, BorderLayout.CENTER, JLayeredPane.DEFAULT_LAYER);
-        this.add(title, BorderLayout.NORTH, JLayeredPane.DEFAULT_LAYER);
-        this.add(losetas, BorderLayout.CENTER, JLayeredPane.DEFAULT_LAYER);
-        //this.add(container, BorderLayout.NORTH);
+        title.setBounds(0, 0, 500, 50); // Set bounds for title
+        losetas.setBounds(0, 50, 500, 200);
+        TileView.add(title, JLayeredPane.DEFAULT_LAYER);
+        TileView.add(losetas, JLayeredPane.DEFAULT_LAYER);
+        
+        this.add(TileView);
     }
     private void showDirectionSelection(JLabel pressed) {
-        this.tile.position = Integer.parseInt(pressed.getName()) - 1; // la posiciÃ³n seleccionada
+        this.tile.position = Integer.parseInt(pressed.getName()) - 1; // la posicion seleccionada
 
-        JPanel tilePanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        tilePanel.setBackground(new Color(251,176,92));
-        tilePanel.add(pressed);
-
-        JButton backward = new JButton("<-"); // hacia atras
+        //Creamos el botón hacia atrás
+    	ImageIcon imageRetrocede = new ImageIcon("./imagenes/auxiliares/flecha_izquierda.png");
+        JButton backward = new JButton(imageRetrocede); // hacia atras
+        backward.setBackground(new Color(252, 197, 26));
         backward.setToolTipText("Retrocede");
         
-        JButton forward = new JButton("->"); // hacia delante
+        //Creamos el botón hacia delante
+    	ImageIcon imageAvanza = new ImageIcon("./imagenes/auxiliares/flecha_derecha.png");
+        JButton forward = new JButton(imageAvanza); // hacia delante
+        forward.setBackground(new Color(252, 197, 26));
         forward.setToolTipText("Avanza");
         
+        //Añadimos las acciones que hace cada botón
         forward.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 tile.ahead = true;
@@ -99,59 +103,22 @@ public class PutTileView extends JDialog{
                 dispose();
             }
         });
-        JPanel container = new JPanel(new BorderLayout());
-        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
+        //Creamos el JPanel con los botones de avanzar y retroceder
+        JPanel btnPanel = new JPanel(new GridLayout(2,1));
         btnPanel.add(backward);
         btnPanel.add(forward);
+        btnPanel.setOpaque(false);
         
-        btnPanel.setBackground(new Color(251,176,92));
+        //Colocamos los botones a la derecha de la casilla seleccionada
+        int label_posX = pressed.getBounds().x;
+        int label_posY = pressed.getBounds().y;
+        btnPanel.setBounds(label_posX + 80, label_posY + 60, 25, 30);
         
-        container.add(tilePanel, BorderLayout.NORTH);
-        container.add(btnPanel, BorderLayout.CENTER);
+        TileView.add(btnPanel, JLayeredPane.PALETTE_LAYER);
         
-        this.setContentPane(container);
         this.repaint();
         this.revalidate();
     }
     
-    /*private void showConfirmation(JLabel pressed) {
-        JPanel confirmationPanel = new JPanel();
-
-        JLabel confirmationMsg = new JLabel("Seguro que quiere seleccionar la casilla " + pressed.getName() + "?");
-        confirmationMsg.setHorizontalAlignment(SwingConstants.CENTER);
-
-        //Creamos los botones para que el usuario pueda confirmar si ha seleccionado la casilla orrecta
-        JButton confirm = new JButton("SI");
-        JButton nConfirm = new JButton("NO");
-
-        confirm.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-            	showDirectionSelection(pressed);
-            }
-        });
-
-        nConfirm.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                confirmationPanel.setVisible(false); // Si el usuario se ha equivocado de casilla, dejamos que vuelva a seleccionar
-            }
-        });
-
-        confirmationPanel.setLayout(new BorderLayout());
-        confirmationPanel.add(confirmationMsg, BorderLayout.NORTH);
-
-        //Creamos un panel para los botones
-        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        btnPanel.setBackground(new Color(251,176,92));
-        btnPanel.add(confirm);
-        btnPanel.add(nConfirm);
- 
-        confirmationPanel.add(btnPanel, BorderLayout.CENTER);
-        confirmationPanel.setBackground(new Color(251,176,92));
-
-        this.add(confirmationPanel, BorderLayout.CENTER);
-
-        //Para que se se observen los cambios en tiempo real
-        this.revalidate();
-        this.repaint();
-    }*/
 }
