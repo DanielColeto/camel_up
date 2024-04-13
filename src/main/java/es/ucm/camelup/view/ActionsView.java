@@ -72,7 +72,7 @@ public class ActionsView extends JPanel {
 
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				RollDiceView rollDiceView = new RollDiceView();
+				RollDiceView rollDiceView = new RollDiceView(game);
 				gameView.repaintViews();
 			}
 		});

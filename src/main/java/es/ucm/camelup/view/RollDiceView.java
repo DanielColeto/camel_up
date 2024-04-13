@@ -23,17 +23,20 @@ import javax.swing.Timer;
 
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.Game;
+import utils.Pair;
 
 import java.util.Random;
 import java.util.HashMap;
 
 
 public class RollDiceView extends JDialog{
-	
+
 	private JLayeredPane rollDiceView; 
+	private Game game;
 	private double temporizador = 3;
 
-	public RollDiceView(){
+	public RollDiceView(Game game){
+		this.game = game;
 		init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
@@ -42,13 +45,7 @@ public class RollDiceView extends JDialog{
         setModal(true);
         setVisible(true);
 	}
-   /* public Tile showView() {
-        
-        setModal(true);
-        setVisible(true);
-
-        return tile;
-    }*/
+  
 	private void init() {
 		rollDiceView = new JLayeredPane();
     	this.getContentPane().setBackground(new Color(251,176,92));
@@ -120,8 +117,17 @@ public class RollDiceView extends JDialog{
         temporizadorCuentaAtras.setRepeats(true);
         temporizadorCuentaAtras.start();
         
+        Pair<String, Integer> res = game.rollDice();
         
-        //sacar valores del rollDice()
+        JLabel colorRes = new JLabel("Color: " + res.t);
+        JLabel numeroRes = new JLabel("Numero: " + String.valueOf(res.u));
+        
+        colorRes.setBounds(300, 0, 100, 50);
+        numeroRes.setBounds(300, 50, 100, 50);
+        
+        rollDiceView.add(colorRes, JLayeredPane.MODAL_LAYER);
+        rollDiceView.add(numeroRes, JLayeredPane.MODAL_LAYER);
+        
         
     }
     
