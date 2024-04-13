@@ -12,9 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.HashMap;
 
 import static es.ucm.camelup.properties.GameProperties.*;
-
+import utils.Pair;
 //f
 public class CamelManager {
     /**
@@ -88,11 +89,19 @@ public class CamelManager {
 	/**
 	 * 	Tira dado
 	 */
-    public void tirarDado() {
+    public Pair<String, Integer> tirarDado() {
+    	//Guardamos los resultados (color y número del dado) para mostrarlo por pantalla
+    	Pair<String, Integer> pair = new Pair<String, Integer>("_", -1);
+    	
         Camel selectedCamel = camelsContainer.selectRandomUnmovedCamel();
 		if (selectedCamel != null) {
+			int numeroDado = getRandomSteps();
 			// Calcular la nueva posición del camello
-			int newPosition = selectedCamel.getPosition() + getRandomSteps();
+			int newPosition = selectedCamel.getPosition() + numeroDado;
+			
+			pair.t = selectedCamel.color.name();
+			pair.u = numeroDado;
+			
 			
 			//Calcula la nueva posicion despues de caer en el Tile. Se podría cambiar para visualizar al camello yendo al tile y moviendose despues.
 			//newPosition = posicionModificadaPorTile(newPosition);
@@ -120,6 +129,7 @@ public class CamelManager {
 				notifyObservers(new GameEndedEvent(winner, runnerUp, loser));
 			}
 		}
+		return pair;
     }
     
     /*public List<CamelColor> getRemainingCamelColorsToMove(){

@@ -13,6 +13,7 @@ import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.view.GameView;
+import utils.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -73,11 +74,13 @@ public class Game implements EventListener {
         return camelManager.getCamels();
     }
 
-    public void rollDice() {
+    public Pair<String, Integer> rollDice() {
         // Logica de tirar dado
     	playerManager.rollMoney();
-    	camelManager.tirarDado();
+    	Pair<String, Integer> pair = camelManager.tirarDado();
         playerManager.nextPlayer();
+        
+        return pair;
     }
 
     /**
