@@ -1,5 +1,7 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.Game;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -11,12 +13,12 @@ public class ToolbarView extends JPanel {
     /**
      * Represental la vista del menu superior
      */
-    GameView gameView;
+    Game game;
     MainView mainView;
-    public ToolbarView(GameView gameView, MainView mainView) {
+    public ToolbarView(Game game, MainView mainView) {
         super(new FlowLayout(FlowLayout.LEFT));
-        this.gameView = gameView;
         this.mainView = mainView;
+        this.game = game;
         init();
     }
     public void repaintView() {
@@ -58,9 +60,27 @@ public class ToolbarView extends JPanel {
         JButton saveGame = new JButton("Guardar partida");
         saveGame.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                mainView.initFrame();
+                try {
+                    game.saveGame();
+                    showDialog("La partida se ha guardado correctamente", "INFO");
+                } catch (IOException ex) {
+                    showDialog(ex.getMessage(), "ERROR");
+                }
+
             }
         });
         this.add(saveGame);
+    }
+
+    private void showDialog(String text, String title) {
+        JDialog d = new JDialog();
+        d.setSize(300, 100);
+        d.setLocationRelativeTo(null);
+        JLabel label = new JLabel(text);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+        d.add(label);
+        d.setModal(true);
+        d.setTitle(title);
+        d.setVisible(true);
     }
 }

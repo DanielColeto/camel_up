@@ -13,9 +13,9 @@ public class CamelsContainer {
     
     private Random random;
 
-    public CamelsContainer() {
+    public CamelsContainer(Random random) {
         this.camels = new TreeMap<>();
-        this.random = new Random();
+        this.random = random;
         this.numUnmovedCamels = 0;
         this.camelsCount = 0;
     }

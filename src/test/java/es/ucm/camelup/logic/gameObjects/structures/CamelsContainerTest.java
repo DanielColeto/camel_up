@@ -7,6 +7,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.util.List;
+import java.util.Random;
 
 import static org.junit.Assert.assertEquals;
 
@@ -14,7 +15,7 @@ public class CamelsContainerTest {
     private CamelsContainer camelsContainer;
     @Before
     public void setUp() {
-        this.camelsContainer = new CamelsContainer();
+        this.camelsContainer = new CamelsContainer(new Random());
     }
     @Test
     public void addTest() {

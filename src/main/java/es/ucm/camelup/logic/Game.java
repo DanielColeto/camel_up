@@ -1,5 +1,6 @@
 package es.ucm.camelup.logic;
 
+import com.google.gson.Gson;
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TilePlacedOnCamel;
@@ -12,12 +13,19 @@ import es.ucm.camelup.logic.managers.BetManager;
 import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.managers.TileManager;
+import es.ucm.camelup.logic.snapshot.GameSnapshot;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import static es.ucm.camelup.properties.GameProperties.SAVE_DIR;
 
 
 public class Game implements EventListener {
@@ -176,5 +184,40 @@ public class Game implements EventListener {
     public Tile tileInPosition(int position) {
     	return tileManager.tileInPosition(position);
     }
-    
+
+
+    public void saveGame() throws IOException {
+        GameSnapshot snapshot = getSnapshot();
+        Gson gson = new Gson();
+        String json = gson.toJson(snapshot);
+
+        try {
+            File outFile = new File(SAVE_DIR);
+            if (!outFile.exists()){
+                outFile.mkdirs();
+            }
+            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + "/partidas.json"));
+            writer.write(json);
+
+            writer.close();
+        } catch (IOException e) {
+            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + "/partidas.json");
+        }
+    }
+
+    private void loadGame(String fileName) {
+
+    }
+
+    private GameSnapshot getSnapshot() {
+        GameSnapshot snapshot = new GameSnapshot();
+        snapshot.currStage = currentStage;
+        snapshot.playersSnapshot = playerManager.getSnapshot();
+        snapshot.camelsSnapshot = camelManager.getSnapshot();
+
+        return snapshot;
+    }
+
+    private void setFromSnapshot(GameSnapshot snapshot) {
+    }
 }
