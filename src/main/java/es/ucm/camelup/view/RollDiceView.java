@@ -33,7 +33,7 @@ public class RollDiceView extends JDialog{
 
 	private JLayeredPane rollDiceView; 
 	private Game game;
-	private double temporizador = 3;
+	private double temporizador = 2;
 
 	public RollDiceView(Game game){
 		this.game = game;
@@ -55,6 +55,7 @@ public class RollDiceView extends JDialog{
     	
     	TirarBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+            	TirarBtn.setVisible(false);
             	mostrarResultado();
             }
         });
