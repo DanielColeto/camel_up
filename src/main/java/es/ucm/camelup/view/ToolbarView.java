@@ -54,5 +54,13 @@ public class ToolbarView extends JPanel {
             }
         });
         this.add(restartGame);
+
+        JButton saveGame = new JButton("Guardar partida");
+        saveGame.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                mainView.initFrame();
+            }
+        });
+        this.add(saveGame);
     }
 }

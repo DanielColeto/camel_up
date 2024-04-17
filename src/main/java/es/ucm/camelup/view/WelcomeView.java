@@ -1,12 +1,15 @@
 package es.ucm.camelup.view;
 
 import javax.swing.*;
-
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 
-import static es.ucm.camelup.properties.GameProperties.*;
+import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
 
 public class WelcomeView extends JPanel {
     /**
@@ -14,7 +17,8 @@ public class WelcomeView extends JPanel {
      * Permite empezar el juego
      */
     private MainView mainView;
-    private static String mensajeBienvenida = "Bienvenido a";
+    Color optionHoverColor = Color.ORANGE;
+    Color optionNormalColor = Color.BLACK;
 
     public WelcomeView(MainView mainView) {
         super(new BorderLayout());
@@ -28,36 +32,139 @@ public class WelcomeView extends JPanel {
         // Titulo
         JPanel titlePane = new JPanel(new BorderLayout());
 
-        JLabel welcomeLabel = new JLabel(mensajeBienvenida);
         JLabel titleLabel = new JLabel(GAME_TITLE);
-        welcomeLabel.setPreferredSize(new Dimension(500, 50));
         titleLabel.setPreferredSize(new Dimension(500, 50));
-        welcomeLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 32));
         titleLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 32));
         // Centramos
-        welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        titlePane.add(welcomeLabel, BorderLayout.NORTH);
         titlePane.add(titleLabel, BorderLayout.SOUTH);
 
-        JPanel buttonMenu = new JPanel();
-        JButton play = new JButton("JUGAR");
-        play.setFont(new Font(FONT_FAMILY, Font.PLAIN, 10));
-        play.setPreferredSize(new Dimension(100, 50));
-        play.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-            	panelSelectNumeroDeJugadores();
-            }
-        });
-        buttonMenu.add(play);
+        JPanel buttonMenu = new JPanel(new GridLayout(3,1));
+
+        buttonMenu.add(playOption());
+        buttonMenu.add(loadOption());
+        buttonMenu.add(settingsOption());
 
         this.add(titlePane, BorderLayout.NORTH);
         this.add(buttonMenu, BorderLayout.SOUTH);
     }
+
+    private JLabel playOption() {
+        JLabel lbl = new JLabel("PLAY");
+        lbl.setForeground(optionNormalColor);
+
+        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lbl.setPreferredSize(new Dimension(100, 50));
+        lbl.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                panelSelectNumeroDeJugadores();
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                lbl.setForeground(optionHoverColor);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                lbl.setForeground(optionNormalColor);
+            }
+        });
+
+        return lbl;
+    }
+
+    private JLabel loadOption() {
+        JLabel lbl = new JLabel("LOAD");
+        lbl.setForeground(optionNormalColor);
+
+        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lbl.setPreferredSize(new Dimension(100, 50));
+        lbl.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // acción al hacer click
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                lbl.setForeground(optionHoverColor);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                lbl.setForeground(optionNormalColor);
+            }
+        });
+
+        return lbl;
+    }
+
+    private JLabel settingsOption() {
+        JLabel lbl = new JLabel("SETTINGS");
+        lbl.setForeground(optionNormalColor);
+        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lbl.setPreferredSize(new Dimension(100, 50));
+        lbl.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // acción al hacer click
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                lbl.setForeground(optionHoverColor);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                lbl.setForeground(optionNormalColor);
+            }
+        });
+
+        return lbl;
+    }
     
     private void panelSelectNumeroDeJugadores() {
     	this.removeAll();
-    	
+    	this.setBorder(new EmptyBorder(10, 20, 20, 20));
     	JPanel selectPlayers = new JPanel(new GridLayout(2,2,10,10));
     	for(Integer i = 2; i <=5; i++) {
     		JButton boton = new JButton(i + " JUGADORES");
@@ -73,7 +180,8 @@ public class WelcomeView extends JPanel {
     	this.add(selectPlayers,BorderLayout.CENTER);
     	JLabel num_jugLabel = new JLabel("ELECCIÓN NÚMERO DE JUGADORES");
     	num_jugLabel.setForeground(Color.MAGENTA);
-		num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        num_jugLabel.setBorder(new EmptyBorder(0, 0, 20, 0));
+        num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
     	this.add(num_jugLabel, BorderLayout.NORTH);
     	
