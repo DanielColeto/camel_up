@@ -1,6 +1,7 @@
 package es.ucm.camelup.logic;
 
 import com.google.gson.Gson;
+import com.google.gson.stream.JsonReader;
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TilePlacedOnCamel;
@@ -18,10 +19,7 @@ import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -206,8 +204,10 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         }
     }
 
-    private void loadGame(String fileName) {
-
+    public void loadGame() throws IOException {
+        Gson gson = new Gson();
+        GameSnapshot snapshot = gson.fromJson(new JsonReader(new FileReader(SAVE_DIR + "/partida.json")), GameSnapshot.class);
+        setFromSnapshot(snapshot);
     }
 
     @Override
@@ -223,5 +223,10 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     }
     @Override
     public void setFromSnapshot(GameSnapshot snapshot) {
+        currentStage = snapshot.currStage;
+        playerManager.setFromSnapshot(snapshot.playersSnapshot);
+        camelManager.setFromSnapshot(snapshot.camelsSnapshot);
+        betManager.setFromSnapshot(snapshot.betsSnapshot);
+        tileManager.setFromSnapshot(snapshot.tilesSnapshot);
     }
 }

@@ -181,7 +181,9 @@ public class CamelsContainer implements Snapshotable<CamelsSnapshot> {
 
     @Override
     public void setFromSnapshot(CamelsSnapshot snapshot) {
-
+        camelsCount = snapshot.camelsCount;
+        numUnmovedCamels = snapshot.numUnmovedCamels;
+        camels = snapshot.camels;
     }
 
     /*public List<CamelColor> getListOfUnmovedColorCamels(){

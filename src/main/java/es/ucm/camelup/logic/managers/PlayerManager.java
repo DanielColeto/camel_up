@@ -80,5 +80,7 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot> {
 
     @Override
     public void setFromSnapshot(PlayersSnapshot snapshot) {
+        curentPlayer = snapshot.curentPlayer;
+        players = snapshot.players;
     }
 }

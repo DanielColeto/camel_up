@@ -135,6 +135,7 @@ public class BetManager implements Snapshotable<BetsSnapshot> {
 
     @Override
     public void setFromSnapshot(BetsSnapshot snapshot) {
-
+        gameBets = snapshot.gameBets;
+        roundBets = snapshot.roundBets;
     }
 }

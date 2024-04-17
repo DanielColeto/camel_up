@@ -99,7 +99,7 @@ public class TileManager implements Snapshotable<TilesSnapshot> {
 
     @Override
     public void setFromSnapshot(TilesSnapshot snapshot) {
-
+        tiles = snapshot.tiles;
     }
 }
 
