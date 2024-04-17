@@ -150,11 +150,11 @@ public class CamelManager implements Snapshotable<CamelsSnapshot> {
     }
 
 	public CamelsSnapshot getSnapshot() {
-		CamelsSnapshot snapshot = new CamelsSnapshot();
-		return snapshot;
+		return camelsContainer.getSnapshot();
 	}
 
 	public void setFromSnapshot(CamelsSnapshot snapshot) {
+		camelsContainer.setFromSnapshot(snapshot);
 	}
     
 }

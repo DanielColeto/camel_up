@@ -2,10 +2,12 @@ package es.ucm.camelup.logic.gameObjects.structures;
 
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
+import es.ucm.camelup.logic.snapshot.CamelsSnapshot;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
 
 import java.util.*;
 
-public class CamelsContainer {
+public class CamelsContainer implements Snapshotable<CamelsSnapshot> {
     private int camelsCount;
     private int numUnmovedCamels;
     private SortedMap<Integer, CamelStack> camels; // ordenado por posición
@@ -165,6 +167,21 @@ public class CamelsContainer {
     public Camel getLoser() {
         List<Camel> ordList = getOrderedCamelList();
         return ordList.isEmpty() ? null : ordList.get(0);
+    }
+
+    @Override
+    public CamelsSnapshot getSnapshot() {
+        CamelsSnapshot snapshot = new CamelsSnapshot();
+        snapshot.camelsCount = camelsCount;
+        snapshot.numUnmovedCamels = numUnmovedCamels;
+        snapshot.camels = camels;
+
+        return snapshot;
+    }
+
+    @Override
+    public void setFromSnapshot(CamelsSnapshot snapshot) {
+
     }
 
     /*public List<CamelColor> getListOfUnmovedColorCamels(){
