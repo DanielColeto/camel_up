@@ -76,19 +76,19 @@ public class PutTileView extends JDialog{
     private void showDirectionSelection(JLabel pressed) {
         this.tile.position = Integer.parseInt(pressed.getName()) - 1; //la posicion seleccionada
 
-        //Creamos el botón hacia atrás
-    	ImageIcon imageRetrocede = new ImageIcon("./imagenes/auxiliares/flecha_izquierda.png");
+        //Creamos el botï¿½n hacia atrï¿½s
+    	ImageIcon imageRetrocede = new ImageIcon("./imagenes/auxiliares/flechas/flecha_izquierda.png");
         JButton backward = new JButton(imageRetrocede); 
         backward.setBackground(new Color(252, 197, 26));
         backward.setToolTipText("Retrocede");
         
-        //Creamos el botón hacia delante
-    	ImageIcon imageAvanza = new ImageIcon("./imagenes/auxiliares/flecha_derecha.png");
+        //Creamos el botï¿½n hacia delante
+    	ImageIcon imageAvanza = new ImageIcon("./imagenes/auxiliares/flechas/flecha_derecha.png");
         JButton forward = new JButton(imageAvanza); 
         forward.setBackground(new Color(252, 197, 26));
         forward.setToolTipText("Avanza");
         
-        //Añadimos las acciones que hace cada botón
+        //Aï¿½adimos las acciones que hace cada botï¿½n
         forward.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 tile.ahead = true;

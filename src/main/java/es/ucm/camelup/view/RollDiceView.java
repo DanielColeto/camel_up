@@ -51,6 +51,7 @@ public class RollDiceView extends JDialog{
     	this.getContentPane().setBackground(new Color(251,176,92));
     	
     	JButton TirarBtn = new JButton("Tirar");
+    	TirarBtn.setBackground(new Color(252, 197, 26));
     	
     	TirarBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -58,7 +59,7 @@ public class RollDiceView extends JDialog{
             }
         });
     	
-    	TirarBtn.setBounds(237, 0, 90, 50);
+    	TirarBtn.setBounds(200, 10, 70, 35);
         rollDiceView.add(TirarBtn, JLayeredPane.DEFAULT_LAYER);
         
         this.add(rollDiceView);
@@ -67,35 +68,56 @@ public class RollDiceView extends JDialog{
 	}
     private void mostrarResultado() {
     	
-    	HashMap<Integer, String> colores = crearDiccionarioColores();
+    	HashMap<Integer, String> colores = crearDiccionarioColores(); //Diccionario que asocia un número a un color
     	
     	Random random = new Random();
     	
-    	int randomNumber;
-    	
+    	//Creamos el temporizador
     	JLabel tmp = new JLabel(String.valueOf(temporizador));
-    	tmp.setBounds(237, -50, 400, 400);
+    	tmp.setBounds(220, -50, 400, 400);
     	Font labelFont = tmp.getFont();
-    	tmp.setFont(new Font(labelFont.getName(), Font.ITALIC, 24));
-    	
+    	tmp.setFont(new Font(labelFont.getName(), Font.ITALIC, 24)); //Cambiamos la fuente y tamaño del temporizador
     	tmp.setVisible(true);
     	
+    	//Creamos el label para que muestre los colores
     	JLabel labelColor = new JLabel();
-    	labelColor.setBounds(-70, -50, 400, 400);
+    	labelColor.setBounds(-85, -50, 400, 400);
         
+    	//Creamos el label para que muestre el dado
+    	JLabel labelDado = new JLabel();
+    	labelDado.setBounds(165, -50, 400, 400);
+    	
+    	//Añadimos todo al panel
         rollDiceView.add(labelColor, JLayeredPane.PALETTE_LAYER);
+        rollDiceView.add(labelDado, JLayeredPane.PALETTE_LAYER);
         rollDiceView.add(tmp, JLayeredPane.PALETTE_LAYER);
         
+        //Tiramos el dado (lógica)
+        Pair<String, Integer> res = game.rollDice();
+        
+        //Creamos temporizadores para que vayan cambiando los posibles colores (tienen interrogante)
         final Timer temporizadorIcono = new Timer(200, null);
         temporizadorIcono.addActionListener(new ActionListener() {
         	@Override
         	public void actionPerformed(ActionEvent ae) {
-                int randomNumber = random.nextInt(6-1) + 1;
-                ImageIcon imageIcon = new ImageIcon("./imagenes/auxiliares/colores/interrogante/" + colores.get(randomNumber) + "Interrogante.png");
-                labelColor.setIcon(imageIcon);
+                //Cada 200 ms se cambia el color
+        		int randomNumberColor = random.nextInt(6-1) + 1;
+                int randomNumberDado = random.nextInt(4-1) + 1;
+                ImageIcon imageIconColor = new ImageIcon("./imagenes/auxiliares/colores/interrogante/" + colores.get(randomNumberColor) + "Interrogante.png");
+                ImageIcon imageIconDado = new ImageIcon("./imagenes/auxiliares/dados/" +  String.valueOf(randomNumberDado) + ".png");
+
+                labelColor.setIcon(imageIconColor);
+                labelDado.setIcon(imageIconDado);
                 
                 if (temporizador == 0) {
                 	temporizadorIcono.stop();
+                	//Mostramos los resultados de tirar el dado
+                	ImageIcon imageIconColorFinal = new ImageIcon("./imagenes/auxiliares/colores/noInterrogante/" + res.t.toLowerCase() + ".png");
+                    ImageIcon imageIconDadoFinal = new ImageIcon("./imagenes/auxiliares/dados/" +   String.valueOf(res.u) + ".png");
+
+                	labelColor.setIcon(imageIconColorFinal);
+                	labelDado.setIcon(imageIconDadoFinal);
+                   
                 }
                 
             }
@@ -107,28 +129,37 @@ public class RollDiceView extends JDialog{
         temporizadorCuentaAtras.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent ae) {
+ 
             	temporizador -= 1;
                 tmp.setText(String.valueOf(temporizador)); 
                 if (temporizador == 0) {
                 	temporizadorCuentaAtras.stop();
+                	//Cuando se llega a 0 se le muestra al usuario un botón para que se cierre la ventana
+                    confirmResult();  	 
                 }
             }
         });
         temporizadorCuentaAtras.setRepeats(true);
-        temporizadorCuentaAtras.start();
+        temporizadorCuentaAtras.start(); 
+    }
+    
+    private void confirmResult() {
+    	JButton okBtn = new JButton("OK");
+    	okBtn.setBackground(new Color(252, 197, 26));
+    	
+    	okBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+            	setVisible(false);
+            	dispose();
+            }
+        });
+    	
+    	okBtn.setBounds(200, 260, 70, 35);
+        rollDiceView.add(okBtn, JLayeredPane.DEFAULT_LAYER);
         
-        Pair<String, Integer> res = game.rollDice();
-        
-        JLabel colorRes = new JLabel("Color: " + res.t);
-        JLabel numeroRes = new JLabel("Numero: " + String.valueOf(res.u));
-        
-        colorRes.setBounds(300, 0, 100, 50);
-        numeroRes.setBounds(300, 50, 100, 50);
-        
-        rollDiceView.add(colorRes, JLayeredPane.MODAL_LAYER);
-        rollDiceView.add(numeroRes, JLayeredPane.MODAL_LAYER);
-        
-        
+        this.add(rollDiceView);
+        this.repaint();
+        this.revalidate();
     }
     
     private HashMap<Integer, String> crearDiccionarioColores() {
