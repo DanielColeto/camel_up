@@ -5,6 +5,8 @@ import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TileNotChanged;
 import es.ucm.camelup.logic.gameObjects.Tile;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
+import es.ucm.camelup.logic.snapshot.TilesSnapshot;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,7 +14,7 @@ import java.util.Map;
 /**
  * Clase encargada de almacenar las losetas
  */
-public class TileManager {
+public class TileManager implements Snapshotable<TilesSnapshot> {
 	Map<Integer, Tile> tiles; // diccionario de losetas con clave posición
 
     public TileManager() {
@@ -86,7 +88,19 @@ public class TileManager {
 
         return tile;
     }
-  
-}   
+
+    @Override
+    public TilesSnapshot getSnapshot() {
+        TilesSnapshot snapshot = new TilesSnapshot();
+        snapshot.tiles = tiles;
+
+        return snapshot;
+    }
+
+    @Override
+    public void setFromSnapshot(TilesSnapshot snapshot) {
+
+    }
+}
 
 

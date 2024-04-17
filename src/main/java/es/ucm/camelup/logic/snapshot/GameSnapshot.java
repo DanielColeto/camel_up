@@ -5,4 +5,6 @@ public class GameSnapshot {
     public int currStage;
     public PlayersSnapshot playersSnapshot;
     public CamelsSnapshot camelsSnapshot;
+    public BetsSnapshot betsSnapshot;
+    public TilesSnapshot tilesSnapshot;
 }

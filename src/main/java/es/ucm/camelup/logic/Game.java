@@ -14,6 +14,7 @@ import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.logic.snapshot.GameSnapshot;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
@@ -28,7 +29,7 @@ import java.util.Map;
 import static es.ucm.camelup.properties.GameProperties.SAVE_DIR;
 
 
-public class Game implements EventListener {
+public class Game implements EventListener, Snapshotable<GameSnapshot> {
     /**
      * Clase que representa el Juego
      */
@@ -196,12 +197,12 @@ public class Game implements EventListener {
             if (!outFile.exists()){
                 outFile.mkdirs();
             }
-            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + "/partidas.json"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + "/partida.json"));
             writer.write(json);
 
             writer.close();
         } catch (IOException e) {
-            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + "/partidas.json");
+            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + "/partida.json");
         }
     }
 
@@ -209,15 +210,18 @@ public class Game implements EventListener {
 
     }
 
-    private GameSnapshot getSnapshot() {
+    @Override
+    public GameSnapshot getSnapshot() {
         GameSnapshot snapshot = new GameSnapshot();
         snapshot.currStage = currentStage;
         snapshot.playersSnapshot = playerManager.getSnapshot();
         snapshot.camelsSnapshot = camelManager.getSnapshot();
+        snapshot.betsSnapshot = betManager.getSnapshot();
+        snapshot.tilesSnapshot = tileManager.getSnapshot();
 
         return snapshot;
     }
-
-    private void setFromSnapshot(GameSnapshot snapshot) {
+    @Override
+    public void setFromSnapshot(GameSnapshot snapshot) {
     }
 }
