@@ -55,7 +55,7 @@ public class CamelBetView extends JDialog implements MouseListener {
             JPanel cam = new CamelView(new Camel(color));
             cam.addMouseListener(this);
             cam.setPreferredSize(new Dimension(70, 70));
-            cam.setBackground(new Color(198, 164, 126)); //Un color más oscuro para mayor contraste.
+            cam.setBackground(new Color(198, 164, 126)); //Un color más oscuro para un mayor contraste.
             cam.setBorder(new LineBorder(new Color(139, 69, 19), 2, true)); // Bordes redondeados con esquinas suavizadas.
             camelList.add(cam);
         }
