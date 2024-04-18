@@ -35,7 +35,7 @@ public class CamelBetView extends JDialog implements MouseListener {
         // Cambiar el fondo de la ventana a un color arena claro
         this.getContentPane().setBackground(new Color(233, 221, 198)); // Un beige claro similar a la arena
 
-        // Cambiar el estilo del título
+        // Cambiar el estilo del títul
         JLabel titleLabel = (JLabel)this.getContentPane().getComponent(0); // Asumiendo que el título es el primer componente
         titleLabel.setFont(new Font("Serif", Font.BOLD, 18));
         titleLabel.setForeground(new Color(153, 117, 77)); // Un marrón suave
