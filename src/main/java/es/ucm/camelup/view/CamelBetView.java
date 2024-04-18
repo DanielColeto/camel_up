@@ -10,6 +10,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
 
 import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
 
@@ -26,32 +28,66 @@ public class CamelBetView extends JDialog implements MouseListener {
         this.setLocationRelativeTo(null);
         this.setTitle(title);
         setModal(true);
+        
+        //Establecer un borde general para la ventana para evitar que los componentes toquen los bordes de la ventana
+        ((JPanel)this.getContentPane()).setBorder(new EmptyBorder(10, 10, 10, 10));
+
+        // Cambiar el fondo de la ventana a un color arena claro
+        this.getContentPane().setBackground(new Color(233, 221, 198)); // Un beige claro similar a la arena
+
+        // Cambiar el estilo del título
+        JLabel titleLabel = (JLabel)this.getContentPane().getComponent(0); // Asumiendo que el título es el primer componente
+        titleLabel.setFont(new Font("Serif", Font.BOLD, 18));
+        titleLabel.setForeground(new Color(153, 117, 77)); // Un marrón suave
+
         setVisible(true);
+
 
         return bet;
     }
 
     private void init() {
-
         JPanel camelList = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        for (CamelColor color: DEFAULT_CAMELS) {
+        camelList.setBackground(new Color(233, 221, 198)); // Estilo arena.
+        camelList.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        for (CamelColor color : DEFAULT_CAMELS) {
             JPanel cam = new CamelView(new Camel(color));
             cam.addMouseListener(this);
             cam.setPreferredSize(new Dimension(70, 70));
+            cam.setBackground(new Color(198, 164, 126)); // Un color más oscuro para mayor contraste.
+            cam.setBorder(new LineBorder(new Color(139, 69, 19), 2, true)); // Bordes redondeados con esquinas suavizadas.
             camelList.add(cam);
         }
+
         JLabel title = new JLabel("SELECCIONE CAMELLO A APOSTAR");
+        title.setFont(new Font("Serif", Font.BOLD, 18));
+        title.setForeground(new Color(129, 109, 92));
         title.setHorizontalAlignment(SwingConstants.CENTER);
+
         this.add(title, BorderLayout.NORTH);
         this.add(camelList, BorderLayout.CENTER);
     }
-
+    
     private void showWinLoseSelection(CamelView selectedCamel) {
-        JPanel camelPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    	JPanel camelPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         camelPanel.add(selectedCamel);
+        camelPanel.setBackground(new Color(238, 232, 213));
+        camelPanel.setBorder(BorderFactory.createLineBorder(new Color(153, 153, 153), 2));
 
         JButton win = new JButton("GANARÁ");
+        win.setBackground(new Color(244, 164, 96));
+        win.setForeground(Color.WHITE);
+        win.setFont(new Font("Helvetica", Font.BOLD, 16));
+        win.setBorder(BorderFactory.createRaisedBevelBorder());
+        
         JButton lose = new JButton("PERDERÁ");
+        lose.setBackground(new Color(139, 69, 19));
+        lose.setForeground(Color.WHITE);
+        lose.setFont(new Font("Helvetica", Font.BOLD, 16));
+        lose.setBorder(BorderFactory.createRaisedBevelBorder());
+        
+        
         win.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 bet.forWin = true;
@@ -71,9 +107,13 @@ public class CamelBetView extends JDialog implements MouseListener {
         JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         btnPanel.add(win);
         btnPanel.add(lose);
-
+        btnPanel.setBackground(new Color(233, 221, 198));
+    
+        
         container.add(camelPanel, BorderLayout.NORTH);
         container.add(btnPanel, BorderLayout.CENTER);
+        container.setBackground(new Color(233, 221, 198));
+        
         this.setContentPane(container);
 
     }
