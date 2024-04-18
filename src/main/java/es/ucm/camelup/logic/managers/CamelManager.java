@@ -6,18 +6,19 @@ import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.logic.gameObjects.structures.CamelsContainer;
+import es.ucm.camelup.logic.snapshot.CamelsSnapshot;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.properties.GameProperties;
+import utils.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import java.util.HashMap;
 
 import static es.ucm.camelup.properties.GameProperties.*;
-import utils.Pair;
-//f
-public class CamelManager {
+
+public class CamelManager implements Snapshotable<CamelsSnapshot> {
     /**
      * Clase encargada de gestionar las operaciones
      * directamente relacionadas con los camellos
@@ -28,9 +29,9 @@ public class CamelManager {
 	List<EventListener> observadores = new ArrayList<>();
 
 	public CamelManager(TileManager tileManager) {
-		this.camelsContainer = new CamelsContainer();
 		this.tileManager = tileManager;
 		this.random = new Random();
+		this.camelsContainer = new CamelsContainer(random);
 		initialFill();
 	}
 
@@ -147,6 +148,14 @@ public class CamelManager {
     	return posicionNueva;
     	
     }
+
+	public CamelsSnapshot getSnapshot() {
+		return camelsContainer.getSnapshot();
+	}
+
+	public void setFromSnapshot(CamelsSnapshot snapshot) {
+		camelsContainer.setFromSnapshot(snapshot);
+	}
     
 }
 

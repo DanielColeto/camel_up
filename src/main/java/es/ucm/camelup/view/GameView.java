@@ -1,12 +1,12 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
-import es.ucm.camelup.logic.gameObjects.*;
+import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Player;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.List;
 
 public class GameView extends JPanel {
@@ -20,13 +20,17 @@ public class GameView extends JPanel {
     private ActionsView actionsView;
     private ToolbarView toolbarView;
 
-    public GameView(Integer nPlayers, MainView mainView) {
+    public GameView(Integer nPlayers) {
         super(new BorderLayout());
         this.game = new Game(nPlayers, this);
-        init(mainView);
     }
 
-    private void init(MainView mainView) {
+	public void loadGame() throws IOException {
+		game.loadGame();
+	}
+
+
+    public void init(MainView mainView) {
         addBoard();
         addActionsPane();
         addMenuBar(mainView);
@@ -38,7 +42,7 @@ public class GameView extends JPanel {
     }
 
     private void addMenuBar(MainView mainView) {
-        this.toolbarView = new ToolbarView(this, mainView);
+        this.toolbarView = new ToolbarView(game, mainView);
         this.add(toolbarView, BorderLayout.NORTH);
     }
 

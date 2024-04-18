@@ -12,15 +12,15 @@ import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 public class RondaView extends JPanel implements EventListener {
     // Muestra ronda actual
     JLabel label;
-    public RondaView() {
+    public RondaView(Integer stage) {
         super(new BorderLayout());
         //setBackground(new Color(0,0,0,0));
         //setBounds(GameProperties.dim.width / 2 - 50,0,100,100);
         setPreferredSize(new Dimension(100, 50));
-        addLabel();
+        addLabel(stage);
     }
-    private void addLabel() {
-        label = new JLabel("RONDA 1"); // empieza en 1
+    private void addLabel(Integer stage) {
+        label = new JLabel("RONDA " + stage.toString());
         label.setPreferredSize(new Dimension(20, 10));
         label.setFont(new Font(FONT_FAMILY, Font.TYPE1_FONT, 17));
         label.setHorizontalAlignment(SwingConstants.CENTER);

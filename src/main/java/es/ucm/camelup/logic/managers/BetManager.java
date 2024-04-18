@@ -2,6 +2,8 @@ package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.logic.snapshot.BetsSnapshot;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,7 +12,7 @@ import java.util.Map;
 
 import static es.ucm.camelup.properties.GameProperties.MAX_ROUND_BETS_CAMEL;
 
-public class BetManager {
+public class BetManager implements Snapshotable<BetsSnapshot> {
     /**
      * Clase encargada de gestionar las apuestas
      * (por etapa, por partida)
@@ -122,4 +124,18 @@ public class BetManager {
         }
     }
 
+    @Override
+    public BetsSnapshot getSnapshot() {
+        BetsSnapshot betsSnapshot = new BetsSnapshot();
+        betsSnapshot.gameBets = gameBets;
+        betsSnapshot.roundBets = roundBets;
+
+        return betsSnapshot;
+    }
+
+    @Override
+    public void setFromSnapshot(BetsSnapshot snapshot) {
+        gameBets = snapshot.gameBets;
+        roundBets = snapshot.roundBets;
+    }
 }

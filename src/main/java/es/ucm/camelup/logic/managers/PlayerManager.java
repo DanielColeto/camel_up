@@ -1,11 +1,13 @@
 package es.ucm.camelup.logic.managers;
 
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.logic.snapshot.PlayersSnapshot;
+import es.ucm.camelup.logic.snapshot.Snapshotable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayerManager {
+public class PlayerManager implements Snapshotable<PlayersSnapshot> {
     /**
      * Clase encargada de gestionar las operaciones con los jugadores
      * (turnos, monedas)
@@ -67,4 +69,18 @@ public class PlayerManager {
     	}
     	return res;
     }
-}	
+
+    @Override
+    public PlayersSnapshot getSnapshot() {
+        PlayersSnapshot snapshot = new PlayersSnapshot();
+        snapshot.curentPlayer = curentPlayer;
+        snapshot.players = players;
+        return snapshot;
+    }
+
+    @Override
+    public void setFromSnapshot(PlayersSnapshot snapshot) {
+        curentPlayer = snapshot.curentPlayer;
+        players = snapshot.players;
+    }
+}

@@ -32,4 +32,7 @@ public class GameProperties {
 
     // APUESTAS
     public static final int MAX_ROUND_BETS_CAMEL = 3;
+
+    // Guardar/Cargar partidas
+    public static final String SAVE_DIR = "saved";
 }
