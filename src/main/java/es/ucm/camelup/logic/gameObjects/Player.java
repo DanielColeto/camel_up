@@ -29,4 +29,18 @@ public class Player {
     public void setTilePosition(Integer tilePosition) {
         this.tilePosition = tilePosition;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+
+        if (obj.getClass() != this.getClass()) {
+            return false;
+        }
+
+        // nos da igual si apuesta por ganador o por perdedor
+        return this.alias.equals(((Player) obj).alias);
+    }
 }
