@@ -6,6 +6,7 @@ import es.ucm.camelup.logic.gameObjects.Player;
 
 import javax.swing.*;
 import java.awt.*;
+import java.io.IOException;
 import java.util.List;
 
 public class GameView extends JPanel {
@@ -19,13 +20,17 @@ public class GameView extends JPanel {
     private ActionsView actionsView;
     private ToolbarView toolbarView;
 
-    public GameView(Integer nPlayers, MainView mainView) {
+    public GameView(Integer nPlayers) {
         super(new BorderLayout());
         this.game = new Game(nPlayers, this);
-        init(mainView);
     }
 
-    private void init(MainView mainView) {
+	public void loadGame() throws IOException {
+		game.loadGame();
+	}
+
+
+    public void init(MainView mainView) {
         addBoard();
         addActionsPane();
         addMenuBar(mainView);

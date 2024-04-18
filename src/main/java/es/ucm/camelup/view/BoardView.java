@@ -116,21 +116,25 @@ public class BoardView extends JPanel {
     }
     
     private void addRoundCounter() {
-        RondaView rondaView = new RondaView();
+        RondaView rondaView = new RondaView(game.getCurrentStage());
         game.subscribe(rondaView);
         this.add(rondaView,BorderLayout.NORTH);
     }
     
     private void addCamelsRemainingToMove() {
         JPanel container = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        for(int i = 0; i < DEFAULT_CAMELS.length; i++) {
-    		CirculosView camello = new CirculosView(DEFAULT_CAMELS[i], true, 75);
-			game.subscribe(camello); // para quitar color al moverlos o colorear al acabar ronda
-            camello.setBackground(new Color(250,235,190));
-			//camello.setBounds(50 + i * 75,300,75,75);
-            camello.setPreferredSize(new Dimension(75, 75));
-            container.add(camello);
-    	}
+        Map<Integer, CamelStack> camellos = game.getCamels();
+
+        for (CamelStack stack: camellos.values()) {
+            for (Camel camel: stack) {
+                CirculosView camello = new CirculosView(camel.color, !camel.hasMoved, 75);
+                game.subscribe(camello); // para quitar color al moverlos o colorear al acabar ronda
+                camello.setBackground(new Color(250, 235, 190));
+                //camello.setBounds(50 + i * 75,300,75,75);
+                camello.setPreferredSize(new Dimension(75, 75));
+                container.add(camello);
+            }
+        }
         bottomBar.add(container, BorderLayout.WEST);
     }
     

@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.IOException;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
@@ -99,6 +100,11 @@ public class WelcomeView extends JPanel {
             @Override
             public void mouseClicked(MouseEvent e) {
                 // acción al hacer click
+                try {
+                    mainView.loadGame();
+                } catch (IOException ex) {
+                    showDialog("No se han encontrado partidas guardadas", "ERROR");
+                }
             }
 
             @Override
@@ -187,5 +193,17 @@ public class WelcomeView extends JPanel {
     	
     	this.revalidate();
     	this.repaint();
+    }
+
+    private void showDialog(String text, String title) {
+        JDialog d = new JDialog();
+        d.setSize(300, 100);
+        d.setLocationRelativeTo(null);
+        JLabel label = new JLabel(text);
+        label.setHorizontalAlignment(SwingConstants.CENTER);
+        d.add(label);
+        d.setModal(true);
+        d.setTitle(title);
+        d.setVisible(true);
     }
 }
