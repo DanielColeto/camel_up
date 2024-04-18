@@ -185,7 +185,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     }
 
 
-    public void saveGame() throws IOException {
+    public void saveGame(String nombrePartida) throws IOException {
         GameSnapshot snapshot = getSnapshot();
         Gson gson = new Gson();
         String json = gson.toJson(snapshot);
@@ -195,18 +195,18 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
             if (!outFile.exists()){
                 outFile.mkdirs();
             }
-            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + "/partida.json"));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + nombrePartida));
             writer.write(json);
 
             writer.close();
         } catch (IOException e) {
-            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + "/partida.json");
+            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + nombrePartida);
         }
     }
 
-    public void loadGame() throws IOException {
+    public void loadGame(String nombrePartida) throws IOException {
         Gson gson = new Gson();
-        GameSnapshot snapshot = gson.fromJson(new JsonReader(new FileReader(SAVE_DIR + "/partida.json")), GameSnapshot.class);
+        GameSnapshot snapshot = gson.fromJson(new JsonReader(new FileReader(SAVE_DIR + nombrePartida)), GameSnapshot.class);
         setFromSnapshot(snapshot);
     }
 

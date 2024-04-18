@@ -61,7 +61,7 @@ public class ToolbarView extends JPanel {
         saveGame.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 try {
-                    game.saveGame();
+                    game.saveGame("partida.json");
                     showDialog("La partida se ha guardado correctamente", "INFO");
                 } catch (IOException ex) {
                     showDialog(ex.getMessage(), "ERROR");
