@@ -63,7 +63,7 @@ public class ActionsView extends JPanel {
 	}
 	
     private JButton crearTirarDadoBtn() {
-		Icon icono = new ImageIcon("./imagenes/iconos/dado.png");
+		Icon icono = new ImageIcon(getClass().getResource("/imagenes/iconos/dado.png"));
 		JButton tirarDadoBtn = new JButton(icono);
 
 		tirarDadoBtn.setToolTipText("Tirar dado");
@@ -80,7 +80,7 @@ public class ActionsView extends JPanel {
 	}
     
     public JButton crearApostarRondaBtn() {
-		Icon icono = new ImageIcon("./imagenes/iconos/apostar_ronda.gif");
+		Icon icono = new ImageIcon(getClass().getResource("/imagenes/iconos/apostar_ronda.gif"));
 		JButton apostarRonda = new JButton(icono);
 		apostarRonda.setToolTipText("Apostar ronda");
 
@@ -104,7 +104,7 @@ public class ActionsView extends JPanel {
         return apostarRonda;
     }
     public JButton crearApostarPartidaBtn() {
-		Icon icono = new ImageIcon("./imagenes/iconos/apostar_partida.png");
+		Icon icono = new ImageIcon(getClass().getResource("/imagenes/iconos/apostar_partida.png"));
 		JButton apostarPartida = new JButton(icono);
 		apostarPartida.setToolTipText("Apostar partida");
 
@@ -128,7 +128,7 @@ public class ActionsView extends JPanel {
     }
     
     public JButton crearPonerLosetaBtn() {
-		Icon icono = new ImageIcon("./imagenes/iconos/poner_loseta.gif");
+		Icon icono = new ImageIcon(getClass().getResource("/imagenes/iconos/poner_loseta.gif"));
 		JButton ponerLoseta = new JButton(icono);
 		ponerLoseta.setToolTipText("Poner loseta");
 

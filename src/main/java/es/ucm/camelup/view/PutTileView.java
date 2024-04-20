@@ -46,7 +46,7 @@ public class PutTileView extends JDialog{
     	
         for (Integer img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las distintas losetas que se pueden selecionar
         	
-        	ImageIcon imageIcon = new ImageIcon("./imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".gif");
+        	ImageIcon imageIcon = new ImageIcon(getClass().getResource("/imagenes/imagenes_casillas/casilla" + Integer.toString(img_casilla) + ".gif"));
         
             JLabel label = new JLabel(imageIcon);
             
@@ -77,13 +77,13 @@ public class PutTileView extends JDialog{
         this.tile.position = Integer.parseInt(pressed.getName()) - 1; //la posicion seleccionada
 
         //Creamos el bot�n hacia atr�s
-    	ImageIcon imageRetrocede = new ImageIcon("./imagenes/auxiliares/flechas/flecha_izquierda.png");
+    	ImageIcon imageRetrocede = new ImageIcon(getClass().getResource("/imagenes/auxiliares/flechas/flecha_izquierda.png"));
         JButton backward = new JButton(imageRetrocede); 
         backward.setBackground(new Color(252, 197, 26));
         backward.setToolTipText("Retrocede");
         
         //Creamos el bot�n hacia delante
-    	ImageIcon imageAvanza = new ImageIcon("./imagenes/auxiliares/flechas/flecha_derecha.png");
+    	ImageIcon imageAvanza = new ImageIcon(getClass().getResource("/imagenes/auxiliares/flechas/flecha_derecha.png"));
         JButton forward = new JButton(imageAvanza); 
         forward.setBackground(new Color(252, 197, 26));
         forward.setToolTipText("Avanza");

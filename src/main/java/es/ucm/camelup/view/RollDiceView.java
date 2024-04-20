@@ -1,32 +1,14 @@
 package es.ucm.camelup.view;
 
-import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
-
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.Font;
-
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JLayeredPane;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import javax.swing.Timer;
-
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.Game;
 import utils.Pair;
 
-import java.util.Random;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.HashMap;
+import java.util.Random;
 
 
 public class RollDiceView extends JDialog{
@@ -104,8 +86,8 @@ public class RollDiceView extends JDialog{
                 //Cada 200 ms se cambia el color
         		int randomNumberColor = random.nextInt(6-1) + 1;
                 int randomNumberDado = random.nextInt(4-1) + 1;
-                ImageIcon imageIconColor = new ImageIcon("./imagenes/auxiliares/colores/interrogante/" + colores.get(randomNumberColor) + "Interrogante.png");
-                ImageIcon imageIconDado = new ImageIcon("./imagenes/auxiliares/dados/" +  String.valueOf(randomNumberDado) + ".png");
+                ImageIcon imageIconColor = new ImageIcon(getClass().getResource("/imagenes/auxiliares/colores/interrogante/" + colores.get(randomNumberColor) + "Interrogante.png"));
+                ImageIcon imageIconDado = new ImageIcon(getClass().getResource("/imagenes/auxiliares/dados/" +  String.valueOf(randomNumberDado) + ".png"));
 
                 labelColor.setIcon(imageIconColor);
                 labelDado.setIcon(imageIconDado);
@@ -113,8 +95,8 @@ public class RollDiceView extends JDialog{
                 if (temporizador == 0) {
                 	temporizadorIcono.stop();
                 	//Mostramos los resultados de tirar el dado
-                	ImageIcon imageIconColorFinal = new ImageIcon("./imagenes/auxiliares/colores/noInterrogante/" + res.t.toLowerCase() + ".png");
-                    ImageIcon imageIconDadoFinal = new ImageIcon("./imagenes/auxiliares/dados/" +   String.valueOf(res.u) + ".png");
+                	ImageIcon imageIconColorFinal = new ImageIcon(getClass().getResource("/imagenes/auxiliares/colores/noInterrogante/" + res.t.toLowerCase() + ".png"));
+                    ImageIcon imageIconDadoFinal = new ImageIcon(getClass().getResource("/imagenes/auxiliares/dados/" +   String.valueOf(res.u) + ".png"));
 
                 	labelColor.setIcon(imageIconColorFinal);
                 	labelDado.setIcon(imageIconDadoFinal);

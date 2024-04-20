@@ -57,12 +57,10 @@ public class CamelView extends JPanel {
     private ImagenTransformacion escalarEInvertirImagen() {
     	Image camelloImage;
     	if (altura > 0) {
-        	camelloImage = new ImageIcon(CAMEL_IMAGES_FOLDER + camello.color.fileNameArriba).getImage();
-
+			camelloImage = new ImageIcon(getClass().getResource(CAMEL_IMAGES_FOLDER + camello.color.fileNameArriba)).getImage();
     	}
     	else {
-        	camelloImage = new ImageIcon(CAMEL_IMAGES_FOLDER + camello.color.fileNameSuelo).getImage();
-
+			camelloImage = new ImageIcon(getClass().getResource(CAMEL_IMAGES_FOLDER + camello.color.fileNameSuelo)).getImage();
     	}
     	
     	

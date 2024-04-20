@@ -20,7 +20,7 @@ public class GameProperties {
     // CAMELS
     public static final CamelColor[] DEFAULT_CAMELS =
             {CamelColor.GREEN, CamelColor.PURPLE, CamelColor.WHITE, CamelColor.RED, CamelColor.BLUE};
-    public static final String CAMEL_IMAGES_FOLDER = "./imagenes/imagenes_camellos/";
+    public static final String CAMEL_IMAGES_FOLDER = "/imagenes/imagenes_camellos/";
     
     public static final Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
     //Tamaño de las celdas.
