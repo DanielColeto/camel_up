@@ -9,38 +9,38 @@ El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel
 Setup para que el proyecto funcione correctamente en Eclipse
 Entramos en configuración de Java Build Path
 
-![build-path.png](readme-images%2Fbuild-path.png)
+<img src="readme-images%2Fbuild-path.png" width="50%"/>
 
 Añadimos las siguientes carpetas a traves de "Add folder"
 
-![sources.png](readme-images%2Fsources.png)
+<img src="readme-images%2Fsources.png" width="60%"/>
 
 Para que funcione cargar/guardar partida necesitamos añadir gson
 
-![add-jar.png](readme-images%2Fadd-jar.png)
-![gson.png](readme-images%2Fgson.png)
+<img src="readme-images%2Fadd-jar.png" height="300"/><img src="readme-images%2Fgson.png" height="300"/>
 
 Entrar a Run Configurations y seleccionar Java Application -> New Configuration
 
-![run-java.png](readme-images%2Frun-java.png)
+<img src="readme-images%2Frun-java.png" width="50%"/>
+
 #### Tests (opcional)
 La librería usada para los tests es JUnit
 
-![add-libr.png](readme-images%2Fadd-libr.png)
-![junit.png](readme-images%2Fjunit.png)
+<img src="readme-images%2Fadd-libr.png" height="300"/><img src="readme-images%2Fjunit.png" height="300"/>
 
 Entrar a Run Configurations y seleccionar JUnit -> New Configuration
 
 Escoger la opcion "Run all tests..." y seleccionar el proyecto de Camel Up
 
-![test-config.png](readme-images%2Ftest-config.png)
+<img src="readme-images%2Ftest-config.png" width="45%"/>
+
 ### Creación del ejecutable
 Antes de empezar, tenemos que generar el archivo .jar (una especie de zip que recoge codigo java)
 
 En Eclipse Abrir la ventana Export
 
-![jar-select.png](readme-images%2Fjar-select.png)
-![jar-export.png](readme-images%2Fjar-export.png)
+<img src="readme-images%2Fjar-select.png" height="400"/><img src="readme-images%2Fjar-export.png" height="400"/>
+
 #### Windows
 Instalar Wix (para crear installer)
 https://wixtoolset.org/docs/wix3/
