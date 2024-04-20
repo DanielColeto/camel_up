@@ -1,8 +1,12 @@
 <h1><img src="app_icon.ico" width="3%"/> CAMEL UP</h1>
 El proyecto basado en el juego de mesa <a href="https://misutmeeple.com/2014/12/resena-camel-up/">Camel Up</a>.
 
+<h3>Tabla de contenidos</h3>
+
 - <a href="#Eclipse-Setup">Setup del entorno en Eclipse</a>
+
 - <a href="#Creación-del-ejecutable">Creación del ejecutable</a>
+
 - <a href="#Reglas-del-juego">Reglas del juego</a>
 
 ### Eclipse Setup
