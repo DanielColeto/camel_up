@@ -7,7 +7,7 @@ public class Player {
 	private Integer tilePosition = -1; // si es -1 - no ha colocado losetas
     private Integer money = 0;
     private String alias;
-    boolean esBot;
+    private boolean esBot;
     public Player(String alias, boolean esBot) {
         this.alias = alias;
         this.esBot = esBot;
