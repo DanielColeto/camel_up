@@ -46,12 +46,13 @@ Instalar Wix (para crear installer)
 https://wixtoolset.org/docs/wix3/
 1. Crear un directorio (ej. camel)
 2. Dentro crear una carpeta _build_, a la cual se añade el .jar creado anteriormente
-3. Estando en camel, guardamos los archivos necesarios del entorno java
+3. Copiar app_icon.ico a build
+4. Estando en camel, guardamos los archivos necesarios del entorno java
 
 `jlink --output minimal-jre --add-modules java.desktop`
-4. Estando en camel, creamos el ejecutable
+5. Estando en camel, creamos el ejecutable
 
-`jpackage -t exe -n camelup --main-jar project-camelup_gp.jar -d out -i build --win-shortcut --runtime-image minimal-jre`
+`jpackage -t exe -n camelup --main-jar project-camelup_gp.jar -d out -i build --icon ./build/app_icon.ico --app-version 1.0 --runtime-image minimal-jre --win-shortcut`
 
 #### MacOS
 1. Crear un directorio (ej. camel)
@@ -61,7 +62,7 @@ https://wixtoolset.org/docs/wix3/
 `jlink --output minimal-jre --add-modules java.desktop`
 4. Estando en camel, creamos el ejecutable
 
-`jpackage -t dmg -n camelup --main-jar project-camelup_gp.jar -d ./out -i ./build --runtime-image ./minimal-jre`
+`jpackage -t dmg -n camelup --main-jar project-camelup_gp.jar -d ./out -i ./build --app-version 1.0 --runtime-image ./minimal-jre`
 
 
 ### Reglas del juego
