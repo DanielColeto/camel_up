@@ -8,6 +8,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import es.ucm.camelup.logic.gameObjects.Player;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
@@ -179,7 +183,8 @@ public class WelcomeView extends JPanel {
     		Integer num_jugadores = i;
     		boton.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					mainView.initGame(num_jugadores);
+					//mainView.initGame(num_jugadores);
+					panelSelectTipoDeJugadores(num_jugadores);
 				}
     		});
     	}
@@ -194,7 +199,93 @@ public class WelcomeView extends JPanel {
     	this.revalidate();
     	this.repaint();
     }
+    
+    private void panelSelectTipoDeJugadores(Integer num_jugadores) {
+    	this.removeAll();
+    	this.setBorder(new EmptyBorder(20, 40, 50, 50));
+    	JPanel panelSeleccion = new JPanel(new GridLayout(2,1));
+    	panelSeleccion.setSize(new Dimension(50,50));
+    	this.add(panelSeleccion,BorderLayout.CENTER);
+    	
+    	
+    	
+    	JTextField[] textFields = new JTextField[num_jugadores];
+        JComboBox<String>[] comboBoxes = new JComboBox[num_jugadores];
+    	
+    	
+    	JPanel selectName= new JPanel(new GridLayout(1,num_jugadores));
+    	for (Integer i = 0; i < num_jugadores; i++) {
+    		
+    		textFields[i] = new JTextField("Jugador " + (i + 1));
+    		selectName.add(textFields[i]);
+            
+    		/*
+    		JTextField campoNombre = new JTextField("Jugador " + (i + 1));
+    		selectName.add(campoNombre);
+    		*/
+    	}
+    	
+    	panelSeleccion.add(selectName);
+    	
+    	JPanel selectBot= new JPanel(new GridLayout(1,num_jugadores));
+    	String[] opciones = {"jugador", "bot"};
+        
+    	
+    	
+    	for (Integer i = 0; i < num_jugadores; i++) {
+    		/*
+    		JComboBox<String> comboBox = new JComboBox<>(opciones);
+    		selectBot.add(comboBox);
+    		*/
+    		comboBoxes[i] = new JComboBox<>(new String[]{"jugador", "bot"});
+    		selectBot.add(comboBoxes[i]);
+    	}
+    	panelSeleccion.add(selectBot);
+    	
+    	JPanel panelBotonOk = new JPanel();
+    	JButton botonOk = new JButton("OK");
+    	
+    	botonOk.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				//mainView.initGame(num_jugadores);
+				//panelSelectTipoDeJugadores(num_jugadores);
+				
+		        List<Player> jugadores = new ArrayList<>();
 
+				
+				for (int i = 0; i < num_jugadores; i++) {
+                    String texto = textFields[i].getText();
+                    String seleccion = (String) comboBoxes[i].getSelectedItem();
+                    
+                    boolean esBot = stringABot(seleccion);
+                    
+                    // Puedes realizar alguna acción con las respuestas aquí
+                    Player jugador_i = new Player(texto, esBot);
+                    jugadores.add(jugador_i);
+                }
+				
+				mainView.initGame(jugadores);
+			}
+		});
+    	
+    	panelBotonOk.add(botonOk);
+    	this.add(panelBotonOk, BorderLayout.SOUTH);
+    	this.revalidate();
+    	this.repaint();
+    }
+    
+    private boolean stringABot(String s) {
+    	if(s == "jugador") {
+    		return false;
+    	}
+    	else if(s == "bot") {
+    		return true;
+    	}
+    	else {
+    		return false;
+    	}
+    }
+    
     private void showDialog(String text, String title) {
         JDialog d = new JDialog();
         d.setSize(300, 100);

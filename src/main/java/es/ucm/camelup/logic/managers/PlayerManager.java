@@ -16,22 +16,24 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot> {
     private List<Player> players;
     private Integer curentPlayer;
 
-    public PlayerManager(Integer playerCount) {
-        this.players = new ArrayList<>();
-        init(playerCount);
+    public PlayerManager(List<Player> jugadores) {
+        this.players = jugadores;
+        this.curentPlayer = 0;
     }
 
     /**
      * Inicializa la lista de jugadores
      * @param playerCount numero de jugadores
      */
+    /*
     private void init(Integer playerCount) {
         for (int i = 0; i < playerCount; i++) {
             players.add(new Player("JUGADOR " + (i + 1)));
         }
         // fixme decide who is first ... no hace falta
-        this.curentPlayer = 0;
+        
     }
+    */
 
     public Player getCurrPlayer() {
         return players.get(curentPlayer);

@@ -40,8 +40,8 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 
     List<EventListener> observadores = new ArrayList<>();
 
-    public Game(Integer playerCount, GameView gameView) {
-        this.playerManager = new PlayerManager(playerCount);
+    public Game(List<Player> jugadores, GameView gameView) {
+        this.playerManager = new PlayerManager(jugadores);
         this.tileManager = new TileManager();
         this.camelManager = new CamelManager(tileManager);
         camelManager.subscribe(this);

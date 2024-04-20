@@ -20,9 +20,9 @@ public class GameView extends JPanel {
     private ActionsView actionsView;
     private ToolbarView toolbarView;
 
-    public GameView(Integer nPlayers) {
+    public GameView(List<Player> jugadores) {
         super(new BorderLayout());
-        this.game = new Game(nPlayers, this);
+        this.game = new Game(jugadores, this);
     }
 
 	public void loadGame() throws IOException {

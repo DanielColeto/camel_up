@@ -1,8 +1,12 @@
 package es.ucm.camelup.view;
 
 import javax.swing.*;
+
+import es.ucm.camelup.logic.gameObjects.Player;
+
 import java.awt.*;
 import java.io.IOException;
+import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.GAME_ALIAS;
 
@@ -23,16 +27,16 @@ public class MainView extends JFrame {
         this.setVisible(true);
     }
 
-    public void initGame(Integer nPlayers) {
+    public void initGame(List<Player> jugadores) {
         // Mostramos el tablero
-        GameView gameView = new GameView(nPlayers);
+        GameView gameView = new GameView(jugadores);
         gameView.init(this);
         setView(gameView, true);
     }
 
     public void loadGame() throws IOException {
         // Mostramos el tablero
-        GameView gameView = new GameView(0);
+        GameView gameView = new GameView(null);
         gameView.loadGame();
         gameView.init(this);
         setView(gameView, true);
