@@ -33,7 +33,7 @@ public class ActionsView extends JPanel {
 		multiplePlayersView.repaintAll();
 	}
     private void init() {
-        this.setPreferredSize(new Dimension(500, 350));
+        this.setPreferredSize(new Dimension(500, 200));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
 		initPlayerView();
 		anadirBotones();
@@ -52,7 +52,7 @@ public class ActionsView extends JPanel {
 	}
     
 	public void anadirBotones() {
-		acciones = new JPanel(new GridLayout(4,1));
+		acciones = new JPanel(new GridLayout(2,2));
 		acciones.add(crearTirarDadoBtn());
 		acciones.add(crearPonerLosetaBtn());
 		acciones.add(crearApostarRondaBtn());

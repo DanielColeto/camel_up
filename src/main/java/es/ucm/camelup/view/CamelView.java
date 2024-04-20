@@ -8,6 +8,7 @@ import java.awt.*;
 import java.awt.geom.AffineTransform;
 
 import static es.ucm.camelup.properties.GameProperties.CAMEL_IMAGES_FOLDER;
+import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 
 
 public class CamelView extends JPanel {
@@ -72,9 +73,11 @@ public class CamelView extends JPanel {
 
         AffineTransform transformacion = AffineTransform.getScaleInstance(escalaX, escalaY);
 
-        // Invierte horizontalmente
-        transformacion.concatenate(AffineTransform.getScaleInstance(-1, 1));
-        transformacion.concatenate(AffineTransform.getTranslateInstance(-anchoOriginal, 0));
+		if (camello.getPosition() / NUM_CELLS_PAGE == 0) { // si está en primera fila, va hacia la derecha (invertir)
+			// Invierte horizontalmente
+			transformacion.concatenate(AffineTransform.getScaleInstance(-1, 1));
+			transformacion.concatenate(AffineTransform.getTranslateInstance(-anchoOriginal, 0));
+		}
 
         // Crear una imagen transformada
         return new ImagenTransformacion(camelloImage, transformacion);
