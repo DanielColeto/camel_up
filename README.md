@@ -1,6 +1,32 @@
 # CAMEL UP
-El proyecto que vamos a desarrollar va a estar basado en un juego llamado Camel Up. Hemos elegido este juego puesto que es fácil de entender aunque tiene algunas cosas interesantes que van a hacer más divertido el desarrollo del mismo.
+El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel Up](https://misutmeeple.com/2014/12/resena-camel-up/).
 
+### Eclipse Setup
+Setup para que el proyecto funcione correctamente en Eclipse
+Entramos en configuración de Java Build Path
+
+![build-path.png](readme-images%2Fbuild-path.png)
+
+Añadimos las siguientes carpetas a traves de "Add folder"
+
+![sources.png](readme-images%2Fsources.png)
+
+Para que funcione cargar/guardar partida necesitamos añadir gson
+
+![add-jar.png](readme-images%2Fadd-jar.png)
+![gson.png](readme-images%2Fgson.png)
+#### Tests (opcional)
+La librería usada para los tests es JUnit
+
+![add-libr.png](readme-images%2Fadd-libr.png)
+![junit.png](readme-images%2Fjunit.png)
+
+Entrar a Run Configurations y seleccionar JUnit -> New Configuration
+
+Escoger la opcion "Run all tests..." y seleccionar el proyecto de Camel Up
+
+![test-config.png](readme-images%2Ftest-config.png)
+# Reglas del juego
 Para entenderlo mejor, vamos a explicar el funcionamiento del juego:
 El juego puede acoger a varios jugadores, siendo un número recomendable entre 3 y 6 jugadores. El **objetivo** de la partida es determinar **qué jugador ha acumulado más monedas** al final de la partida. Ahora bien, en qué consiste la partida.
 **La partida** se trata de una carrera de camellos, un concepto que puede parecer extraño pero que es la "clave" del funcionamiento del mismo, que **acaba cuando un camello cruza la línea de meta.**
