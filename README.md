@@ -1,4 +1,4 @@
-# CAMEL UP
+<h1><img src="app_icon.ico" width="3%"/> CAMEL UP</h1>
 El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel Up](https://misutmeeple.com/2014/12/resena-camel-up/).
 
 - [Setup del entorno en Eclipse](#Eclipse-Setup)
