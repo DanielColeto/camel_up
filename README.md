@@ -1,9 +1,9 @@
 <h1><img src="app_icon.ico" width="3%"/> CAMEL UP</h1>
-El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel Up](https://misutmeeple.com/2014/12/resena-camel-up/).
+El proyecto basado en el juego de mesa <a href="https://misutmeeple.com/2014/12/resena-camel-up/">Camel Up</a>.
 
-- [Setup del entorno en Eclipse](#Eclipse-Setup)
-- [Creación del ejecutable](#Creación-del-ejecutable)
-- [Reglas del juego](#Reglas-del-juego)
+- <a href="#Eclipse-Setup">Setup del entorno en Eclipse</a>
+- <a href="#Creación-del-ejecutable">Creación del ejecutable</a>
+- <a href="#Reglas-del-juego">Reglas del juego</a>
 
 ### Eclipse Setup
 Setup para que el proyecto funcione correctamente en Eclipse
@@ -117,4 +117,3 @@ Puntuación de Fin de Carrera
 Al final de la carrera se hace un recuento de las monedas que gana cada jugador, acorde con sus apuestas de carrera.
 
 Después de terminar de hacer todos los recuentos correspondientes, el **ganador** será aquel que haya acumulado **más monedas**, y si hay **varios con la misma cantidad**, se considera **empate**.
-# FIN
