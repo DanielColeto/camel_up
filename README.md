@@ -1,6 +1,10 @@
 # CAMEL UP
 El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel Up](https://misutmeeple.com/2014/12/resena-camel-up/).
 
+- [Setup del entorno en Eclipse](#Eclipse-Setup)
+- [Creación del ejecutable](#Creación-del-ejecutable)
+- [Reglas del juego](#Reglas-del-juego)
+
 ### Eclipse Setup
 Setup para que el proyecto funcione correctamente en Eclipse
 Entramos en configuración de Java Build Path
@@ -15,6 +19,10 @@ Para que funcione cargar/guardar partida necesitamos añadir gson
 
 ![add-jar.png](readme-images%2Fadd-jar.png)
 ![gson.png](readme-images%2Fgson.png)
+
+Entrar a Run Configurations y seleccionar Java Application -> New Configuration
+
+![run-java.png](readme-images%2Frun-java.png)
 #### Tests (opcional)
 La librería usada para los tests es JUnit
 
@@ -26,7 +34,37 @@ Entrar a Run Configurations y seleccionar JUnit -> New Configuration
 Escoger la opcion "Run all tests..." y seleccionar el proyecto de Camel Up
 
 ![test-config.png](readme-images%2Ftest-config.png)
-# Reglas del juego
+### Creación del ejecutable
+Antes de empezar, tenemos que generar el archivo .jar (una especie de zip que recoge codigo java)
+
+En Eclipse Abrir la ventana Export
+
+![jar-select.png](readme-images%2Fjar-select.png)
+![jar-export.png](readme-images%2Fjar-export.png)
+#### Windows
+Instalar Wix (para crear installer)
+https://wixtoolset.org/docs/wix3/
+1. Crear un directorio (ej. camel)
+2. Dentro crear una carpeta _build_, a la cual se añade el .jar creado anteriormente
+3. Estando en camel, guardamos los archivos necesarios del entorno java
+
+`jlink --output minimal-jre --add-modules java.desktop`
+4. Estando en camel, creamos el ejecutable
+
+`jpackage -t exe -n camelup --main-jar project-camelup_gp.jar -d out -i build --win-shortcut --runtime-image minimal-jre`
+
+#### MacOS
+1. Crear un directorio (ej. camel)
+2. Dentro crear una carpeta _build_, a la cual se añade el .jar creado anteriormente
+3. Estando en camel, guardamos los archivos necesarios del entorno java
+
+`jlink --output minimal-jre --add-modules java.desktop`
+4. Estando en camel, creamos el ejecutable
+
+`jpackage -t dmg -n camelup --main-jar project-camelup_gp.jar -d ./out -i ./build --runtime-image ./minimal-jre`
+
+
+### Reglas del juego
 Para entenderlo mejor, vamos a explicar el funcionamiento del juego:
 El juego puede acoger a varios jugadores, siendo un número recomendable entre 3 y 6 jugadores. El **objetivo** de la partida es determinar **qué jugador ha acumulado más monedas** al final de la partida. Ahora bien, en qué consiste la partida.
 **La partida** se trata de una carrera de camellos, un concepto que puede parecer extraño pero que es la "clave" del funcionamiento del mismo, que **acaba cuando un camello cruza la línea de meta.**
