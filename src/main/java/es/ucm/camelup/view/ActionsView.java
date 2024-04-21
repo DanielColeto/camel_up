@@ -44,6 +44,7 @@ public class ActionsView extends JPanel {
     private void init() {
         this.setPreferredSize(new Dimension(500, 200));
         this.setBorder(BorderFactory.createLineBorder(Color.black));
+		this.add(new JPanel(), BorderLayout.CENTER);
 		initPlayerView();
 		anadirBotones();
     }
@@ -51,7 +52,7 @@ public class ActionsView extends JPanel {
 	private void initPlayerView() {
 		this.multiplePlayersView = new MultiplePlayersView(GameProperties.DEF_PLAYER_COUNT, game);
 		//repaintPlayer();
-		this.add(multiplePlayersView, BorderLayout.CENTER);
+		this.add(multiplePlayersView, BorderLayout.EAST);
 		
 	}
 
@@ -222,7 +223,7 @@ public class ActionsView extends JPanel {
     
     public void changeToEndView(Camel winner, Camel loser) {
     	this.remove(acciones);
-    	this.multiplePlayersView.removePanelTurno();
+    	//this.multiplePlayersView.removePanelTurno();
     	EndView endView = new EndView(winner, loser);
     	this.add(endView,BorderLayout.WEST);	
     }

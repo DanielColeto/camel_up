@@ -1,5 +1,9 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.events.CorrectBetEvent;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.events.FailBetEvent;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.snapshot.BetsSnapshot;
@@ -23,9 +27,21 @@ public class BetManager implements Snapshotable<BetsSnapshot> {
     private static final Integer BET_FAIL_FINE = 1; // multa fallo apuesta ronda
 	private Map<CamelColor, List<Bet>> gameBets;
     private Map<CamelColor, List<Bet>> roundBets;
+    List<EventListener> observadores = new ArrayList<>();
     public BetManager() {
         this.gameBets = new HashMap<>();
         this.roundBets = new HashMap<>();
+    }
+
+    public void subscribe(EventListener el) {
+        if (!observadores.contains(el))
+            observadores.add(el);
+    }
+
+    public void notifyObservers(Event ev) {
+        for (EventListener el: observadores) {
+            el.update(ev);
+        }
     }
 
     /**
@@ -58,18 +74,18 @@ public class BetManager implements Snapshotable<BetsSnapshot> {
                 for (Bet b : gameBets.get(key)) {
                     if (b.forWin == isWinnerCamel) {
                         if (i < GAME_PRIZES.length) {
-                            b.player.addMoney(GAME_PRIZES[i]);
+                            notifyObservers(new CorrectBetEvent(b.playerId, GAME_PRIZES[i]));
                         } else {
-                            b.player.addMoney(1);
+                            notifyObservers(new CorrectBetEvent(b.playerId, 1));
                         }
                         i++;
                     } else {
-                        b.player.subtractMoney(BET_FAIL_FINE);
+                        notifyObservers(new FailBetEvent(b.playerId, BET_FAIL_FINE));
                     }
                 }
             } else {
                 for (Bet b : gameBets.get(key)) {
-                    b.player.subtractMoney(BET_FAIL_FINE);
+                    notifyObservers(new FailBetEvent(b.playerId, BET_FAIL_FINE));
                 }
             }
         }
@@ -105,20 +121,20 @@ public class BetManager implements Snapshotable<BetsSnapshot> {
                 int i = 0;
                 for (Bet b : roundBets.get(key)) {
                     if (i < ROUND_PRIZES.length)
-                        b.player.addMoney(ROUND_PRIZES[i]);
+                        notifyObservers(new CorrectBetEvent(b.playerId, ROUND_PRIZES[i]));
                     else {
-                        b.player.addMoney(1);
+                        notifyObservers(new CorrectBetEvent(b.playerId, 1));
                     }
                     i++;
                 }
             } else if (key == runnerUp) {
                 // si ha quedado segundo
                 for (Bet b : roundBets.get(key)) {
-                    b.player.addMoney(RUNNER_UP_ROUND_PRIZE);
+                    notifyObservers(new CorrectBetEvent(b.playerId, RUNNER_UP_ROUND_PRIZE));
                 }
             } else {
                 for (Bet b : roundBets.get(key)) {
-                    b.player.subtractMoney(BET_FAIL_FINE);
+                    notifyObservers(new FailBetEvent(b.playerId, BET_FAIL_FINE));
                 }
             }
         }

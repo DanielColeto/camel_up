@@ -8,7 +8,7 @@ import java.awt.*;
 
 public class MultiplePlayersView extends JPanel {
 	Integer numPlayers;
-	TurnoView turnoView;
+	//TurnoView turnoView;
 	Game game;
 	JPanel panelMomentaneo;
 	public MultiplePlayersView(Integer numPlayers, Game game) {
@@ -40,7 +40,7 @@ public class MultiplePlayersView extends JPanel {
 		}
 	}
 	
-	public void removePanelTurno() {
+	/*public void removePanelTurno() {
 		this.remove(turnoView);
-	}
+	}*/
 }

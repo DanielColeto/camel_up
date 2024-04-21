@@ -5,7 +5,7 @@ import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 public class Bet {
     public Boolean forWin;
     public CamelColor camelColor;
-    public Player player;
+    public String playerId;
     
     
     public boolean equals(Object obj) {
@@ -18,6 +18,6 @@ public class Bet {
         }
 
         // nos da igual si apuesta por ganador o por perdedor
-        return this.player.equals(((Bet) obj).player);
+        return this.playerId.equals(((Bet) obj).playerId);
     }
 }

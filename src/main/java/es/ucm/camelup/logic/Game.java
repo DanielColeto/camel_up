@@ -49,6 +49,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         this.camelManager = new CamelManager(tileManager);
         camelManager.subscribe(this);
         this.betManager = new BetManager();
+        betManager.subscribe(playerManager);
         this.gameView = gameView;
         currentStage = 1;
         this.gameEnded = false;
@@ -100,7 +101,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
      * @return devuelve true si no hay errores
      */
     public boolean placeGameBet(Bet bet) {
-        bet.player = getCurrPlayer(); // especifica dueño de la apuesta
+        bet.playerId = getCurrPlayer().getPlayerId(); // especifica dueño de la apuesta
         boolean success = betManager.placeGameBet(bet);
         if (success) {
             playerManager.nextPlayer();
@@ -115,7 +116,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
      
     */
     public boolean placeRoundBet(Bet bet) {
-        bet.player = getCurrPlayer(); // especifica dueño de la apuesta
+        bet.playerId = getCurrPlayer().getPlayerId(); // especifica dueño de la apuesta
         boolean success = betManager.placeRoundBet(bet);
         if (success) {
             playerManager.nextPlayer();

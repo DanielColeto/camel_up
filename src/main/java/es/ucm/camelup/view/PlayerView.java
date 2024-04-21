@@ -15,13 +15,13 @@ public class PlayerView extends JPanel {
     Player player;
     boolean isCurrent;
     public PlayerView(Player player, boolean isCurrent) {
-        super(new GridLayout(2,1));
+        super(new GridLayout(3,1));
     	this.player = player;
         this.isCurrent = isCurrent;
         init();
     }
     private void init() {
-        this.setBorder(BorderFactory.createMatteBorder(1,0,0,1, Color.black));
+        this.setBorder(BorderFactory.createMatteBorder(0,0,0,1, Color.black));
         if (isCurrent) { // si el jugador tiene turno - colorearlo de otra forma
             this.setBackground(Color.orange);
         }
@@ -35,13 +35,19 @@ public class PlayerView extends JPanel {
         JLabel avatar = new JLabel(icono);
         this.add(avatar);
 
-        this.playerAlias = new JLabel("", SwingConstants.CENTER);
-        this.add(playerAlias);
-        setPlayerAndPaint();
+
+        this.add(getPlayerAlias());
+        this.add(getPlayerMoney());
     }
-    private void setPlayerAndPaint() {
-        playerAlias.setText(player.getAlias() + ": $" + player.getMoney());
+    private JLabel getPlayerAlias() {
+        this.playerAlias = new JLabel(player.getAlias(), SwingConstants.CENTER);
         playerAlias.setFont(new Font(FONT_FAMILY, Font.PLAIN, 20));
-        playerAlias.setHorizontalTextPosition(SwingConstants.CENTER);
+        return playerAlias;
+    }
+
+    private JLabel getPlayerMoney() {
+        JLabel playerMoney = new JLabel("$" + player.getMoney(), SwingConstants.CENTER);
+        playerMoney.setFont(new Font(FONT_FAMILY, Font.PLAIN, 20));
+        return playerMoney;
     }
 }

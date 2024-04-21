@@ -7,6 +7,7 @@ public class Player {
 	private Integer tilePosition = -1; // si es -1 - no ha colocado losetas
     private Integer money = 0;
     private String alias;
+    private String playerId; // mezcla de alias y order;
 
     private Integer order; // cual va en la lista de turnos (para el avatar)
     private boolean esBot;
@@ -14,6 +15,7 @@ public class Player {
         this.alias = alias;
         this.esBot = esBot;
         this.order = order;
+        this.playerId = alias + order;
     }
     public void addMoney(Integer cash) {
         this.money += cash;
@@ -37,6 +39,11 @@ public class Player {
     public Integer getOrder() {
         return order;
     }
+
+    public String getPlayerId() {
+        return playerId;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (obj == null) {
@@ -48,7 +55,7 @@ public class Player {
         }
 
         // por si hay dos que se llaman igual
-        return this.alias.equals(((Player) obj).alias) && this.order.equals(((Player) obj).order);
+        return this.playerId.equals(((Player) obj).playerId);
     }
     
     public boolean isBot() {

@@ -1,5 +1,9 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.events.CorrectBetEvent;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.events.FailBetEvent;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.snapshot.PlayersSnapshot;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
@@ -7,7 +11,7 @@ import es.ucm.camelup.logic.snapshot.Snapshotable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlayerManager implements Snapshotable<PlayersSnapshot> {
+public class PlayerManager implements Snapshotable<PlayersSnapshot>, EventListener {
     /**
      * Clase encargada de gestionar las operaciones con los jugadores
      * (turnos, monedas)
@@ -39,6 +43,23 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot> {
         return players.get(curentPlayer);
     }
 
+    /**
+     * Busca el jugador por su identificador unico
+     * @param playerId
+     * @return el jugador o null si no se encontro
+     */
+    public Player getPlayerById(String playerId) {
+        Player player = null;
+        int i = 0;
+        while (i < players.size()) {
+            if (players.get(i).getPlayerId().equals(playerId)) {
+                player = players.get(i);
+            }
+            i++;
+        }
+
+        return player;
+    }
     /**
      * Cambia el turno al siguiente jugador
      */
@@ -84,5 +105,14 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot> {
     public void setFromSnapshot(PlayersSnapshot snapshot) {
         curentPlayer = snapshot.curentPlayer;
         players = snapshot.players;
+    }
+
+    @Override
+    public void update(Event event) {
+        if (event instanceof FailBetEvent ev) {
+            getPlayerById(ev.playerId).subtractMoney(ev.fine);
+        } else if (event instanceof CorrectBetEvent ev) {
+            getPlayerById(ev.playerId).addMoney(ev.reward);
+        }
     }
 }
