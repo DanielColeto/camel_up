@@ -71,7 +71,9 @@ public class GameView extends JPanel {
         boardView.repaintView();
         actionsView.repaintView();
         toolbarView.repaintView();
-        game.checkBots();
+        if(!game.isGameEnded()) {
+        	game.checkBots();
+        }
     }
     
 	private void showWinnerDialog() {
@@ -131,6 +133,10 @@ public class GameView extends JPanel {
 	
 	public void botRollDice() {
 		this.actionsView.botRollDice();
+	}
+	
+	public void botApostarRonda() {
+		this.actionsView.botApostarRonda();
 	}
 	
 }

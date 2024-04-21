@@ -23,6 +23,8 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+
 
 import static es.ucm.camelup.properties.GameProperties.SAVE_DIR;
 
@@ -37,7 +39,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     private BetManager betManager;
     private TileManager tileManager;
     private GameView gameView;
-    
+    private boolean gameEnded;
 
     List<EventListener> observadores = new ArrayList<>();
 
@@ -49,6 +51,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         this.betManager = new BetManager();
         this.gameView = gameView;
         currentStage = 1;
+        this.gameEnded = false;
     }
 
     public void subscribe(EventListener el) {
@@ -162,6 +165,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
             nextStage();
             endRound(ev.winner, ev.runnerUp);
         } else if (event instanceof GameEndedEvent ev) {
+        	this.gameEnded = true;
             endGame(ev.winner, ev.runnerUp, ev.loser);
         } else if (event instanceof CamelMovedEvent) {
             // pasamos evento a los demás
@@ -243,7 +247,21 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-    		this.gameView.botRollDice();
+    		
+    		Random random = new Random();
+    		int accionAleatoria = random.nextInt(2);
+    		
+    		if(accionAleatoria == 0) {
+    			this.gameView.botRollDice();
+    		}
+    		else if(accionAleatoria == 1) {
+    			this.gameView.botApostarRonda();
+    		}
+    		
     	}
+    }
+    
+    public boolean isGameEnded() {
+    	return this.gameEnded;
     }
 }

@@ -24,10 +24,10 @@ public class ActionsView extends JPanel {
 	private JPanel acciones;
 	
 	
-	private List<JButton> listaCompTirarDado = new ArrayList<>();
-	private List<JButton> listaCompApRonda = new ArrayList<>();
-	private List<JButton> listaCompApPartida = new ArrayList<>();
-	private List<JButton> listaCompLoseta = new ArrayList<>();
+	private List<JButton> listaBotones = new ArrayList<>();
+	//private List<JButton> listaCompApRonda = new ArrayList<>();
+	//private List<JButton> listaCompApPartida = new ArrayList<>();
+	//private List<JButton> listaCompLoseta = new ArrayList<>();
 	
     public ActionsView(Game game, GameView gameView) {
     	super(new BorderLayout());
@@ -77,7 +77,7 @@ public class ActionsView extends JPanel {
 
 		tirarDadoBtn.setToolTipText("Tirar dado");
 		
-		listaCompTirarDado.add(tirarDadoBtn);
+		listaBotones.add(tirarDadoBtn);
 		
 		quitarFondoBtn(tirarDadoBtn);
 
@@ -105,7 +105,7 @@ public class ActionsView extends JPanel {
 		apostarRonda.setHorizontalTextPosition(JLabel.CENTER);
 		apostarRonda.setVerticalTextPosition(JLabel.CENTER);
 		
-		//listaComponentes.add(apostarRonda);
+		listaBotones.add(apostarRonda);
 		
 		apostarRonda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -180,7 +180,7 @@ public class ActionsView extends JPanel {
     }
 
     private Bet seleccionCamelloApuesta(String texto, boolean isGameBet) {
-		CamelBetView d = new CamelBetView();
+		CamelBetView d = new CamelBetView(game.currentPlayerIsBot());
 		Bet bet = d.showView(texto, isGameBet);
 		if (bet.camelColor == null || (isGameBet && bet.forWin == null)) {
 			bet = null;
@@ -228,8 +228,13 @@ public class ActionsView extends JPanel {
     
     
     public void botRollDice() {
-    	JButton botonRoll = this.listaCompTirarDado.get(0);
+    	JButton botonRoll = this.listaBotones.get(0);
     	botonRoll.doClick();
+    }
+    
+    public void botApostarRonda() {
+    	JButton botonApRonda = this.listaBotones.get(1);
+    	botonApRonda.doClick();
     }
     
 }

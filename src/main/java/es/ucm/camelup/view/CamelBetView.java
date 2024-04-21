@@ -10,8 +10,12 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.util.ArrayList;
+
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
+import java.util.List;
+import java.util.Random;
 
 import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
 
@@ -19,6 +23,12 @@ public class CamelBetView extends JDialog implements MouseListener {
 
     private Bet bet;
     private boolean isGameBet; // si la apuesta es por partida
+    private boolean esBot;
+    private List<JPanel> listaPanelesCamellos = new ArrayList<>();
+    
+    public CamelBetView(boolean esBot) {
+    	this.esBot = esBot;
+    }
 
     public Bet showView(String title, boolean isGameBet) {
         this.bet = new Bet();
@@ -39,10 +49,60 @@ public class CamelBetView extends JDialog implements MouseListener {
         JLabel titleLabel = (JLabel)this.getContentPane().getComponent(0); // Asumiendo que el título es el primer componente
         titleLabel.setFont(new Font("Serif", Font.BOLD, 18));
         titleLabel.setForeground(new Color(153, 117, 77)); // Un marrón suave
+        
+        //Si es turno de bot
+        if(this.esBot) {
+        	JPanel panelCamello = listaPanelesCamellos.get(0);
+        	
+        	MouseEvent simulatedEvent = new MouseEvent(
+        			panelCamello,
+                    MouseEvent.MOUSE_CLICKED,
+                    System.currentTimeMillis(),
+                    0,
+                    panelCamello.getWidth() / 2,
+                    panelCamello.getHeight() / 2,
+                    1, // Número de clics
+                    false // Si se presionó o no un modificador (por ejemplo, Shift o Ctrl)
+                );
+        	
+        	for (MouseListener listener : panelCamello.getMouseListeners()) {
+                listener.mouseClicked(simulatedEvent);
+            }
+        }
+        Timer swingTimer = new Timer(2000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
 
+            	JPanel panelCamello = listaPanelesCamellos.get(0);
+            	
+            	MouseEvent simulatedEvent = new MouseEvent(
+            			panelCamello,
+                        MouseEvent.MOUSE_CLICKED,
+                        System.currentTimeMillis(),
+                        0,
+                        panelCamello.getWidth() / 2,
+                        panelCamello.getHeight() / 2,
+                        1, // Número de clics
+                        false // Si se presionó o no un modificador (por ejemplo, Shift o Ctrl)
+                    );
+            	
+            	for (MouseListener listener : panelCamello.getMouseListeners()) {
+                    listener.mouseClicked(simulatedEvent);
+                }
+                
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
+        
+        if(this.esBot) {
+        	swingTimer.start();
+        }
+        
+        
         setVisible(true);
-
-
+        
+        
         return bet;
     }
 
@@ -54,6 +114,7 @@ public class CamelBetView extends JDialog implements MouseListener {
         for (CamelColor color : DEFAULT_CAMELS) {
             JPanel cam = new CamelView(new Camel(color));
             cam.addMouseListener(this);
+            listaPanelesCamellos.add(cam);
             cam.setPreferredSize(new Dimension(70, 70));
             cam.setBackground(new Color(198, 164, 126)); //Un color más oscuro para un mayor contraste.
             cam.setBorder(new LineBorder(new Color(139, 69, 19), 2, true)); // Bordes redondeados con esquinas suavizadas.

@@ -54,6 +54,8 @@ public class RollDiceView extends JDialog{
         this.add(rollDiceView);
         this.repaint();
         this.revalidate();
+        
+        //Por si es bot
         Timer swingTimer = new Timer(2000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
