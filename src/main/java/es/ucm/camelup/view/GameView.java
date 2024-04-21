@@ -138,5 +138,8 @@ public class GameView extends JPanel {
 	public void botApostarRonda() {
 		this.actionsView.botApostarRonda();
 	}
+	public void botApostarPartida() {
+		this.actionsView.botApostarPartida();
+	}
 	
 }

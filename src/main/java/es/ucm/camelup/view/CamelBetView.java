@@ -51,24 +51,6 @@ public class CamelBetView extends JDialog implements MouseListener {
         titleLabel.setForeground(new Color(153, 117, 77)); // Un marrón suave
         
         //Si es turno de bot
-        if(this.esBot) {
-        	JPanel panelCamello = listaPanelesCamellos.get(0);
-        	
-        	MouseEvent simulatedEvent = new MouseEvent(
-        			panelCamello,
-                    MouseEvent.MOUSE_CLICKED,
-                    System.currentTimeMillis(),
-                    0,
-                    panelCamello.getWidth() / 2,
-                    panelCamello.getHeight() / 2,
-                    1, // Número de clics
-                    false // Si se presionó o no un modificador (por ejemplo, Shift o Ctrl)
-                );
-        	
-        	for (MouseListener listener : panelCamello.getMouseListeners()) {
-                listener.mouseClicked(simulatedEvent);
-            }
-        }
         Timer swingTimer = new Timer(2000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -176,7 +158,32 @@ public class CamelBetView extends JDialog implements MouseListener {
         container.setBackground(new Color(233, 221, 198));
         
         this.setContentPane(container);
+        
+        
+        
+        //Por si es bot
+        Timer swingTimer = new Timer(3000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+                Random rand = new Random();
+                int eleccion = rand.nextInt(2);
+                if(eleccion == 0) {
+                	win.doClick();
+                }
+                else {
+                	lose.doClick();
+                }
+            	
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
 
+        if(this.esBot) {
+        	swingTimer.start();
+        }
+        
     }
 
     private void selectCamel(MouseEvent e) {

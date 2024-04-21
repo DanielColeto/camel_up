@@ -131,7 +131,7 @@ public class ActionsView extends JPanel {
 		apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
     	
-    	//listaComponentes.add(apostarPartida);
+    	listaBotones.add(apostarPartida);
     	
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -236,5 +236,10 @@ public class ActionsView extends JPanel {
     	JButton botonApRonda = this.listaBotones.get(1);
     	botonApRonda.doClick();
     }
+    public void botApostarPartida() {
+    	JButton botonApPartida = this.listaBotones.get(2);
+    	botonApPartida.doClick();
+    }
+    
     
 }

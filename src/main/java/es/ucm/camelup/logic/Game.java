@@ -249,7 +249,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 			}
     		
     		Random random = new Random();
-    		int accionAleatoria = random.nextInt(2);
+    		int accionAleatoria = random.nextInt(3);
     		
     		if(accionAleatoria == 0) {
     			this.gameView.botRollDice();
@@ -257,7 +257,10 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     		else if(accionAleatoria == 1) {
     			this.gameView.botApostarRonda();
     		}
-    		
+    		else if(accionAleatoria == 2) {
+    			this.gameView.botApostarPartida();
+    		}
+
     	}
     }
     
