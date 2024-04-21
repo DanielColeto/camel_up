@@ -47,8 +47,8 @@ public class Player {
             return false;
         }
 
-        // nos da igual si apuesta por ganador o por perdedor
-        return this.alias.equals(((Player) obj).alias);
+        // por si hay dos que se llaman igual
+        return this.alias.equals(((Player) obj).alias) && this.order.equals(((Player) obj).order);
     }
     
     public boolean isBot() {
