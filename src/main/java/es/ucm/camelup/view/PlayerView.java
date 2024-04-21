@@ -19,7 +19,9 @@ public class PlayerView extends JPanel {
     private void init() {
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
-        Icon icono = new ImageIcon(getClass().getResource("/imagenes/jugadores/arab_avatar.png"));
+        //Icon icono = new ImageIcon(getClass().getResource("/imagenes/jugadores/arab_avatar.png"));
+        String imagePath = "/imagenes/jugadores/" + player.getAlias() + ".png";
+        Icon icono = new ImageIcon(getClass().getResource(imagePath));
         JLabel avatar = new JLabel(icono);
         avatar.setPreferredSize(new Dimension(50, 150));
         this.add(avatar);
