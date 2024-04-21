@@ -1,13 +1,10 @@
 package es.ucm.camelup.view;
 
-import java.awt.BorderLayout;
-import java.awt.GridLayout;
-
-import javax.swing.JButton;
-import javax.swing.JPanel;
-
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Player;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class MultiplePlayersView extends JPanel {
 	Integer numPlayers;
@@ -26,7 +23,7 @@ public class MultiplePlayersView extends JPanel {
 		turnoView = new TurnoView(game);
 		this.add(turnoView, BorderLayout.NORTH);
 		
-		panelMomentaneo = new JPanel(new GridLayout(numPlayers,1));
+		panelMomentaneo = new JPanel(new GridLayout(1, numPlayers));
 		this.add(panelMomentaneo, BorderLayout.CENTER);
 		repaintPlayers();
 	};
