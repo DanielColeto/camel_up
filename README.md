@@ -1,32 +1,75 @@
-# CAMEL UP
-El proyecto que vamos a desarrollar va a estar basado en el juego de mesa [Camel Up](https://misutmeeple.com/2014/12/resena-camel-up/).
+<h1><img src="app_icon.ico" width="3%"/> CAMEL UP</h1>
+El proyecto basado en el juego de mesa <a href="https://misutmeeple.com/2014/12/resena-camel-up/">Camel Up</a>.
+
+<h3>Tabla de contenidos</h3>
+
+- <a href="#Eclipse-Setup">Setup del entorno en Eclipse</a>
+
+- <a href="#Creación-del-ejecutable">Creación del ejecutable</a>
+
+- <a href="#Reglas-del-juego">Reglas del juego</a>
 
 ### Eclipse Setup
 Setup para que el proyecto funcione correctamente en Eclipse
 Entramos en configuración de Java Build Path
 
-![build-path.png](readme-images%2Fbuild-path.png)
+<img src="readme-images%2Fbuild-path.png" width="50%"/>
 
 Añadimos las siguientes carpetas a traves de "Add folder"
 
-![sources.png](readme-images%2Fsources.png)
+<img src="readme-images%2Fsources.png" width="60%"/>
 
 Para que funcione cargar/guardar partida necesitamos añadir gson
 
-![add-jar.png](readme-images%2Fadd-jar.png)
-![gson.png](readme-images%2Fgson.png)
+<img src="readme-images%2Fadd-jar.png" height="300"/><img src="readme-images%2Fgson.png" height="300"/>
+
+Entrar a Run Configurations y seleccionar Java Application -> New Configuration
+
+<img src="readme-images%2Frun-java.png" width="50%"/>
+
 #### Tests (opcional)
 La librería usada para los tests es JUnit
 
-![add-libr.png](readme-images%2Fadd-libr.png)
-![junit.png](readme-images%2Fjunit.png)
+<img src="readme-images%2Fadd-libr.png" height="300"/><img src="readme-images%2Fjunit.png" height="300"/>
 
 Entrar a Run Configurations y seleccionar JUnit -> New Configuration
 
 Escoger la opcion "Run all tests..." y seleccionar el proyecto de Camel Up
 
-![test-config.png](readme-images%2Ftest-config.png)
-# Reglas del juego
+<img src="readme-images%2Ftest-config.png" width="45%"/>
+
+### Creación del ejecutable
+Antes de empezar, tenemos que generar el archivo .jar (una especie de zip que recoge codigo java)
+
+En Eclipse Abrir la ventana Export
+
+<img src="readme-images%2Fjar-select.png" height="400"/><img src="readme-images%2Fjar-export.png" height="400"/>
+
+#### Windows
+Instalar Wix (para crear installer)
+https://wixtoolset.org/docs/wix3/
+1. Crear un directorio (ej. camel)
+2. Dentro crear una carpeta _build_, a la cual se añade el .jar creado anteriormente
+3. Copiar app_icon.ico a build
+4. Estando en camel, guardamos los archivos necesarios del entorno java
+
+`jlink --output minimal-jre --add-modules java.desktop`
+5. Estando en camel, creamos el ejecutable
+
+`jpackage -t exe -n camelup --main-jar project-camelup_gp.jar -d out -i build --icon ./build/app_icon.ico --app-version 1.0 --runtime-image minimal-jre --win-shortcut`
+
+#### MacOS
+1. Crear un directorio (ej. camel)
+2. Dentro crear una carpeta _build_, a la cual se añade el .jar creado anteriormente
+3. Estando en camel, guardamos los archivos necesarios del entorno java
+
+`jlink --output minimal-jre --add-modules java.desktop`
+4. Estando en camel, creamos el ejecutable
+
+`jpackage -t dmg -n camelup --main-jar project-camelup_gp.jar -d ./out -i ./build --app-version 1.0 --runtime-image ./minimal-jre`
+
+
+### Reglas del juego
 Para entenderlo mejor, vamos a explicar el funcionamiento del juego:
 El juego puede acoger a varios jugadores, siendo un número recomendable entre 3 y 6 jugadores. El **objetivo** de la partida es determinar **qué jugador ha acumulado más monedas** al final de la partida. Ahora bien, en qué consiste la partida.
 **La partida** se trata de una carrera de camellos, un concepto que puede parecer extraño pero que es la "clave" del funcionamiento del mismo, que **acaba cuando un camello cruza la línea de meta.**
@@ -78,4 +121,3 @@ Puntuación de Fin de Carrera
 Al final de la carrera se hace un recuento de las monedas que gana cada jugador, acorde con sus apuestas de carrera.
 
 Después de terminar de hacer todos los recuentos correspondientes, el **ganador** será aquel que haya acumulado **más monedas**, y si hay **varios con la misma cantidad**, se considera **empate**.
-# FIN

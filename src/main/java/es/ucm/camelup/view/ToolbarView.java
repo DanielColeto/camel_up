@@ -15,6 +15,7 @@ public class ToolbarView extends JPanel {
      */
     Game game;
     MainView mainView;
+    JButton saveGame;
     public ToolbarView(Game game, MainView mainView) {
         super(new FlowLayout(FlowLayout.LEFT));
         this.mainView = mainView;
@@ -57,7 +58,7 @@ public class ToolbarView extends JPanel {
         });
         this.add(restartGame);
 
-        JButton saveGame = new JButton("Guardar partida");
+        saveGame = new JButton("Guardar partida");
         saveGame.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 try {
@@ -70,6 +71,10 @@ public class ToolbarView extends JPanel {
             }
         });
         this.add(saveGame);
+    }
+
+    public void disableSave() {
+        saveGame.hide();
     }
 
     private void showDialog(String text, String title) {
