@@ -45,4 +45,8 @@ public class Player {
         // nos da igual si apuesta por ganador o por perdedor
         return this.alias.equals(((Player) obj).alias);
     }
+    
+    public boolean isBot() {
+    	return this.esBot;
+    }
 }

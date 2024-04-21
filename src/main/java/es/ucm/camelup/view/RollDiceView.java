@@ -7,8 +7,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
+import java.util.List;
 
 
 public class RollDiceView extends JDialog{
@@ -16,9 +18,12 @@ public class RollDiceView extends JDialog{
 	private JLayeredPane rollDiceView; 
 	private Game game;
 	private double temporizador = 2;
-
-	public RollDiceView(Game game){
+	boolean esBot;
+	private List<JButton> listaBotones = new ArrayList<>();
+	
+	public RollDiceView(Game game, boolean esBot){
 		this.game = game;
+		this.esBot = esBot;
 		init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
@@ -35,6 +40,7 @@ public class RollDiceView extends JDialog{
     	JButton TirarBtn = new JButton("Tirar");
     	TirarBtn.setBackground(new Color(252, 197, 26));
     	
+    	listaBotones.add(TirarBtn);
     	TirarBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	TirarBtn.setVisible(false);
@@ -48,6 +54,20 @@ public class RollDiceView extends JDialog{
         this.add(rollDiceView);
         this.repaint();
         this.revalidate();
+        Timer swingTimer = new Timer(2000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+                
+            	pulsarTirar();
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
+
+        if(this.esBot) {
+        	swingTimer.start();
+        }
 	}
     private void mostrarResultado() {
     	
@@ -108,7 +128,7 @@ public class RollDiceView extends JDialog{
         temporizadorIcono.setRepeats(true);
         temporizadorIcono.start();
     
-        final Timer temporizadorCuentaAtras = new Timer(1000, null);
+        final Timer temporizadorCuentaAtras = new Timer(500, null);
         temporizadorCuentaAtras.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent ae) {
@@ -130,6 +150,8 @@ public class RollDiceView extends JDialog{
     	JButton okBtn = new JButton("OK");
     	okBtn.setBackground(new Color(252, 197, 26));
     	
+    	listaBotones.add(okBtn);
+    	
     	okBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
             	setVisible(false);
@@ -140,9 +162,30 @@ public class RollDiceView extends JDialog{
     	okBtn.setBounds(200, 260, 70, 35);
         rollDiceView.add(okBtn, JLayeredPane.DEFAULT_LAYER);
         
-        this.add(rollDiceView);
+        //this.add(rollDiceView);
         this.repaint();
         this.revalidate();
+        
+        
+        
+        
+        Timer swingTimer = new Timer(2000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+                
+            	pulsarOk();
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
+
+        if(this.esBot) {
+        	swingTimer.start();
+        }
+        
+       
+        
     }
     
     private HashMap<Integer, String> crearDiccionarioColores() {
@@ -155,6 +198,43 @@ public class RollDiceView extends JDialog{
     	colores.put(5, "blue");
     	
     	return colores;
+    }
+    /*
+    public List<JButton> botonesVista() {
+    	if(this.listaBotones != null) {
+    		return this.listaBotones;
+    	}
+    	else {
+    		return null;
+    	}
+    }
+    */
+    private void pulsarOk() {
+    	if(esBot) {
+    		
+    		try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+    		
+    		this.listaBotones.get(1).doClick();
+    	}
+    }
+    
+    private void pulsarTirar() {
+    	if(esBot) {
+    		/*
+    		try {
+				Thread.sleep(3000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			*/
+    		this.listaBotones.get(0).doClick();
+    	}
     }
     
 }

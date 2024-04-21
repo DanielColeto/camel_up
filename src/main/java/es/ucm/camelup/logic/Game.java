@@ -37,6 +37,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     private BetManager betManager;
     private TileManager tileManager;
     private GameView gameView;
+    
 
     List<EventListener> observadores = new ArrayList<>();
 
@@ -228,5 +229,21 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         camelManager.setFromSnapshot(snapshot.camelsSnapshot);
         betManager.setFromSnapshot(snapshot.betsSnapshot);
         tileManager.setFromSnapshot(snapshot.tilesSnapshot);
+    }
+    
+    public boolean currentPlayerIsBot(){
+    	return this.playerManager.getCurrPlayer().isBot();
+    }
+    
+    public void checkBots() {
+    	if(currentPlayerIsBot()) {
+    		try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+    		this.gameView.botRollDice();
+    	}
     }
 }

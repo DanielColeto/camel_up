@@ -19,7 +19,9 @@ public class GameView extends JPanel {
     private BoardView boardView;
     private ActionsView actionsView;
     private ToolbarView toolbarView;
-
+    
+    
+    
     public GameView(List<Player> jugadores) {
         super(new BorderLayout());
         this.game = new Game(jugadores, this);
@@ -34,6 +36,10 @@ public class GameView extends JPanel {
         addBoard();
         addActionsPane();
         addMenuBar(mainView);
+    }
+    
+    public void checkBots() {
+        game.checkBots();
     }
 
     private void addBoard() {
@@ -64,6 +70,7 @@ public class GameView extends JPanel {
         boardView.repaintView();
         actionsView.repaintView();
         toolbarView.repaintView();
+        game.checkBots();
     }
     
 	private void showWinnerDialog() {
@@ -120,5 +127,9 @@ public class GameView extends JPanel {
 		
 	}
 	
+	
+	public void botRollDice() {
+		this.actionsView.botRollDice();
+	}
 	
 }

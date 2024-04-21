@@ -32,6 +32,11 @@ public class MainView extends JFrame {
         GameView gameView = new GameView(jugadores);
         gameView.init(this);
         setView(gameView, true);
+                
+        gameView.checkBots();
+        
+        
+        
     }
 
     public void loadGame() throws IOException {

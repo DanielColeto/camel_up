@@ -11,15 +11,24 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ActionsView extends JPanel {
     /**
      * Representa la vista encargada de mostrar las acciones
      */
-	Game game;
-	GameView gameView;
-	MultiplePlayersView multiplePlayersView;
-	JPanel acciones;
+	private Game game;
+	private GameView gameView;
+	private MultiplePlayersView multiplePlayersView;
+	private JPanel acciones;
+	
+	
+	private List<JButton> listaCompTirarDado = new ArrayList<>();
+	private List<JButton> listaCompApRonda = new ArrayList<>();
+	private List<JButton> listaCompApPartida = new ArrayList<>();
+	private List<JButton> listaCompLoseta = new ArrayList<>();
+	
     public ActionsView(Game game, GameView gameView) {
     	super(new BorderLayout());
 		this.game = game;
@@ -67,13 +76,22 @@ public class ActionsView extends JPanel {
 		JButton tirarDadoBtn = new JButton(icono);
 
 		tirarDadoBtn.setToolTipText("Tirar dado");
-
+		
+		listaCompTirarDado.add(tirarDadoBtn);
+		
 		quitarFondoBtn(tirarDadoBtn);
 
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				RollDiceView rollDiceView = new RollDiceView(game);
+				
+				
+				
+				RollDiceView rollDiceView = new RollDiceView(game,game.currentPlayerIsBot());
+				//listaCompTirarDado.add(rollDiceView.botonesVista());
 				gameView.repaintViews();
+				
+				
+				
 			}
 		});
 		return tirarDadoBtn;
@@ -86,6 +104,8 @@ public class ActionsView extends JPanel {
 
 		apostarRonda.setHorizontalTextPosition(JLabel.CENTER);
 		apostarRonda.setVerticalTextPosition(JLabel.CENTER);
+		
+		//listaComponentes.add(apostarRonda);
 		
 		apostarRonda.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -110,6 +130,9 @@ public class ActionsView extends JPanel {
 
 		apostarPartida.setHorizontalTextPosition(JLabel.CENTER);
     	apostarPartida.setVerticalTextPosition(JLabel.CENTER);
+    	
+    	//listaComponentes.add(apostarPartida);
+    	
 		apostarPartida.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				Bet bet = seleccionCamelloApuesta("APOSTAR PARTIDA", true);
@@ -136,6 +159,8 @@ public class ActionsView extends JPanel {
 		ponerLoseta.setVerticalTextPosition(JLabel.CENTER);
 
 		quitarFondoBtn(ponerLoseta);
+		
+		//listaComponentes.add(ponerLoseta);
 		
 		ponerLoseta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -201,5 +226,10 @@ public class ActionsView extends JPanel {
     	this.add(endView,BorderLayout.WEST);	
     }
     
+    
+    public void botRollDice() {
+    	JButton botonRoll = this.listaCompTirarDado.get(0);
+    	botonRoll.doClick();
+    }
     
 }
