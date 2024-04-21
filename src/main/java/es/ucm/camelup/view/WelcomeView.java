@@ -32,26 +32,24 @@ public class WelcomeView extends JPanel {
     }
 
     private void init() {
+        this.setPreferredSize(new Dimension(500, 250));
         // Añade las partes visuales de la ventana
 
         // Titulo
-        JPanel titlePane = new JPanel(new BorderLayout());
 
         JLabel titleLabel = new JLabel(GAME_TITLE);
         titleLabel.setPreferredSize(new Dimension(500, 50));
         titleLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 32));
         // Centramos
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        titlePane.add(titleLabel, BorderLayout.SOUTH);
 
-        JPanel buttonMenu = new JPanel(new GridLayout(3,1));
-
+        JPanel buttonMenu = new JPanel(new GridLayout(4,1));
+        buttonMenu.add(titleLabel);
         buttonMenu.add(playOption());
         buttonMenu.add(loadOption());
         buttonMenu.add(settingsOption());
 
-        this.add(titlePane, BorderLayout.NORTH);
-        this.add(buttonMenu, BorderLayout.SOUTH);
+        this.add(buttonMenu, BorderLayout.CENTER);
     }
 
     private JLabel playOption() {
@@ -202,8 +200,8 @@ public class WelcomeView extends JPanel {
     
     private void panelSelectTipoDeJugadores(Integer num_jugadores) {
     	this.removeAll();
-    	this.setBorder(new EmptyBorder(20, 40, 50, 50));
-    	JPanel panelSeleccion = new JPanel(new GridLayout(2,1));
+    	//this.setBorder(new EmptyBorder(20, 40, 50, 50));
+    	JPanel panelSeleccion = new JPanel(new GridLayout(3,1));
     	panelSeleccion.setSize(new Dimension(50,50));
     	this.add(panelSeleccion,BorderLayout.CENTER);
     	
@@ -211,7 +209,19 @@ public class WelcomeView extends JPanel {
     	
     	JTextField[] textFields = new JTextField[num_jugadores];
         JComboBox<String>[] comboBoxes = new JComboBox[num_jugadores];
-    	
+
+        JPanel avatars= new JPanel(new GridLayout(1,num_jugadores));
+        for (Integer i = 0; i < num_jugadores; i++) {
+            String imagePath = "/imagenes/jugadores/Jugador " + String.valueOf(i + 1)  + ".png";
+            ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+            Image image = icono.getImage(); // transform it
+            Image newimg = image.getScaledInstance(90, 90,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+            icono = new ImageIcon(newimg);  // transform it back
+
+            avatars.add(new JLabel(icono));
+        }
+
+        panelSeleccion.add(avatars);
     	
     	JPanel selectName= new JPanel(new GridLayout(1,num_jugadores));
     	for (Integer i = 0; i < num_jugadores; i++) {
