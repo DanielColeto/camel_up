@@ -10,15 +10,22 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 
 public class PutTileView extends JDialog{
 	
 	private JLayeredPane TileView;
 	private JPanel btnPanel;
-    private Tile tile;    
+    private Tile tile;  
+    private boolean esBot;
+    private List<JLabel> listaLosetas = new ArrayList<>();
+    
 
 	public PutTileView(Player player){
-		init();
+		this.esBot = player.isBot();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
         String title = "Colocar loseta";
@@ -26,6 +33,9 @@ public class PutTileView extends JDialog{
             title = "Mover loseta";
         }
         this.setTitle(title);
+        init();
+        
+        
 	}
     public Tile showView() {
         this.tile = new Tile();
@@ -59,6 +69,8 @@ public class PutTileView extends JDialog{
                   }
                 });
             losetas.add(label);
+            
+            listaLosetas.add(label);
         }
         
         //Creamos el titulo
@@ -72,6 +84,11 @@ public class PutTileView extends JDialog{
         TileView.add(losetas, JLayeredPane.DEFAULT_LAYER);
         
         this.add(TileView);
+        
+        
+        checkBots();
+        
+        
     }
     private void showDirectionSelection(JLabel pressed) {
         this.tile.position = Integer.parseInt(pressed.getName()) - 1; //la posicion seleccionada
@@ -128,6 +145,64 @@ public class PutTileView extends JDialog{
         
         this.repaint();
         this.revalidate();
+        
+        
+        Timer swingTimer = new Timer(2000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+                
+            	Random rand = new Random();
+                int eleccion = rand.nextInt(2);
+                if(eleccion == 0) {
+                	forward.doClick();
+                }
+                else {
+                	backward.doClick();
+                }
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
+
+        if(this.esBot) {
+        	swingTimer.start();
+        }
+        
+        
+    }
+    
+    private void checkBots() {
+    	if(esBot) {
+    		Timer swingTimer = new Timer(2000, new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+
+                	JLabel label = listaLosetas.get(12);
+                	
+                	MouseEvent simulatedEvent = new MouseEvent(
+                			label,
+                            MouseEvent.MOUSE_CLICKED,
+                            System.currentTimeMillis(),
+                            0,
+                            label.getWidth() / 2,
+                            label.getHeight() / 2,
+                            1, // Número de clics
+                            false // Si se presionó o no un modificador (por ejemplo, Shift o Ctrl)
+                        );
+                	
+                	for (MouseListener listener : label.getMouseListeners()) {
+                        listener.mouseClicked(simulatedEvent);
+                    }
+                    
+                    // Detén el temporizador si no necesitas más ejecuciones repetidas
+                    ((Timer) e.getSource()).stop();
+                }
+            });
+            
+            	swingTimer.start();
+            
+    	}
     }
     
 }

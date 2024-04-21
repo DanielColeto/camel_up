@@ -160,7 +160,7 @@ public class ActionsView extends JPanel {
 
 		quitarFondoBtn(ponerLoseta);
 		
-		//listaComponentes.add(ponerLoseta);
+		listaBotones.add(ponerLoseta);
 		
 		ponerLoseta.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -168,10 +168,11 @@ public class ActionsView extends JPanel {
 				if (tile != null) {
 					try {
 						game.addTile(tile);
-						gameView.repaintViews();
+						
 					} catch(TileException te) {
 						showErrorDialog(te.getMessage());
 					}
+					gameView.repaintViews();
 				}
 			}
 		});
@@ -233,12 +234,16 @@ public class ActionsView extends JPanel {
     }
     
     public void botApostarRonda() {
-    	JButton botonApRonda = this.listaBotones.get(1);
+    	JButton botonApRonda = this.listaBotones.get(2);
     	botonApRonda.doClick();
     }
     public void botApostarPartida() {
-    	JButton botonApPartida = this.listaBotones.get(2);
+    	JButton botonApPartida = this.listaBotones.get(3);
     	botonApPartida.doClick();
+    }
+    public void botPonerLoseta() {
+    	JButton botonPonerLoseta = this.listaBotones.get(1);
+    	botonPonerLoseta.doClick();
     }
     
     
