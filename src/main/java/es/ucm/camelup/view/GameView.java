@@ -53,6 +53,7 @@ public class GameView extends JPanel {
     
     public void addEndPane(Camel winner, Camel loser) {
     	if(actionsView != null) {
+			toolbarView.disableSave();
     		actionsView.changeToEndView(winner, loser);
     		//PONER UNA VENTANA EMERGENTE QUE PONGA EL GANADOR DE LA PARTIDA??
     		this.showWinnerDialog();
