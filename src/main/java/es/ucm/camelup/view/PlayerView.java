@@ -5,6 +5,8 @@ import es.ucm.camelup.logic.gameObjects.Player;
 import javax.swing.*;
 import java.awt.*;
 
+import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+
 public class PlayerView extends JPanel {
     /**
      * Vista encargada de mostrar el jugador actual
@@ -20,10 +22,13 @@ public class PlayerView extends JPanel {
         this.setBorder(BorderFactory.createLineBorder(Color.BLACK));
 
         //Icon icono = new ImageIcon(getClass().getResource("/imagenes/jugadores/arab_avatar.png"));
-        String imagePath = "/imagenes/jugadores/" + player.getAlias() + ".png";
-        Icon icono = new ImageIcon(getClass().getResource(imagePath));
+        String imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + ".png";
+        ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+        Image image = icono.getImage(); // transform it
+        Image newimg = image.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+        icono = new ImageIcon(newimg);  // transform it back
+
         JLabel avatar = new JLabel(icono);
-        avatar.setPreferredSize(new Dimension(50, 150));
         this.add(avatar);
 
         this.playerAlias = new JLabel("", SwingConstants.CENTER);
@@ -31,7 +36,8 @@ public class PlayerView extends JPanel {
         setPlayerAndPaint();
     }
     private void setPlayerAndPaint() {
-        playerAlias.setText(player.getAlias() + ": " + player.getMoney() + " $");
+        playerAlias.setText(player.getAlias() + ": $" + player.getMoney());
+        playerAlias.setFont(new Font(FONT_FAMILY, Font.PLAIN, 24));
         playerAlias.setHorizontalTextPosition(SwingConstants.CENTER);
     }
 }

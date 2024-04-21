@@ -1,5 +1,7 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.gameObjects.Player;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -10,8 +12,6 @@ import java.awt.event.MouseListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import es.ucm.camelup.logic.gameObjects.Player;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
@@ -260,7 +260,7 @@ public class WelcomeView extends JPanel {
                     boolean esBot = stringABot(seleccion);
                     
                     // Puedes realizar alguna acción con las respuestas aquí
-                    Player jugador_i = new Player(texto, esBot);
+                    Player jugador_i = new Player(texto, esBot, i + 1);
                     jugadores.add(jugador_i);
                 }
 				
