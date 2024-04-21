@@ -62,6 +62,11 @@ public class BoardView extends JPanel {
         // No se eliminarán del tablero, cada uno se encargará de borrar su contenido
         for (int i = 0; i < NUM_CELLS; i++) {
             JLayeredPane container = new JLayeredPane();
+            if (i == 8) { // conexion de la parte de arriba con la parte de abajo
+                container.setOpaque(true);
+                container.setBorder(BorderFactory.createLineBorder(Color.black));
+                container.setBackground(Color.ORANGE);
+            }
             cells.add(container);
         }
     }
