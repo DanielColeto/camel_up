@@ -7,7 +7,7 @@ public class Tile {
 	 * *Clase que representa las fichas colocadas
 	 */
 	public Boolean ahead;
-	public Player player;
+	public String playerId;
 	public Integer position;
 
 	@Override
@@ -15,6 +15,6 @@ public class Tile {
 		if (this == o) return true;
 		if (o == null || getClass() != o.getClass()) return false;
 		Tile tile = (Tile) o;
-		return Objects.equals(ahead, tile.ahead) && Objects.equals(player, tile.player) && Objects.equals(position, tile.position);
+		return Objects.equals(ahead, tile.ahead) && Objects.equals(playerId, tile.playerId) && Objects.equals(position, tile.position);
 	}
 }

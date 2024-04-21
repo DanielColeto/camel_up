@@ -1,9 +1,6 @@
 package es.ucm.camelup.logic.managers;
 
-import es.ucm.camelup.logic.events.CorrectBetEvent;
-import es.ucm.camelup.logic.events.Event;
-import es.ucm.camelup.logic.events.EventListener;
-import es.ucm.camelup.logic.events.FailBetEvent;
+import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.snapshot.PlayersSnapshot;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
@@ -112,6 +109,8 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot>, EventListen
         if (event instanceof FailBetEvent ev) {
             getPlayerById(ev.playerId).subtractMoney(ev.fine);
         } else if (event instanceof CorrectBetEvent ev) {
+            getPlayerById(ev.playerId).addMoney(ev.reward);
+        } else if (event instanceof TilePressedEvent ev) {
             getPlayerById(ev.playerId).addMoney(ev.reward);
         }
     }

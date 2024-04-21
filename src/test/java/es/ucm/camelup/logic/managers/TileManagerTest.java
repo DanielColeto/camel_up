@@ -27,18 +27,16 @@ public class TileManagerTest {
     public void addTileTest1() throws TileException {
         Player player = new Player("pl1", false, 1);
         Tile tile1 = new Tile();
-        tile1.player = player;
         tile1.position = 0;
         tile1.ahead = true;
 
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, player);
 
         Tile tile2 = new Tile();
-        tile2.player = player;
         tile2.position = 0;
         tile2.ahead = true;
 
-        tileManager.addTile(tile2);
+        tileManager.addTile(tile2, player);
     }
 
     /**
@@ -48,21 +46,19 @@ public class TileManagerTest {
     public void addTileTest2() throws TileException {
         Player pl1 = new Player("pl1", false, 1);
         Tile tile1 = new Tile();
-        tile1.player = pl1;
         tile1.position = 0;
         tile1.ahead = true;
 
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, pl1);
 
         Player pl2 = new Player("pl2", false, 2);
         Tile tile2 = new Tile();
-        tile2.player = pl2;
         tile2.position = 0;
         tile2.ahead = true;
 
 
         // debe fallar porque ya está puesta tile1
-        tileManager.addTile(tile2);
+        tileManager.addTile(tile2, pl2);
     }
 
     /**
@@ -73,25 +69,22 @@ public class TileManagerTest {
         Player pl1 = new Player("pl1", false, 1);
         Player pl2 = new Player("pl2", false, 2);
         Tile tile1 = new Tile();
-        tile1.player = pl1;
         tile1.position = 0;
         tile1.ahead = true;
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, pl1);
 
         Tile tile2 = new Tile();
-        tile2.player = pl1;
         tile2.position = 3;
         tile2.ahead = false;
 
-        tileManager.addTile(tile2);
+        tileManager.addTile(tile2, pl1);
 
         Tile tile3 = new Tile();
-        tile3.player = pl2;
         tile3.position = 0;
         tile3.ahead = true;
 
         // ahora se puede poner en esa posición, pues se ha movido
-        tileManager.addTile(tile3);
+        tileManager.addTile(tile3, pl2);
     }
 
     /**
@@ -101,18 +94,16 @@ public class TileManagerTest {
     public void addTileTest4() throws TileException {
         Player player = new Player("pl1", false, 1);
         Tile tile1 = new Tile();
-        tile1.player = player;
         tile1.position = 0;
         tile1.ahead = true;
 
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, player);
 
         Tile tile2 = new Tile();
-        tile2.player = player;
         tile2.position = 0;
         tile2.ahead = false;
 
-        tileManager.addTile(tile2);
+        tileManager.addTile(tile2, player);
     }
 
     /**
@@ -123,18 +114,16 @@ public class TileManagerTest {
         Player player1 = new Player("pl1", false, 1);
         Player player2 = new Player("pl2", false, 2);
         Tile tile1 = new Tile();
-        tile1.player = player1;
         tile1.position = 0;
         tile1.ahead = true;
 
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, player1);
 
         Tile tile2 = new Tile();
-        tile2.player = player2;
         tile2.position = 1;
         tile2.ahead = true;
 
-        tileManager.addTile(tile2); // error - 2 losetas seguidas
+        tileManager.addTile(tile2, player2); // error - 2 losetas seguidas
     }
 
     /**
@@ -145,18 +134,16 @@ public class TileManagerTest {
         Player player1 = new Player("pl1", false, 1);
         Player player2 = new Player("pl2", false, 2);
         Tile tile1 = new Tile();
-        tile1.player = player1;
         tile1.position = 6;
         tile1.ahead = false;
 
-        tileManager.addTile(tile1);
+        tileManager.addTile(tile1, player1);
 
         Tile tile2 = new Tile();
-        tile2.player = player2;
         tile2.position = 5;
         tile2.ahead = true;
 
-        tileManager.addTile(tile2); // error - 2 losetas seguidas
+        tileManager.addTile(tile2, player2); // error - 2 losetas seguidas
     }
   
 	 @Test
@@ -168,11 +155,10 @@ public class TileManagerTest {
 	 public void addTileTest() {
 		 Player player = new Player("Jugador Prueba", false, 1);
 		 Tile tile = new Tile();
-		 tile.player = player;
 		 tile.position = 2;
 		 tile.ahead = true;
 		 try {
-			this.tileManager.addTile(tile);
+			this.tileManager.addTile(tile, player);
 		} catch (TileException e) {
 			// TODO Auto-generated catch block
 			assertEquals(true, false);

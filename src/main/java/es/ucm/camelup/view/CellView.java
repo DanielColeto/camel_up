@@ -24,7 +24,9 @@ public class CellView extends JPanel {
             else {
                 colorCelda = Color.RED;
             }
-            JLabel labelPlayer = new JLabel(tile.player.getAlias());
+            // Sacamos alias del id
+            String alias = tile.playerId.substring(0, tile.playerId.lastIndexOf('#'));
+            JLabel labelPlayer = new JLabel(alias);
             this.add(labelPlayer);
         }
 

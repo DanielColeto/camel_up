@@ -50,6 +50,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         camelManager.subscribe(this);
         this.betManager = new BetManager();
         betManager.subscribe(playerManager);
+        tileManager.subscribe(playerManager);
         this.gameView = gameView;
         currentStage = 1;
         this.gameEnded = false;
@@ -126,9 +127,8 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     
     public void addTile(Tile tile) throws TileException
     {
-    	tile.player = getCurrPlayer();
         if (!camelManager.positionHasCamel(tile.position)) {
-            tileManager.addTile(tile);
+            tileManager.addTile(tile, getCurrPlayer());
             playerManager.nextPlayer();
         } else {
             // si hay un camello en esa posición

@@ -15,7 +15,8 @@ public class Player {
         this.alias = alias;
         this.esBot = esBot;
         this.order = order;
-        this.playerId = alias + order;
+        // Para poder sacar el alias del id
+        this.playerId = alias + "#" + order;
     }
     public void addMoney(Integer cash) {
         this.money += cash;

@@ -1,14 +1,20 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.events.TilePressedEvent;
 import es.ucm.camelup.logic.exceptions.AdjacentTiles;
 import es.ucm.camelup.logic.exceptions.PositionAlreadyHasTile;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TileNotChanged;
+import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.logic.snapshot.TilesSnapshot;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -17,19 +23,33 @@ import java.util.Map;
 public class TileManager implements Snapshotable<TilesSnapshot> {
 	Map<Integer, Tile> tiles; // diccionario de losetas con clave posición
 
+    List<EventListener> observadores = new ArrayList<>();
+
     public TileManager() {
         this.tiles = new HashMap<>();
     }
-    
-    public void addTile(Tile tile) throws TileException {
-        // loseta actual del jugador (si existe)
+
+    public void subscribe(EventListener el) {
+        if (!observadores.contains(el))
+            observadores.add(el);
+    }
+
+    public void notifyObservers(Event ev) {
+        for (EventListener el: observadores) {
+            el.update(ev);
+        }
+    }
+
+    public void addTile(Tile tile, Player player) throws TileException {
+        tile.playerId = player.getPlayerId();
+
         if (hasAdjacentTiles(tile.position)) {
             throw new AdjacentTiles(getAdjacentTile(tile.position).position);
         }
 
-        if (tile.player.getTilePosition().equals(tile.position)) {
+        if (player.getTilePosition().equals(tile.position)) {
             // la loseta actual está en la posición nueva
-            Tile previous = tiles.get(tile.player.getTilePosition());
+            Tile previous = tiles.get(player.getTilePosition());
 
             if (previous != null && previous.equals(tile)) {
                 throw new TileNotChanged(tile.position);
@@ -41,12 +61,12 @@ public class TileManager implements Snapshotable<TilesSnapshot> {
 
 
 
-        if (tile.player.placedTile()) {
+        if (player.placedTile()) {
             // elimina la loseta anterior si existia
-            tiles.put(tile.player.getTilePosition(), null);
+            tiles.put(player.getTilePosition(), null);
         }
 
-        tile.player.setTilePosition(tile.position);
+        player.setTilePosition(tile.position);
 
         tiles.put(tile.position, tile);
     }
@@ -74,16 +94,16 @@ public class TileManager implements Snapshotable<TilesSnapshot> {
 
         return null;
     }
-    
+
     public Tile tileInPosition(int posicion) {
     	return tiles.get(posicion);
     }
-    
+
     public Tile recibirRecompensa(int posicion) {
     	Tile tile = tiles.get(posicion);
         if(tile != null) {
     		//De momento hacemos que añada 1 moneda, da igual el numero de camellos que la pisen.
-            tile.player.addMoney(1);
+            notifyObservers(new TilePressedEvent(tile.playerId, 1));
     	}
 
         return tile;
