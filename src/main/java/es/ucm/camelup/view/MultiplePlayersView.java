@@ -51,7 +51,9 @@ public class MultiplePlayersView extends JPanel {
 		//panelMomentaneo.removeAll();
 		int i = 0;
 		for(Player c: game.getPlayers()){
-			listaJugadores.get(i).updateView(c, game.getCurrPlayer().equals(c));
+			// Si el juego ha acabado, no marcamos el dueño del turno actual
+			boolean isCurrent = !game.isGameEnded() && game.getCurrPlayer().equals(c);
+			listaJugadores.get(i).updateView(c, isCurrent);
 			i++;
 		}
 	}

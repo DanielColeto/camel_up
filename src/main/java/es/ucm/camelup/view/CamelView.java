@@ -14,6 +14,7 @@ import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
 public class CamelView extends JPanel {
 	public Camel camello;
 	int altura;
+	boolean invertir;
 	int panelHeight = GameProperties.CELL_SIZE / 3; // no cambia la altura
 	public CamelView(Camel camello) {
 		this.camello = camello;
@@ -23,6 +24,7 @@ public class CamelView extends JPanel {
 	public CamelView(Camel camello, int altura) {
 		this.camello = camello;
 		this.altura = altura;
+		this.invertir = camello.getPosition() / NUM_CELLS_PAGE == 0; // si está en primera fila, va hacia la derecha (invertir)
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
 		setBounds(5,
 				GameProperties.CELL_SIZE - 30 - altura * 30, GameProperties.CELL_SIZE / 2,
@@ -33,6 +35,7 @@ public class CamelView extends JPanel {
 		this.camello = camello;
 		this.altura = altura;
 		int xBound = winner ? 40 : 175;
+		this.invertir = !winner;
 		setBackground(new Color(0, 0, 0, 0)); // Fondo del CamelView transparente
 		setBounds(xBound, 50, GameProperties.CELL_SIZE / 2,
 				GameProperties.CELL_SIZE / 3 );
@@ -73,7 +76,7 @@ public class CamelView extends JPanel {
 
         AffineTransform transformacion = AffineTransform.getScaleInstance(escalaX, escalaY);
 
-		if (camello.getPosition() / NUM_CELLS_PAGE == 0) { // si está en primera fila, va hacia la derecha (invertir)
+		if (invertir) {
 			// Invierte horizontalmente
 			transformacion.concatenate(AffineTransform.getScaleInstance(-1, 1));
 			transformacion.concatenate(AffineTransform.getTranslateInstance(-anchoOriginal, 0));
