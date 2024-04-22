@@ -5,17 +5,22 @@ import es.ucm.camelup.logic.gameObjects.Player;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MultiplePlayersView extends JPanel {
 	Integer numPlayers;
 	//TurnoView turnoView;
 	Game game;
 	JPanel panelMomentaneo;
+	List<PlayerView> listaJugadores;
+
 	public MultiplePlayersView(Integer numPlayers, Game game) {
 		super(new BorderLayout());
 		this.setBorder(BorderFactory.createMatteBorder(0,1,0,1, Color.black));
 		this.numPlayers = numPlayers;
 		this.game = game;
+		this.listaJugadores = new ArrayList<>();
 		init();
 	}
 	
@@ -26,17 +31,28 @@ public class MultiplePlayersView extends JPanel {
 		
 		panelMomentaneo = new JPanel(new GridLayout(1, numPlayers));
 		this.add(panelMomentaneo, BorderLayout.CENTER);
-		repaintPlayers();
+		fillPlayers();
 	};
 	
 	public void repaintAll() {
 		//turnoView.pintarTurnoActual();
 		repaintPlayers();
 	}
-	private void repaintPlayers() {
-		panelMomentaneo.removeAll();
+
+	private void fillPlayers() {
 		for(Player c: game.getPlayers()){
-			panelMomentaneo.add(new PlayerView(c, game.getCurrPlayer().equals(c)));
+			PlayerView pv = new PlayerView(c, game.getCurrPlayer().equals(c));
+			panelMomentaneo.add(pv);
+			listaJugadores.add(pv);
+		}
+	}
+	private void repaintPlayers() {
+		// actualiza la vista de jugadores
+		//panelMomentaneo.removeAll();
+		int i = 0;
+		for(Player c: game.getPlayers()){
+			listaJugadores.get(i).updateView(c, game.getCurrPlayer().equals(c));
+			i++;
 		}
 	}
 	
