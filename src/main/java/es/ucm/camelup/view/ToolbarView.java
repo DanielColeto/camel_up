@@ -8,6 +8,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.net.URI;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+import static es.ucm.camelup.properties.GameProperties.SAVE_FORMAT;
 
 public class ToolbarView extends JPanel {
     /**
@@ -62,7 +66,7 @@ public class ToolbarView extends JPanel {
         saveGame.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 try {
-                    game.saveGame("partida.json");
+                    game.saveGame(LocalDateTime.now().format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json");
                     showDialog("La partida se ha guardado correctamente", "INFO");
                 } catch (IOException ex) {
                     showDialog(ex.getMessage(), "ERROR");
