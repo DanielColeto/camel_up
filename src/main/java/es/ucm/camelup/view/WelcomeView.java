@@ -102,11 +102,7 @@ public class WelcomeView extends JPanel {
             @Override
             public void mouseClicked(MouseEvent e) {
                 // acción al hacer click
-                try {
-                    mainView.loadGame();
-                } catch (IOException ex) {
-                    showDialog("No se han encontrado partidas guardadas", "ERROR");
-                }
+                showLoadView();
             }
 
             @Override
@@ -131,6 +127,32 @@ public class WelcomeView extends JPanel {
         });
 
         return lbl;
+    }
+
+    private void showLoadView() {
+        this.removeAll();
+        this.setBorder(new EmptyBorder(20, 40, 5, 50));
+        this.add(new LoadGameView(this));
+
+
+        this.revalidate();
+        this.repaint();
+    }
+
+    public void returnToBaseView() {
+        this.removeAll();
+        init();
+
+        this.revalidate();
+        this.repaint();
+    }
+
+    public void loadSelectedGame(String fileName) {
+        try {
+            mainView.loadGame(fileName);
+        } catch (IOException ex) {
+            showDialog("Error al cargar la partida " + fileName, "ERROR");
+        }
     }
 
     private JLabel settingsOption() {
@@ -193,7 +215,18 @@ public class WelcomeView extends JPanel {
         num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
 		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
     	this.add(num_jugLabel, BorderLayout.NORTH);
-    	
+    	// boton para volver atras
+
+        JButton cancel = new JButton("VOLVER");
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.add(cancel, BorderLayout.WEST);
+        cancel.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                returnToBaseView();
+            }
+        });
+        this.add(bar, BorderLayout.SOUTH);
+
     	this.revalidate();
     	this.repaint();
     }

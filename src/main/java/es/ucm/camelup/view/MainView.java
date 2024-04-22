@@ -1,9 +1,8 @@
 package es.ucm.camelup.view;
 
-import javax.swing.*;
-
 import es.ucm.camelup.logic.gameObjects.Player;
 
+import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
@@ -39,10 +38,10 @@ public class MainView extends JFrame {
         
     }
 
-    public void loadGame() throws IOException {
+    public void loadGame(String fileName) throws IOException {
         // Mostramos el tablero
         GameView gameView = new GameView(null);
-        gameView.loadGame();
+        gameView.loadGame(fileName);
         gameView.init(this);
         setView(gameView, true);
     }

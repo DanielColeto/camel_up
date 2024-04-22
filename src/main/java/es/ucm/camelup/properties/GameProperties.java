@@ -35,4 +35,6 @@ public class GameProperties {
 
     // Guardar/Cargar partidas
     public static final String SAVE_DIR = "saved/";
+    public static final int MAX_SAVED = 5;
+    public static final String SAVE_FORMAT = "HH_mm__dd_MM_yyyy";
 }

@@ -27,8 +27,8 @@ public class GameView extends JPanel {
         this.game = new Game(jugadores, this);
     }
 
-	public void loadGame() throws IOException {
-		game.loadGame("partida.json");
+	public void loadGame(String fileName) throws IOException {
+		game.loadGame(fileName);
 	}
 
 
