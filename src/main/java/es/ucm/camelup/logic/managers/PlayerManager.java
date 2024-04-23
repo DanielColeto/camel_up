@@ -1,7 +1,9 @@
 package es.ucm.camelup.logic.managers;
 
+import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.logic.gameObjects.Bot;
 import es.ucm.camelup.logic.snapshot.PlayersSnapshot;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
 
@@ -35,11 +37,24 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot>, EventListen
         
     }
     */
+    public Integer getTurno() {
+    	return this.curentPlayer;
+    }
 
     public Player getCurrPlayer() {
         return players.get(curentPlayer);
     }
-
+    
+    public Integer accionBot(Game game) {
+    	Bot jugador_bot = (Bot)getCurrPlayer();
+    	if(jugador_bot.isBot()) {
+    		return jugador_bot.selectAccion(game);
+    	}
+    	else {
+    		return null;
+    	}
+    }
+    
     /**
      * Busca el jugador por su identificador unico
      * @param playerId

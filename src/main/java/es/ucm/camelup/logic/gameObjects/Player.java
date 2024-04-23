@@ -10,10 +10,8 @@ public class Player {
     private String playerId; // mezcla de alias y order;
 
     private Integer order; // cual va en la lista de turnos (para el avatar)
-    private boolean esBot;
-    public Player(String alias, boolean esBot, int order) {
+    public Player(String alias, int order) {
         this.alias = alias;
-        this.esBot = esBot;
         this.order = order;
         // Para poder sacar el alias del id
         this.playerId = alias + "#" + order;
@@ -60,6 +58,6 @@ public class Player {
     }
     
     public boolean isBot() {
-    	return this.esBot;
+    	return (this instanceof Bot);
     }
 }

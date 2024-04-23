@@ -25,7 +25,7 @@ public class TileManagerTest {
      */
     @Test(expected = TileNotChanged.class)
     public void addTileTest1() throws TileException {
-        Player player = new Player("pl1", false, 1);
+        Player player = new Player("pl1", 1);
         Tile tile1 = new Tile();
         tile1.position = 0;
         tile1.ahead = true;
@@ -44,14 +44,14 @@ public class TileManagerTest {
      */
     @Test(expected = PositionAlreadyHasTile.class)
     public void addTileTest2() throws TileException {
-        Player pl1 = new Player("pl1", false, 1);
+        Player pl1 = new Player("pl1", 1);
         Tile tile1 = new Tile();
         tile1.position = 0;
         tile1.ahead = true;
 
         tileManager.addTile(tile1, pl1);
 
-        Player pl2 = new Player("pl2", false, 2);
+        Player pl2 = new Player("pl2", 2);
         Tile tile2 = new Tile();
         tile2.position = 0;
         tile2.ahead = true;
@@ -66,8 +66,8 @@ public class TileManagerTest {
      */
     @Test
     public void addTileTest3() throws TileException {
-        Player pl1 = new Player("pl1", false, 1);
-        Player pl2 = new Player("pl2", false, 2);
+        Player pl1 = new Player("pl1", 1);
+        Player pl2 = new Player("pl2", 2);
         Tile tile1 = new Tile();
         tile1.position = 0;
         tile1.ahead = true;
@@ -92,7 +92,7 @@ public class TileManagerTest {
      */
     @Test
     public void addTileTest4() throws TileException {
-        Player player = new Player("pl1", false, 1);
+        Player player = new Player("pl1", 1);
         Tile tile1 = new Tile();
         tile1.position = 0;
         tile1.ahead = true;
@@ -111,8 +111,8 @@ public class TileManagerTest {
      */
     @Test(expected = AdjacentTiles.class)
     public void addTileTest5() throws TileException {
-        Player player1 = new Player("pl1", false, 1);
-        Player player2 = new Player("pl2", false, 2);
+        Player player1 = new Player("pl1", 1);
+        Player player2 = new Player("pl2", 2);
         Tile tile1 = new Tile();
         tile1.position = 0;
         tile1.ahead = true;
@@ -131,8 +131,8 @@ public class TileManagerTest {
      */
     @Test(expected = AdjacentTiles.class)
     public void addTileTest6() throws TileException {
-        Player player1 = new Player("pl1", false, 1);
-        Player player2 = new Player("pl2", false, 2);
+        Player player1 = new Player("pl1", 1);
+        Player player2 = new Player("pl2", 2);
         Tile tile1 = new Tile();
         tile1.position = 6;
         tile1.ahead = false;
@@ -153,7 +153,7 @@ public class TileManagerTest {
 
 	 @Test
 	 public void addTileTest() {
-		 Player player = new Player("Jugador Prueba", false, 1);
+		 Player player = new Player("Jugador Prueba", 1);
 		 Tile tile = new Tile();
 		 tile.position = 2;
 		 tile.ahead = true;

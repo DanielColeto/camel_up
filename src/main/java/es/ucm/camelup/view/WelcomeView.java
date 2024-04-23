@@ -1,6 +1,8 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.gameObjects.Bot;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.logic.gameObjects.enums.BotLevel;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -280,7 +282,7 @@ public class WelcomeView extends JPanel {
     		JComboBox<String> comboBox = new JComboBox<>(opciones);
     		selectBot.add(comboBox);
     		*/
-    		comboBoxes[i] = new JComboBox<>(new String[]{"jugador", "bot"});
+    		comboBoxes[i] = new JComboBox<>(new String[]{"Jugador", "Bot EASY", "Bot MEDIUM", "Bot HARD"});
     		selectBot.add(comboBoxes[i]);
     	}
     	panelSeleccion.add(selectBot);
@@ -301,9 +303,15 @@ public class WelcomeView extends JPanel {
                     String seleccion = (String) comboBoxes[i].getSelectedItem();
                     
                     boolean esBot = stringABot(seleccion);
-                    
+                    Player jugador_i;
+                    if(esBot) {
+                    	
+                    	jugador_i = new Bot(texto, i + 1, determinarLevelBot(seleccion));
+                    }
+                    else {
+                    	jugador_i = new Player(texto, i + 1);
+                    }
                     // Puedes realizar alguna acción con las respuestas aquí
-                    Player jugador_i = new Player(texto, esBot, i + 1);
                     jugadores.add(jugador_i);
                 }
 				
@@ -318,15 +326,29 @@ public class WelcomeView extends JPanel {
     }
     
     private boolean stringABot(String s) {
-    	if(s == "jugador") {
+    	if(s == "Jugador") {
     		return false;
     	}
-    	else if(s == "bot") {
+    	else if(s.startsWith("Bot")) {
     		return true;
     	}
     	else {
     		return false;
     	}
+    }
+    
+    private BotLevel determinarLevelBot(String s) {
+    	BotLevel res = null;
+    	if(s == "Bot EASY") {
+    		res = BotLevel.EASY;
+    	}
+    	else if(s == "Bot MEDIUM") {
+    		res = BotLevel.MEDIUM;
+    	}
+    	else if (s == "Bot HARD"){
+    		res = BotLevel.HARD;
+    	}
+    	return res;
     }
     
     private void showDialog(String text, String title) {

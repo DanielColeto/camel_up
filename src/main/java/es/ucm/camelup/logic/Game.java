@@ -85,7 +85,16 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 
     public Map<Integer, CamelStack> getCamels() {
         return camelManager.getCamels();
-    }
+    }  
+    
+    public int getNumUnmovedCamels() {
+		return camelManager.getNumUnmovedCamels();
+	}
+    /*
+    public List<Camel> getOrderedCamelList() {
+		return camelManager.getOrderedCamelList();
+	}
+	*/
 
     public Pair<String, Integer> rollDice() {
         // Logica de tirar dado
@@ -249,8 +258,8 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 				e.printStackTrace();
 			}
     		
-    		Random random = new Random();
-    		int accionAleatoria = random.nextInt(4);
+    		
+    		int accionAleatoria = this.playerManager.accionBot(this);
     		
     		if(accionAleatoria == 0) {
     			this.gameView.botRollDice();
@@ -270,4 +279,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     public boolean isGameEnded() {
     	return this.gameEnded;
     }
+    
+
+    
 }

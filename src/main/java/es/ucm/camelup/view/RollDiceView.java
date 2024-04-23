@@ -171,7 +171,7 @@ public class RollDiceView extends JDialog{
         
         
         
-        Timer swingTimer = new Timer(2000, new ActionListener() {
+        Timer swingTimer = new Timer(10, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 

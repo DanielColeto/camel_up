@@ -65,6 +65,12 @@ public class CamelManager implements Snapshotable<CamelsSnapshot> {
 	public Map<Integer, CamelStack> getCamels() {
 		return camelsContainer.getCamels();
 	}
+	/*
+	//NEW
+	public List<Camel> getOrderedCamelList() {
+		return camelsContainer.getOrderedCamelList();
+	}
+	*/
 
 	/**
 	 * @param position la posición del tablero a revisar
@@ -157,5 +163,9 @@ public class CamelManager implements Snapshotable<CamelsSnapshot> {
 		camelsContainer.setFromSnapshot(snapshot);
 	}
     
+	public int getNumUnmovedCamels() {
+		return this.camelsContainer.getNumUnmovedCamels();
+	}
+	
 }
 
