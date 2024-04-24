@@ -2,8 +2,12 @@ package multiplayer;
 
 import javax.swing.*;
 import java.awt.*;
-import java.net.DatagramSocket;
-import java.net.InetAddress;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.net.*;
 
 
 
@@ -35,7 +39,7 @@ class MarcoCliente extends JFrame{
 	
 }
 
-class LaminaMarcoCliente extends JPanel{
+class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 	
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
 	private JButton enviarBtn;
@@ -47,36 +51,87 @@ class LaminaMarcoCliente extends JPanel{
 		add(texto);
 		
 		chat = new JTextArea(12,19);
-		chat.setEditable(false);
+		//chat.setEditable(false);
 		add(new JScrollPane(chat), BorderLayout.CENTER);
 		
-		JLabel textoMsg=new JLabel("TU: ");
+		JLabel textoMsg=new JLabel("TU:  ");
 		
 		add(textoMsg);
 		
-		msgJugador = new JTextField(20);
-		chat.setEditable(true);
+		msgJugador = new JTextField("comenta aquí", 20);
+		//msgJugador.setEditable(true);
 	
 		add(msgJugador);		
 	
 		enviarBtn=new JButton("Enviar");
 		
-		PaqueteDatos data = new PaqueteDatos();
+		
 		
 		/*try(final DatagramSocket socket = new DatagramSocket()){
 			  socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
 			  ip = socket.getLocalAddress().getHostAddress();
 			}*/
 		
-		data.setIp("192.168.252.1");
-		data.setMsg(msgJugador.getText());
-		data.setNick("juan");
 		
-		EnviaTexto event = new EnviaTexto(data);
 		
-		enviarBtn.addActionListener(event);
+		//EnviaTexto event = new EnviaTexto(data);
+		
+		enviarBtn.addActionListener(this);
 		
 		add(enviarBtn);	
+		
+		Thread hilo = new Thread(this);
+		
+		hilo.start();
+		
+	}
+	
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		try {
+			PaqueteDatos data = new PaqueteDatos();
+			data.setIp("192.168.252.1");
+			data.setMsg(msgJugador.getText());
+			data.setNick("juan");
+			Socket s = new Socket(data.getIp(), 9999);
+			
+			ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
+			datos_a_enviar.writeObject(data);
+
+			s.close();
+			
+		} catch (UnknownHostException e1) {
+			
+			e1.printStackTrace();
+		} catch (IOException e1) {
+			
+			System.out.println(e1.getMessage());
+		}
+	}
+
+	@Override
+	public void run() {
+		try {
+			ServerSocket client_server = new ServerSocket(9090);
+			PaqueteDatos datos_recibidos;
+			
+			while(true) {
+				Socket receptor = client_server.accept();
+				
+				ObjectInputStream entrada_datos = new ObjectInputStream(receptor.getInputStream());
+				
+				datos_recibidos = (PaqueteDatos) entrada_datos.readObject();
+
+				
+				chat.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+
+				receptor.close();
+			}
+		} catch (IOException | ClassNotFoundException e) {
+			
+			e.printStackTrace();
+		}
+		
 		
 	}
 	

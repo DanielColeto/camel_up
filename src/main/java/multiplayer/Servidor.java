@@ -4,8 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.*;
-import java.io.DataInputStream;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 
 
 public class Servidor  {
@@ -21,6 +21,8 @@ public class Servidor  {
 }
 
 class MarcoServidor extends JFrame implements Runnable{
+	
+	private	JTextArea areatexto;
 	
 	public MarcoServidor(){
 		
@@ -43,8 +45,7 @@ class MarcoServidor extends JFrame implements Runnable{
 		hilo.start();
 		
 		}
-	
-	private	JTextArea areatexto;
+
 
 	@Override
 	public void run() {
@@ -57,9 +58,9 @@ class MarcoServidor extends JFrame implements Runnable{
 			PaqueteDatos datos_recibidos;
 			
 			while(true) {
-				Socket miSocket = server.accept();
+				Socket receptor = server.accept();
 				
-				ObjectInputStream entrada_datos = new ObjectInputStream(miSocket.getInputStream());
+				ObjectInputStream entrada_datos = new ObjectInputStream(receptor.getInputStream());
 				
 				datos_recibidos = (PaqueteDatos) entrada_datos.readObject();
 				
@@ -69,15 +70,14 @@ class MarcoServidor extends JFrame implements Runnable{
 				
 				msgAux = datos_recibidos.getMsg();			
 				
-				/*DataInputStream flujo_entrada = new DataInputStream(miSocket.getInputStream());
+				areatexto.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
 				
-				String mensaje = flujo_entrada.readUTF();*/
+				Socket data_to_players = new Socket(ipAux, 9090);
+				ObjectOutputStream datos_a_enviar_jugadores = new ObjectOutputStream(data_to_players.getOutputStream());
+				datos_a_enviar_jugadores.writeObject(datos_recibidos);
 				
-				areatexto.append("\n" + ipAux + " " + nickAux + ": " + msgAux );
-				
-				//Socket msg_todos_jugadores = new Socket(ipAux, 9090);
-				
-				miSocket.close();
+				data_to_players.close();
+				receptor.close();
 			}
 		} catch (IOException | ClassNotFoundException e) {
 			
