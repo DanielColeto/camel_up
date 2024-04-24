@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.*;
-
+import javax.swing.InputMap;
 
 
 public class Cliente {
@@ -51,7 +51,7 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 		add(texto);
 		
 		chat = new JTextArea(12,19);
-		//chat.setEditable(false);
+		chat.setEditable(false);
 		add(new JScrollPane(chat), BorderLayout.CENTER);
 		
 		JLabel textoMsg=new JLabel("TU:  ");
@@ -59,22 +59,10 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 		add(textoMsg);
 		
 		msgJugador = new JTextField("comenta aquí", 20);
-		//msgJugador.setEditable(true);
-	
+
 		add(msgJugador);		
 	
 		enviarBtn=new JButton("Enviar");
-		
-		
-		
-		/*try(final DatagramSocket socket = new DatagramSocket()){
-			  socket.connect(InetAddress.getByName("8.8.8.8"), 10002);
-			  ip = socket.getLocalAddress().getHostAddress();
-			}*/
-		
-		
-		
-		//EnviaTexto event = new EnviaTexto(data);
 		
 		enviarBtn.addActionListener(this);
 		
@@ -121,9 +109,13 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 				ObjectInputStream entrada_datos = new ObjectInputStream(receptor.getInputStream());
 				
 				datos_recibidos = (PaqueteDatos) entrada_datos.readObject();
-
 				
-				chat.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+				if(chat.getText().equals("")) {
+					chat.append(datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+				}
+				else {
+					chat.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+				}
 
 				receptor.close();
 			}
@@ -134,12 +126,5 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 		
 		
 	}
-	
-	
-	
-		
-		
-		
-	
 	
 }

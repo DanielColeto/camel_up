@@ -1,11 +1,13 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.properties.GameProperties;
+import multiplayer.Cliente;
 
 import javax.swing.*;
 import java.awt.*;
@@ -219,7 +221,6 @@ public class ActionsView extends JPanel {
     	btn.setFocusPainted(false); 
     	btn.setOpaque(false);
     }
-    
     
     public void changeToEndView(Camel winner, Camel loser) {
     	this.remove(acciones);

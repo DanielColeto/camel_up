@@ -12,7 +12,6 @@ public class Servidor  {
 
 	public static void main(String[] args) {
 	
-		
 		MarcoServidor mimarco=new MarcoServidor();
 		
 		mimarco.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -22,7 +21,7 @@ public class Servidor  {
 
 class MarcoServidor extends JFrame implements Runnable{
 	
-	private	JTextArea areatexto;
+	private	JTextArea acciones_partida;
 	
 	public MarcoServidor(){
 		
@@ -32,9 +31,9 @@ class MarcoServidor extends JFrame implements Runnable{
 		
 		milamina.setLayout(new BorderLayout());
 		
-		areatexto=new JTextArea();
+		acciones_partida=new JTextArea();
 		
-		milamina.add(areatexto,BorderLayout.CENTER);
+		milamina.add(acciones_partida,BorderLayout.CENTER);
 		
 		add(milamina);
 		
@@ -45,7 +44,6 @@ class MarcoServidor extends JFrame implements Runnable{
 		hilo.start();
 		
 		}
-
 
 	@Override
 	public void run() {
@@ -62,17 +60,16 @@ class MarcoServidor extends JFrame implements Runnable{
 				
 				ObjectInputStream entrada_datos = new ObjectInputStream(receptor.getInputStream());
 				
-				datos_recibidos = (PaqueteDatos) entrada_datos.readObject();
+				datos_recibidos = (PaqueteDatos) entrada_datos.readObject();	
 				
-				nickAux = datos_recibidos.getNick();
-				
-				ipAux = datos_recibidos.getIp();
-				
-				msgAux = datos_recibidos.getMsg();			
-				
-				areatexto.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
-				
-				Socket data_to_players = new Socket(ipAux, 9090);
+				if(acciones_partida.getText().equals("")) {
+					acciones_partida.append(datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+				}
+				else {
+					acciones_partida.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+				}
+								
+				Socket data_to_players = new Socket(datos_recibidos.getIp(), 9090);
 				ObjectOutputStream datos_a_enviar_jugadores = new ObjectOutputStream(data_to_players.getOutputStream());
 				datos_a_enviar_jugadores.writeObject(datos_recibidos);
 				
