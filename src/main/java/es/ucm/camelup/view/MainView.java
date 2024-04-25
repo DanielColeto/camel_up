@@ -6,6 +6,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
+import javax.sound.sampled.*;
+import java.io.*;
 
 import static es.ucm.camelup.properties.GameProperties.GAME_ALIAS;
 
@@ -20,6 +22,7 @@ public class MainView extends JFrame {
 
     public void initFrame() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        addMusic();
         setView(new WelcomeView(this), false);
 
         // Mostramos la vista
@@ -68,5 +71,17 @@ public class MainView extends JFrame {
         // Mueve la ventana al centro de la pantalla
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
         this.setLocation(dim.width/2-this.getWidth()/2, dim.height/2-this.getHeight()/2);
+    }
+    
+    private void addMusic() {
+    	  try {
+              File audioFile = new File("src/main/resources/audioJuego/musica.wav");
+              AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
+              Clip clip = AudioSystem.getClip();
+              clip.open(audioStream);
+              clip.loop(Clip.LOOP_CONTINUOUSLY); 
+          } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
+              e.printStackTrace();
+          }
     }
 }
