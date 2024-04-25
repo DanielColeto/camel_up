@@ -1,64 +1,47 @@
 package multiplayer;
 
-import javax.swing.*;
-import java.awt.*;
+import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.Player;
+
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.net.*;
-import javax.swing.InputMap;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.UnknownHostException;
 
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 
-public class Cliente {
-
-	public static void main(String[] args) {
-		
-		MarcoCliente mimarco=new MarcoCliente();
-		
-		mimarco.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
-	}
-
-}
-
-
-class MarcoCliente extends JFrame{
-	
-	public MarcoCliente(){
-		
-		setBounds(600,300,280,350);
-				
-		LaminaMarcoCliente milamina=new LaminaMarcoCliente();
-		
-		add(milamina);
-		
-		setVisible(true);
-		}	
-	
-}
-
-class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
+public class ChatPlayerView extends JPanel implements Runnable, ActionListener{
 	
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
 	private JButton enviarBtn;
 	private JTextField msgJugador;
+	private Game game;
 	
-	public LaminaMarcoCliente(){
+	public ChatPlayerView(Game game){
+		
+		this.game = game;
+		init();
+	}
 	
+	private void init() {
 		JLabel texto=new JLabel("CHAT");
 		add(texto);
 		
-		chat = new JTextArea(12,19);
+		chat = new JTextArea(11,16);
 		chat.setEditable(false);
 		add(new JScrollPane(chat), BorderLayout.CENTER);
 		
-		JLabel textoMsg=new JLabel("TU:  ");
-		
-		add(textoMsg);
-		
-		msgJugador = new JTextField("comenta aquí", 20);
+		msgJugador = new JTextField("comenta aqui", 20);
 
 		add(msgJugador);		
 	
@@ -71,7 +54,6 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 		Thread hilo = new Thread(this);
 		
 		hilo.start();
-		
 	}
 	
 	@Override
@@ -80,7 +62,11 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 			PaqueteDatos data = new PaqueteDatos();
 			data.setIp("192.168.252.1");
 			data.setMsg(msgJugador.getText());
-			data.setNick("juan");
+			
+			//Obtenemos el nombre del jugador que tiene el turno
+			Player player = game.getCurrPlayer();
+			data.setNick(player.getAlias());
+			
 			Socket s = new Socket(data.getIp(), 9999);
 			
 			ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
@@ -123,8 +109,5 @@ class LaminaMarcoCliente extends JPanel implements Runnable, ActionListener{
 			
 			e.printStackTrace();
 		}
-		
-		
 	}
-	
 }
