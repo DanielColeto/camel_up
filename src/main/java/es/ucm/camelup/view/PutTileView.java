@@ -1,8 +1,11 @@
 
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.Bot;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.Tile;
+import utils.Pair;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,12 +23,14 @@ public class PutTileView extends JDialog{
 	private JLayeredPane TileView;
 	private JPanel btnPanel;
     private Tile tile;  
-    private boolean esBot;
+    private Game game;
+    private Player player;
     private List<JLabel> listaLosetas = new ArrayList<>();
-    
+    private boolean direccionLosetaBot;
 
-	public PutTileView(Player player){
-		this.esBot = player.isBot();
+	public PutTileView(Game game, Player player){
+		this.game = game;
+    	this.player = player;
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
         String title = "Colocar loseta";
@@ -151,10 +156,7 @@ public class PutTileView extends JDialog{
             @Override
             public void actionPerformed(ActionEvent e) {
                 
-                
-            	Random rand = new Random();
-                int eleccion = rand.nextInt(2);
-                if(eleccion == 0) {
+                if(direccionLosetaBot) {
                 	forward.doClick();
                 }
                 else {
@@ -165,7 +167,7 @@ public class PutTileView extends JDialog{
             }
         });
 
-        if(this.esBot) {
+        if(this.player.isBot()) {
         	swingTimer.start();
         }
         
@@ -173,12 +175,17 @@ public class PutTileView extends JDialog{
     }
     
     private void checkBots() {
-    	if(esBot) {
+    	if(this.player.isBot()) {
     		Timer swingTimer = new Timer(2000, new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-
-                	JLabel label = listaLosetas.get(12);
+                	
+                	JLabel label = null;
+                	Bot jugador = (Bot) player;
+                	
+                	Pair<Integer, Boolean> seleccion = jugador.seleccionarLoseta(game);
+                	direccionLosetaBot = seleccion.u;
+                	label = listaLosetas.get(seleccion.t);
                 	
                 	MouseEvent simulatedEvent = new MouseEvent(
                 			label,

@@ -90,11 +90,11 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     public int getNumUnmovedCamels() {
 		return camelManager.getNumUnmovedCamels();
 	}
-    /*
+    
     public List<Camel> getOrderedCamelList() {
 		return camelManager.getOrderedCamelList();
 	}
-	*/
+	
 
     public Pair<String, Integer> rollDice() {
         // Logica de tirar dado
@@ -244,13 +244,13 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         betManager.setFromSnapshot(snapshot.betsSnapshot);
         tileManager.setFromSnapshot(snapshot.tilesSnapshot);
     }
-    
+    /*
     public boolean currentPlayerIsBot(){
     	return this.playerManager.getCurrPlayer().isBot();
     }
-    
+    */
     public void checkBots() {
-    	if(currentPlayerIsBot()) {
+    	if(this.getCurrPlayer().isBot()) {
     		try {
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {

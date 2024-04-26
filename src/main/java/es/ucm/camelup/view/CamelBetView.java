@@ -1,8 +1,12 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Bet;
+import es.ucm.camelup.logic.gameObjects.Bot;
 import es.ucm.camelup.logic.gameObjects.Camel;
+import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import utils.Pair;
 
 import javax.swing.*;
 import java.awt.*;
@@ -23,11 +27,14 @@ public class CamelBetView extends JDialog implements MouseListener {
 
     private Bet bet;
     private boolean isGameBet; // si la apuesta es por partida
-    private boolean esBot;
+    private Game game;
+    private Player player;
     private List<JPanel> listaPanelesCamellos = new ArrayList<>();
+    private boolean gameBetDirection;
     
-    public CamelBetView(boolean esBot) {
-    	this.esBot = esBot;
+    public CamelBetView(Game game, Player player) {
+    	this.game = game;
+    	this.player = player;
     }
 
     public Bet showView(String title, boolean isGameBet) {
@@ -54,8 +61,22 @@ public class CamelBetView extends JDialog implements MouseListener {
         Timer swingTimer = new Timer(2000, new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-
-            	JPanel panelCamello = listaPanelesCamellos.get(0);
+            	
+            	JPanel panelCamello = null;
+            	Bot jugador = (Bot) player;
+            	
+            	if(isGameBet) {
+            		Pair<Integer, Boolean> seleccion = jugador.seleccionarGameBet(game);
+            		
+            		//eleccion = jugador.seleccionarGameBet(game);
+            		gameBetDirection = seleccion.u;
+            		panelCamello = listaPanelesCamellos.get(seleccion.t);
+            	}
+            	else {
+            		Integer seleccion = jugador.seleccionarRoundBet(game);
+            		panelCamello = listaPanelesCamellos.get(seleccion);
+            	}
+            	 
             	
             	MouseEvent simulatedEvent = new MouseEvent(
             			panelCamello,
@@ -77,7 +98,7 @@ public class CamelBetView extends JDialog implements MouseListener {
             }
         });
         
-        if(this.esBot) {
+        if(this.player.isBot()) {
         	swingTimer.start();
         }
         
@@ -166,9 +187,8 @@ public class CamelBetView extends JDialog implements MouseListener {
             @Override
             public void actionPerformed(ActionEvent e) {
                 
-                Random rand = new Random();
-                int eleccion = rand.nextInt(2);
-                if(eleccion == 0) {
+                
+                if(gameBetDirection) {
                 	win.doClick();
                 }
                 else {
@@ -180,7 +200,7 @@ public class CamelBetView extends JDialog implements MouseListener {
             }
         });
 
-        if(this.esBot) {
+        if(this.player.isBot()) {
         	swingTimer.start();
         }
         

@@ -1,6 +1,8 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.Bot;
+import es.ucm.camelup.logic.gameObjects.Player;
 import utils.Pair;
 
 import javax.swing.*;
@@ -18,12 +20,12 @@ public class RollDiceView extends JDialog{
 	private JLayeredPane rollDiceView; 
 	private Game game;
 	private double temporizador = 2;
-	boolean esBot;
+	private Player player;;
 	private List<JButton> listaBotones = new ArrayList<>();
 	
-	public RollDiceView(Game game, boolean esBot){
+	public RollDiceView(Game game, Player player){
 		this.game = game;
-		this.esBot = esBot;
+		this.player = player;
 		init();
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
@@ -67,7 +69,7 @@ public class RollDiceView extends JDialog{
             }
         });
 
-        if(this.esBot) {
+        if(this.player.isBot()) {
         	swingTimer.start();
         }
 	}
@@ -182,7 +184,7 @@ public class RollDiceView extends JDialog{
             }
         });
 
-        if(this.esBot) {
+        if(this.player.isBot()) {
         	swingTimer.start();
         }
         
@@ -212,7 +214,7 @@ public class RollDiceView extends JDialog{
     }
     */
     private void pulsarOk() {
-    	if(esBot) {
+    	if(player.isBot()) {
     		
     		try {
 				Thread.sleep(1000);
@@ -226,15 +228,7 @@ public class RollDiceView extends JDialog{
     }
     
     private void pulsarTirar() {
-    	if(esBot) {
-    		/*
-    		try {
-				Thread.sleep(3000);
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			*/
+    	if(player.isBot()) {
     		this.listaBotones.get(0).doClick();
     	}
     }

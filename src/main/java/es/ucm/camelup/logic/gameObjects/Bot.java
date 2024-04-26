@@ -3,41 +3,46 @@ package es.ucm.camelup.logic.gameObjects;
 import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Map;
+import utils.Pair;
+import java.util.TreeMap;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.enums.BotLevel;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
+import es.ucm.camelup.logic.gameObjects.structures.CamelStack;
 import es.ucm.camelup.properties.GameProperties;
 
 public class Bot extends Player{
-	
-	BotLevel level;
+	private Random random;
+	private BotLevel level;
 	public Bot(String alias, int order, BotLevel level) {
 		super(alias, order);
 		this.level = level;
+		this.random = new Random();
 	}
 	
 	public Integer selectAccion(Game game){
 		Integer accion = null;
 		if(this.level == BotLevel.EASY) {
-			Random random = new Random();
     		accion = random.nextInt(4);
 		}
 		else if(this.level == BotLevel.MEDIUM) {
-			accion = eleccionMedium(game);
+			accion = eleccionAccionMedium(game);
 		}
 		else if(this.level == BotLevel.HARD) {
-			accion = eleccionHard(game);
+			accion = eleccionAccionHard(game);
 		}
 		return accion;
 	}
 
 	
-	private Integer eleccionMedium(Game game) {
+	private Integer eleccionAccionMedium(Game game) {
 		int numUnmovedCamels = game.getNumUnmovedCamels();
 		//Integer turno = game.getTurno();
 		//Integer num_jugadores = game.getPlayers().size();
-		if(numUnmovedCamels <= 1) {
+		if(numUnmovedCamels <= 2) {
 			return 1; //APOSTAR RONDA
 		}
 		else {
@@ -45,15 +50,146 @@ public class Bot extends Player{
 		}
 	}
 	
-	private Integer eleccionHard(Game game) {
+	private Integer eleccionAccionHard(Game game) {
 		int numUnmovedCamels = game.getNumUnmovedCamels();
 		//Integer turno = game.getTurno();
 		//Integer num_jugadores = game.getPlayers().size();
-		if(numUnmovedCamels <= 1) {
+		if(numUnmovedCamels <= 2) {
 			return 1; //APOSTAR RONDA
 		}
 		else {
 			return 0; //TIRAR
 		}
+	}
+	
+	
+	private Integer camelColorAPos(CamelColor color) {
+		List<CamelColor> default_camels_as_list = Arrays.asList(GameProperties.DEFAULT_CAMELS);
+		return default_camels_as_list.indexOf(color);
+	}
+	
+	//Dado un nivel de bot, toma una decisión si apuesta por ronda
+	public Integer seleccionarRoundBet(Game game) {
+		Integer pos_camello = null;
+		if(this.level == BotLevel.EASY) {
+			
+			pos_camello = random.nextInt(5);
+		}
+		else if(this.level == BotLevel.MEDIUM) {
+			//SELECCIONA ALEATORIAMENTE COMO CAMELLO GANADOR AL PRIMERO O SEGUNDO EN ESE MOMENTO
+			//APOSTAR AL PRIMERO TIENE MAS PROBABILIDAD
+			//LA LÓGICA SE PUEDE MODIFICAR
+			List<Camel> lista_camellos = game.getOrderedCamelList();
+			Integer camello_elegido;
+			
+			double probabilidadDeCero = 0.75;
+			double aleatorio = random.nextDouble();
+			if(aleatorio < probabilidadDeCero) {
+				camello_elegido = 0;
+			}
+			else {
+				camello_elegido = 1;
+			}
+			
+			CamelColor colorCamello;
+			if(camello_elegido == 0) {
+				colorCamello = lista_camellos.get(lista_camellos.size() - 1).color;
+			}
+			else {
+				colorCamello = lista_camellos.get(lista_camellos.size() - 2).color;
+			}
+			pos_camello = camelColorAPos(colorCamello);
+		}
+		else if(this.level == BotLevel.HARD) {
+			/*
+			List<Camel> lista_camellos = game.getOrderedCamelList();
+			CamelColor colorCamello = lista_camellos.get(lista_camellos.size() - 1).color;
+			pos_camello = camelColorAPos(colorCamello);
+			*/
+		
+		}
+		return pos_camello;
+	}
+	
+	//Dado un nivel de bot, toma una decisión si apuesta por partida
+	public Pair<Integer, Boolean> seleccionarGameBet(Game game) {
+		Integer pos_camello = null; //Posición del camello en el botón
+		Pair<Integer, Boolean> resultado = null;
+		List<Camel> lista_camellos = game.getOrderedCamelList();
+		
+		if(this.level == BotLevel.EASY) {
+			
+		}
+		else if(this.level == BotLevel.MEDIUM) {
+			Integer seleccionApuesta = random.nextInt(2);
+			if(seleccionApuesta == 0) {
+				CamelColor colorCamello = lista_camellos.get(lista_camellos.size() - 1).color;
+				pos_camello = camelColorAPos(colorCamello);
+				resultado = new Pair<Integer,Boolean>(pos_camello, true);
+			}
+			else {
+				CamelColor colorCamello = lista_camellos.get(0).color;
+				pos_camello = camelColorAPos(colorCamello);
+				resultado = new Pair<Integer,Boolean>(pos_camello, false);
+			}
+			//Apuesta por la victoria del primer camello.
+		}
+		else if(this.level == BotLevel.HARD) {
+			/*
+			//Apuesta por la derrota del último camello.
+			CamelColor colorCamello = lista_camellos.get(0).color;
+			pos_camello = camelColorAPos(colorCamello);
+			
+			resultado = new Pair<Integer,Boolean>(pos_camello, false);
+			*/
+		}
+		return resultado;
+	}
+	
+	//Dado un nivel de bot, toma una decisión si pone una loseta
+	public Pair<Integer, Boolean> seleccionarLoseta(Game game) {
+		Pair<Integer,Boolean> sol = null;
+		Integer accion = null;
+		List<Camel> lista_camellos = game.getOrderedCamelList();
+		if(this.level == BotLevel.EASY) {
+			
+		}
+		else if(this.level == BotLevel.MEDIUM) {
+			Integer pos_first_camel = lista_camellos.get(lista_camellos.size() - 1).getPosition();
+			Integer pos_loseta = null;
+			if(pos_first_camel < 15) {
+				if(pos_first_camel + 2 <= 15) {
+					pos_loseta = pos_first_camel + 2;
+				}
+				else {
+					pos_loseta = pos_first_camel + 1;
+				}
+			}
+			else {
+				boolean ok = false;
+				int i = 1;
+				int j = 0;
+				while(!ok && i <= 5) {
+					if((lista_camellos.get(lista_camellos.size() - i).getPosition() - 
+							lista_camellos.get(lista_camellos.size() - 1 - i).getPosition()) > 0) {
+						pos_loseta = lista_camellos.get(lista_camellos.size() - 1).getPosition() - 1;
+						ok = true;
+					}
+					else {
+						i++;
+					}
+				}
+				if(!ok) {
+					pos_loseta = lista_camellos.get(0).getPosition() - 1;
+				}
+				
+				
+			}
+			sol = new Pair<Integer,Boolean>(pos_loseta, false);
+		}
+		else if(this.level == BotLevel.HARD) {
+			
+		}
+		return sol;
 	}
 }

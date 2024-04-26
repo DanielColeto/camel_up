@@ -87,7 +87,7 @@ public class ActionsView extends JPanel {
 				
 				
 				
-				RollDiceView rollDiceView = new RollDiceView(game,game.currentPlayerIsBot());
+				RollDiceView rollDiceView = new RollDiceView(game,game.getCurrPlayer());
 				//listaCompTirarDado.add(rollDiceView.botonesVista());
 				gameView.repaintViews();
 				
@@ -182,7 +182,7 @@ public class ActionsView extends JPanel {
     }
 
     private Bet seleccionCamelloApuesta(String texto, boolean isGameBet) {
-		CamelBetView d = new CamelBetView(game.currentPlayerIsBot());
+		CamelBetView d = new CamelBetView(game, game.getCurrPlayer());
 		Bet bet = d.showView(texto, isGameBet);
 		if (bet.camelColor == null || (isGameBet && bet.forWin == null)) {
 			bet = null;
@@ -192,7 +192,7 @@ public class ActionsView extends JPanel {
 	}
 
 	private Tile seleccionLoseta() {
-		PutTileView tileView = new PutTileView(game.getCurrPlayer());
+		PutTileView tileView = new PutTileView(game, game.getCurrPlayer());
 		Tile tile = tileView.showView();
 		if (tile.position == null || tile.ahead == null) {
 			tile = null;
