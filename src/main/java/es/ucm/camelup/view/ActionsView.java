@@ -1,11 +1,13 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.properties.GameProperties;
+import multiplayer.Chat;
 
 import javax.swing.*;
 import java.awt.*;
@@ -47,6 +49,7 @@ public class ActionsView extends JPanel {
 		this.add(new JPanel(), BorderLayout.CENTER);
 		initPlayerView();
 		anadirBotones();
+		anadirChat();
     }
 
 	private void initPlayerView() {
@@ -56,6 +59,10 @@ public class ActionsView extends JPanel {
 		
 	}
 
+	private void anadirChat() {
+		Chat chat = new Chat(game);
+		this.add(chat, BorderLayout.CENTER);
+	}
 	public void repaintPlayer() {
 		
 		//playerView.pintarTurnoActual(game.getCurrPlayer());
@@ -219,7 +226,6 @@ public class ActionsView extends JPanel {
     	btn.setFocusPainted(false); 
     	btn.setOpaque(false);
     }
-    
     
     public void changeToEndView(Camel winner, Camel loser) {
     	this.remove(acciones);
