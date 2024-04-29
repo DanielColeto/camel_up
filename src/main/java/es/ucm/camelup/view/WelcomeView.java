@@ -65,7 +65,7 @@ public class WelcomeView extends JPanel {
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                panelSelectNumeroDeJugadores();
+            	showOnlineOrLocalView();
             }
 
             @Override
@@ -131,6 +131,16 @@ public class WelcomeView extends JPanel {
         return lbl;
     }
 
+    private void showOnlineOrLocalView() {
+        this.removeAll();
+        this.setBorder(new EmptyBorder(20, 40, 5, 50));
+        this.add(new OnlineOrLocalView(this.mainView));
+
+
+        this.revalidate();
+        this.repaint();
+    }
+    
     private void showLoadView() {
         this.removeAll();
         this.setBorder(new EmptyBorder(20, 40, 5, 50));
@@ -192,163 +202,6 @@ public class WelcomeView extends JPanel {
         });
 
         return lbl;
-    }
-    
-    private void panelSelectNumeroDeJugadores() {
-    	this.removeAll();
-    	this.setBorder(new EmptyBorder(10, 20, 20, 20));
-    	JPanel selectPlayers = new JPanel(new GridLayout(2,2,10,10));
-    	for(Integer i = 2; i <=5; i++) {
-    		JButton boton = new JButton(i + " JUGADORES");
-    		boton.setForeground(Color.BLUE);
-    		selectPlayers.add(boton);
-    		Integer num_jugadores = i;
-    		boton.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					//mainView.initGame(num_jugadores);
-					panelSelectTipoDeJugadores(num_jugadores);
-				}
-    		});
-    	}
-    	this.add(selectPlayers,BorderLayout.CENTER);
-    	JLabel num_jugLabel = new JLabel("ELECCIÓN NÚMERO DE JUGADORES");
-    	num_jugLabel.setForeground(Color.MAGENTA);
-        num_jugLabel.setBorder(new EmptyBorder(0, 0, 20, 0));
-        num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
-    	this.add(num_jugLabel, BorderLayout.NORTH);
-    	// boton para volver atras
-
-        JButton cancel = new JButton("VOLVER");
-        JPanel bar = new JPanel(new BorderLayout());
-        bar.add(cancel, BorderLayout.WEST);
-        cancel.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                returnToBaseView();
-            }
-        });
-        this.add(bar, BorderLayout.SOUTH);
-
-    	this.revalidate();
-    	this.repaint();
-    }
-    
-    private void panelSelectTipoDeJugadores(Integer num_jugadores) {
-    	this.removeAll();
-    	//this.setBorder(new EmptyBorder(20, 40, 50, 50));
-    	JPanel panelSeleccion = new JPanel(new GridLayout(3,1));
-    	panelSeleccion.setSize(new Dimension(50,50));
-    	this.add(panelSeleccion,BorderLayout.CENTER);
-    	
-    	
-    	
-    	JTextField[] textFields = new JTextField[num_jugadores];
-        JComboBox<String>[] comboBoxes = new JComboBox[num_jugadores];
-
-        JPanel avatars= new JPanel(new GridLayout(1,num_jugadores));
-        for (Integer i = 0; i < num_jugadores; i++) {
-            String imagePath = "/imagenes/jugadores/Jugador " + String.valueOf(i + 1)  + ".png";
-            ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
-            Image image = icono.getImage(); // transform it
-            Image newimg = image.getScaledInstance(90, 90,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
-            icono = new ImageIcon(newimg);  // transform it back
-
-            avatars.add(new JLabel(icono));
-        }
-
-        panelSeleccion.add(avatars);
-    	
-    	JPanel selectName= new JPanel(new GridLayout(1,num_jugadores));
-    	for (Integer i = 0; i < num_jugadores; i++) {
-    		
-    		textFields[i] = new JTextField("Jugador " + (i + 1));
-    		selectName.add(textFields[i]);
-            
-    		/*
-    		JTextField campoNombre = new JTextField("Jugador " + (i + 1));
-    		selectName.add(campoNombre);
-    		*/
-    	}
-    	
-    	panelSeleccion.add(selectName);
-    	
-    	JPanel selectBot= new JPanel(new GridLayout(1,num_jugadores));
-    	String[] opciones = {"jugador", "bot"};
-        
-    	
-    	
-    	for (Integer i = 0; i < num_jugadores; i++) {
-    		/*
-    		JComboBox<String> comboBox = new JComboBox<>(opciones);
-    		selectBot.add(comboBox);
-    		*/
-    		comboBoxes[i] = new JComboBox<>(new String[]{"Jugador", "Bot EASY", "Bot MEDIUM", "Bot HARD"});
-    		selectBot.add(comboBoxes[i]);
-    	}
-    	panelSeleccion.add(selectBot);
-    	
-    	JPanel panelBotonOk = new JPanel();
-    	JButton botonOk = new JButton("OK");
-    	
-    	botonOk.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				//mainView.initGame(num_jugadores);
-				//panelSelectTipoDeJugadores(num_jugadores);
-				
-		        List<Player> jugadores = new ArrayList<>();
-
-				
-				for (int i = 0; i < num_jugadores; i++) {
-                    String texto = textFields[i].getText();
-                    String seleccion = (String) comboBoxes[i].getSelectedItem();
-                    
-                    boolean esBot = stringABot(seleccion);
-                    Player jugador_i;
-                    if(esBot) {
-                    	
-                    	jugador_i = new Bot(texto, i + 1, determinarLevelBot(seleccion));
-                    }
-                    else {
-                    	jugador_i = new Player(texto, i + 1);
-                    }
-                    // Puedes realizar alguna acción con las respuestas aquí
-                    jugadores.add(jugador_i);
-                }
-				
-				mainView.initGame(jugadores);
-			}
-		});
-    	
-    	panelBotonOk.add(botonOk);
-    	this.add(panelBotonOk, BorderLayout.SOUTH);
-    	this.revalidate();
-    	this.repaint();
-    }
-    
-    private boolean stringABot(String s) {
-    	if(s == "Jugador") {
-    		return false;
-    	}
-    	else if(s.startsWith("Bot")) {
-    		return true;
-    	}
-    	else {
-    		return false;
-    	}
-    }
-    
-    private BotLevel determinarLevelBot(String s) {
-    	BotLevel res = null;
-    	if(s == "Bot EASY") {
-    		res = BotLevel.EASY;
-    	}
-    	else if(s == "Bot MEDIUM") {
-    		res = BotLevel.MEDIUM;
-    	}
-    	else if (s == "Bot HARD"){
-    		res = BotLevel.HARD;
-    	}
-    	return res;
     }
     
     private void showDialog(String text, String title) {

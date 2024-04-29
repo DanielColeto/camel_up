@@ -1,12 +1,14 @@
 package multiplayer;
 
+
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.*;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
+import java.util.HashSet;
+import java.util.HashMap;
 
 public class Servidor  {
 
@@ -22,6 +24,7 @@ public class Servidor  {
 class MarcoServidor extends JFrame implements Runnable{
 	
 	private	JTextArea acciones_partida;
+	private HashSet<String> IpSet ;
 	
 	public MarcoServidor(){
 		
@@ -39,6 +42,8 @@ class MarcoServidor extends JFrame implements Runnable{
 		
 		setVisible(true);
 		
+		IpSet = new HashSet<>();
+		
 		Thread hilo = new Thread(this);
 		
 		hilo.start();
@@ -50,8 +55,6 @@ class MarcoServidor extends JFrame implements Runnable{
 		
 		try {
 			ServerSocket server = new ServerSocket(9999);
-			
-			String nickAux, ipAux, msgAux;
 			
 			PaqueteDatos datos_recibidos;
 			
@@ -68,18 +71,25 @@ class MarcoServidor extends JFrame implements Runnable{
 				else {
 					acciones_partida.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
 				}
-								
-				Socket data_to_players = new Socket(datos_recibidos.getIp(), 9090);
-				ObjectOutputStream datos_a_enviar_jugadores = new ObjectOutputStream(data_to_players.getOutputStream());
-				datos_a_enviar_jugadores.writeObject(datos_recibidos);
 				
-				data_to_players.close();
+				IpSet.add(datos_recibidos.getIp());
+					
+				if(!datos_recibidos.getMsg().contains("Conectado")) {
+					for(String ip : IpSet) {
+						Socket data_to_players = new Socket(ip, 9090);
+						ObjectOutputStream datos_a_enviar_jugadores = new ObjectOutputStream(data_to_players.getOutputStream());
+						datos_a_enviar_jugadores.writeObject(datos_recibidos);
+						data_to_players.close();
+					}
+				}
 				receptor.close();
 			}
+			
 		} catch (IOException | ClassNotFoundException e) {
 			
 			e.printStackTrace();
 		}
+		
 	}
 }
 
