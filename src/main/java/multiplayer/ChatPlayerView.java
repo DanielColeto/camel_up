@@ -9,6 +9,7 @@ import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.UnknownHostException;
@@ -60,19 +61,26 @@ public class ChatPlayerView extends JPanel implements Runnable, ActionListener{
 	public void actionPerformed(ActionEvent e) {
 		try {
 			PaqueteDatos data = new PaqueteDatos();
-			data.setIp("192.168.252.1");
-			data.setMsg(msgJugador.getText());
+			try {
+				InetAddress myIp = InetAddress.getLocalHost();
+				String Ip = myIp.getHostAddress();
+				data.setIp(Ip);
+			}
+			catch (Exception e1) {
+				System.out.println(e1.getMessage());
+			}
 			
-			//Obtenemos el nombre del jugador que tiene el turno
+			data.setMsg(msgJugador.getText()); 
+			
 			Player player = game.getCurrPlayer();
 			data.setNick(player.getAlias());
 			
-			Socket s = new Socket(data.getIp(), 9999);
+			Socket s = new Socket("192.168.252.1", 9999); //Ip del servidor al que queremos conectarnos
 			
 			ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
 			datos_a_enviar.writeObject(data);
 
-			s.close();
+			s.close();		
 			
 		} catch (UnknownHostException e1) {
 			

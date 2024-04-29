@@ -32,6 +32,9 @@ public class OnlineOrLocalView extends JPanel{
     }
 
     private void init() {
+    	this.removeAll();
+        this.setBorder(new EmptyBorder(20, 40, 5, 50));
+        
         this.setPreferredSize(new Dimension(500, 250));
 
         JPanel buttonMenu = new JPanel(new GridLayout(2,1));
@@ -39,6 +42,8 @@ public class OnlineOrLocalView extends JPanel{
         buttonMenu.add(onlineOption());
 
         this.add(buttonMenu, BorderLayout.CENTER);
+        this.revalidate();
+        this.repaint();
     }
 
     private JLabel localOption() {

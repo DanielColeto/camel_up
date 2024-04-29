@@ -5,6 +5,7 @@ import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import multiplayer.PaqueteDatos;
 import multiplayer.Servidor;
 
+
 import java.net.InetAddress;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -33,6 +34,8 @@ public class OnlineView extends JPanel {
 	 	private MainView mainView;
 	 	private JLayeredPane view;
 	 	JTextField nick;
+	 	JTextField ipHost;
+	 	
 	    Color optionHoverColor = Color.ORANGE;
 	    Color optionNormalColor = Color.BLACK;
 
@@ -43,8 +46,10 @@ public class OnlineView extends JPanel {
 	    }
 
 	    private void init() {
+	    	this.removeAll();
+	       // this.setBorder(new EmptyBorder(20, 40, 5, 50));
 	    	this.view = new JLayeredPane();
-	    	
+	
 	    	addGameNameTextField();
 	    	addNickTextField();
 	    	addBtns();
@@ -53,7 +58,6 @@ public class OnlineView extends JPanel {
 	        this.repaint();
 	        this.revalidate();
 	        
-
 	    	//startGame();
 		}
 	    
@@ -65,10 +69,10 @@ public class OnlineView extends JPanel {
 	        msgGameNme.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 	        msgGameNme.setHorizontalAlignment(SwingConstants.CENTER);
 	        
-	        JTextField gameName = new JTextField("Escriba el nombre de la partida o la IP", 15);
+	        ipHost = new JTextField("Escriba el nombre de la partida o la IP", 15);
 	        
 	        panel.add(msgGameNme);
-	        panel.add(gameName);
+	        panel.add(ipHost);
 	        
 	        panel.setBounds(20, -10, 300, 80);
 	        
@@ -103,8 +107,9 @@ public class OnlineView extends JPanel {
 	    	//Si el jugador decide crear la partida, crea el servidor donde el resto de jugadores se unir�n
 	    	crear.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					Servidor.main(new String[]{});
-					connectPlayer();
+					Servidor servidorPartida = new Servidor();
+					
+					connectPlayer();	
 				}
 			});
 	    	
@@ -115,6 +120,7 @@ public class OnlineView extends JPanel {
 					startGame();
 				}
 			});
+	    	
 	    	
 	    	this.view.add(crear, JLayeredPane.PALETTE_LAYER);
 	        this.view.add(unirse, JLayeredPane.PALETTE_LAYER);
@@ -136,7 +142,7 @@ public class OnlineView extends JPanel {
 				
 				data.setNick(nick.getText());
 				
-				Socket s = new Socket(data.getIp(), 9999);
+				Socket s = new Socket(ipHost.getText(), 9999);
 				
 				ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
 				datos_a_enviar.writeObject(data);
@@ -151,29 +157,28 @@ public class OnlineView extends JPanel {
 				System.out.println(e1.getMessage());
 			}
 	    }
-	    
 	    private void startGame() {
-	    	 this.setPreferredSize(new Dimension(500, 250));
+	    	this.setPreferredSize(new Dimension(500, 250));
 
-		        JLabel l = new JLabel("h");
-		        this.add(l, BorderLayout.CENTER);
+	        JLabel l = new JLabel("h");
+	        this.add(l, BorderLayout.CENTER);
 
-		        List<Player> jugadores = new ArrayList<>();
+	        List<Player> jugadores = new ArrayList<>();
 
-				
-				for (int i = 0; i < 3; i++) {
-	                String texto = "juan";
+			
+			for (int i = 0; i < 4; i++) {
+               String texto = "juan" + String.valueOf(i+1);
 
-	                Player jugador_i;
+               Player jugador_i;
 
-	           
-	                jugador_i = new Player(texto, i + 1);
-	                
-	                // Puedes realizar alguna acción con las respuestas aquí
-	                jugadores.add(jugador_i);
-	            }
-				
-				mainView.initGame(jugadores);
-	    }
+          
+               jugador_i = new Player(texto, i + 1);
+               
+               // Puedes realizar alguna acción con las respuestas aquí
+               jugadores.add(jugador_i);
+           }
+			
+			mainView.initGame(jugadores);
+   }
 	    
 }
