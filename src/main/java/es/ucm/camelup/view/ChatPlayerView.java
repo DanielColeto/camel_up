@@ -1,8 +1,8 @@
-package es.ucm.camelup.multiplayer.client;
+package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.multiplayer.PaqueteDatos;
+import es.ucm.camelup.multiplayer.data.PaqueteDatos;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,13 +17,11 @@ public class ChatPlayerView extends JPanel implements ActionListener{
 	private JButton enviarBtn;
 	private JTextField msgJugador;
 	private Game game;
-	private Cliente cliente;
 
 	public ChatPlayerView(Game game){
 		super(new BorderLayout());
 		this.setBorder(BorderFactory.createEmptyBorder(0,150,0,150));
 		this.game = game;
-		this.cliente = new Cliente(this);
 		init();
 	}
 	
@@ -53,7 +51,7 @@ public class ChatPlayerView extends JPanel implements ActionListener{
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		PaqueteDatos data = new PaqueteDatos();
+
 
         InetAddress myIp = null;
         try {
@@ -62,14 +60,9 @@ public class ChatPlayerView extends JPanel implements ActionListener{
             throw new RuntimeException(ex);
         }
         String Ip = myIp.getHostAddress();
-		data.setIp(Ip);
-
-		data.setMsg(msgJugador.getText());
-
 		Player player = game.getCurrPlayer();
-		data.setNick(player.getAlias());
 
-		cliente.sendPackage(data);
+		PaqueteDatos data = new PaqueteDatos(player.getAlias(), Ip, msgJugador.getText());
 	}
 
 	public void newMsg(PaqueteDatos datos_recibidos) {

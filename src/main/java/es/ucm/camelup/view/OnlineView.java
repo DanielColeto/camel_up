@@ -1,25 +1,30 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.multiplayer.client.Cliente;
+import es.ucm.camelup.multiplayer.data.PaqueteDatos;
+import es.ucm.camelup.multiplayer.events.NewClientConnectedEvent;
+import es.ucm.camelup.multiplayer.events.StartGameEvent;
 import es.ucm.camelup.multiplayer.server.Servidor;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 
 public class OnlineView extends JPanel {
-	 	private MainView mainView;
-	 	private JPanel view;
-	 	JTextField nick;
-	 	JTextField ipHost;
-	 	
-	    Color optionHoverColor = Color.ORANGE;
-	    Color optionNormalColor = Color.BLACK;
+		private MainView mainView;
+		private JPanel view;
+		JTextField nick;
+		JTextField ipHost;
+		Cliente cliente;
+		Servidor servidor;
 
 	    public OnlineView(MainView mainView) {
 	        super(new BorderLayout());
@@ -90,14 +95,13 @@ public class OnlineView extends JPanel {
 	    	crear.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					setupServer();
-					startGame();
 				}
 			});
 	    	
 	    	
 	    	unirse.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					startGame();
+					joinGame();
 				}
 			});
 
@@ -106,42 +110,23 @@ public class OnlineView extends JPanel {
 			bottomBar.add(unirse, BorderLayout.EAST);
 			this.view.add(bottomBar);
 	    }
-	    
-	   /* private void connectPlayer() {
-	    	try {
-				PaqueteDatos data = new PaqueteDatos();
-				try {
-					InetAddress myIp = InetAddress.getLocalHost();
-					String Ip = myIp.getHostAddress();
-					data.setIp(Ip);
-				}
-				catch (Exception e) {
-					System.out.println(e.getMessage());
-				}
-				data.setMsg("Conectado");
-				
-				data.setNick(nick.getText());
-				
-				Socket s = new Socket(ipHost.getText(), 9999);
-				
-				ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
-				datos_a_enviar.writeObject(data);
 
-				s.close();
-				
-			} catch (UnknownHostException e1) {
-				
-				e1.printStackTrace();
-			} catch (IOException e1) {
-				
-				System.out.println(e1.getMessage());
+	   private void connectPlayer() {
+			InetAddress myIp = null;
+			try {
+			myIp = InetAddress.getLocalHost();
+			} catch (UnknownHostException e) {
+			throw new RuntimeException(e);
 			}
-	    }*/
-	    private void startGame() {
-	    	this.setPreferredSize(new Dimension(500, 250));
+			String Ip = myIp.getHostAddress();
 
-	        JLabel l = new JLabel("h");
-	        this.add(l, BorderLayout.CENTER);
+		    PaqueteDatos data = new PaqueteDatos(nick.getText(), myIp.getHostAddress(), "Conectado");
+
+			cliente = new Cliente(ipHost.getText());
+			cliente.sendPackage(new NewClientConnectedEvent());
+	    }
+	    public void startGame() {
+	    	this.setPreferredSize(new Dimension(500, 250));
 
 	        List<Player> jugadores = new ArrayList<>();
 
@@ -162,8 +147,33 @@ public class OnlineView extends JPanel {
    }
 
    private void setupServer() {
-		// nuevo hilo para ejecutar el servidor
-	   new Thread(new Servidor()).start();
+	    LobbyView lobby = new LobbyView(this, false);
+	    // nuevo hilo para ejecutar el servidor
+	    this.servidor = new Servidor();
+		Thread capturaJugadores = new Thread(servidor);
+		capturaJugadores.start();
+		connectPlayer();
+		cliente.subscribe(lobby);
+
+	    this.removeAll();
+		this.add(lobby);
+		this.revalidate();
+		this.repaint();
    }
-	    
+
+	private void joinGame() {
+		LobbyView lobby = new LobbyView(this, true);
+		connectPlayer();
+		cliente.subscribe(lobby);
+		this.removeAll();
+		this.add(lobby);
+		this.revalidate();
+		this.repaint();
+	}
+
+	public void serverStartGame() {
+		if (servidor != null) {
+			servidor.printToAllClients(new StartGameEvent());
+		}
+	}
 }

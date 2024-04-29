@@ -1,7 +1,5 @@
 package es.ucm.camelup.multiplayer.server;
 
-import es.ucm.camelup.multiplayer.PaqueteDatos;
-
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -13,7 +11,7 @@ import java.util.ArrayList;
 public class ServerThread extends Thread {
     private Socket socket;
     private ArrayList<ServerThread> threadList;
-    private ObjectOutputStream output;
+    public ObjectOutputStream output;
 
     public ServerThread(Socket socket, ArrayList<ServerThread> threads) {
         this.socket = socket;
@@ -28,12 +26,7 @@ public class ServerThread extends Thread {
 
             //inifite loop for server
             while(true) {
-                //Reading the input from Client
-                PaqueteDatos datos_recibidos = (PaqueteDatos) entrada_datos.readObject();
-
-                printToAllClients(datos_recibidos);
-                // fixme comentar la linea debajo por privacidad
-                System.out.println("Server received " + datos_recibidos.getMsg());
+                printToAllClients(entrada_datos.readObject());
             }
 
 
@@ -43,7 +36,7 @@ public class ServerThread extends Thread {
     }
 
     // notifica a todos los clientes de la acción
-    private void printToAllClients(PaqueteDatos datos) throws IOException {
+    private void printToAllClients(Object datos) throws IOException {
         for( ServerThread sT: threadList) {
             sT.output.writeObject(datos);
         }

@@ -1,25 +1,28 @@
 package es.ucm.camelup.multiplayer.client;
 
-import es.ucm.camelup.multiplayer.PaqueteDatos;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.multiplayer.data.PaqueteDatos;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Cliente implements Runnable {
-    private ChatPlayerView view;
+    List<EventListener> observadores = new ArrayList<>();
     private ObjectOutputStream outputStream;
     private ObjectInputStream inputStream;
-    public Cliente(ChatPlayerView view) {
-        this.view = view;
-        setSocketConnection();
+    public Cliente(String ip) {
+        setSocketConnection(ip);
     }
 
-    private void setSocketConnection() {
+    private void setSocketConnection(String ip) {
         try {
-            Socket socket = new Socket("127.0.0.1", 9999); //Ip del servidor al que queremos conectarnos
+            Socket socket = new Socket(ip, 9999); //Ip del servidor al que queremos conectarnos
             this.outputStream = new ObjectOutputStream(socket.getOutputStream());
             this.inputStream = new ObjectInputStream(socket.getInputStream());
             new Thread(this).start();
@@ -31,7 +34,7 @@ public class Cliente implements Runnable {
         }
     }
 
-    public void sendPackage(PaqueteDatos data) {
+    public void sendPackage(Object data) {
         try {
             outputStream.writeObject(data);
         } catch (IOException e) {
@@ -44,8 +47,12 @@ public class Cliente implements Runnable {
         // Bucle para escuchar respuestas del servidor(acciones de otros jugadores)
         try {
             while(true) {
-                PaqueteDatos response = (PaqueteDatos) inputStream.readObject();
-                view.newMsg(response);
+                Object response = inputStream.readObject();
+                if (response instanceof PaqueteDatos) {
+
+                } else if (response instanceof Event ev) {
+                    notifyObservers(ev);
+                }
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -57,6 +64,17 @@ public class Cliente implements Runnable {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+    }
+
+    public void subscribe(EventListener el) {
+        if (!observadores.contains(el))
+            observadores.add(el);
+    }
+
+    public void notifyObservers(Event ev) {
+        for (EventListener el: observadores) {
+            el.update(ev);
         }
     }
 }

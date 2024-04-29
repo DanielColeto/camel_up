@@ -1,9 +1,15 @@
-package es.ucm.camelup.multiplayer;
+package es.ucm.camelup.multiplayer.data;
 
 import java.io.Serializable;
 
 public class PaqueteDatos implements Serializable {
 	private String nick, ip, msg;
+
+	public PaqueteDatos(String nick, String ip, String msg) {
+		this.nick = nick;
+		this.ip = ip;
+		this.msg = msg;
+	}
 
 	public String getNick() {
 		return nick;

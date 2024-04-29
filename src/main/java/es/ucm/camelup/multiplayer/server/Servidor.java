@@ -23,5 +23,16 @@ public class Servidor implements Runnable {
 		}
 
 	}
+
+	public void printToAllClients(Object datos) {
+		try {
+			for( ServerThread sT: clients) {
+					sT.output.writeObject(datos);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+	}
 }
 
