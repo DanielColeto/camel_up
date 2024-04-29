@@ -1,18 +1,9 @@
-package multiplayer;
+package es.ucm.camelup.multiplayer.server;
 
-
-import javax.swing.*;
 
 import es.ucm.camelup.view.MainView;
 
-import java.awt.*;
-import java.io.IOException;
-import java.net.*;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.HashMap;
+import javax.swing.*;
 
 public class Servidor  {
 

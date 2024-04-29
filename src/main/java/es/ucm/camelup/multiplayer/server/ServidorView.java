@@ -1,24 +1,15 @@
-package multiplayer;
+package es.ucm.camelup.multiplayer.server;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
+import es.ucm.camelup.multiplayer.PaqueteDatos;
+
+import javax.swing.*;
+import java.awt.*;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Set;
-
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextArea;
-
-import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.view.MainView;
 
 public class ServidorView extends JFrame implements Runnable{
 	

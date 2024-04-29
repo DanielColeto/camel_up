@@ -1,9 +1,11 @@
-package multiplayer;
+package es.ucm.camelup.multiplayer.client;
 
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.multiplayer.PaqueteDatos;
 
-import java.awt.BorderLayout;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
@@ -14,13 +16,6 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.UnknownHostException;
 
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-
 public class ChatPlayerView extends JPanel implements Runnable, ActionListener{
 	
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
@@ -29,29 +24,34 @@ public class ChatPlayerView extends JPanel implements Runnable, ActionListener{
 	private Game game;
 	
 	public ChatPlayerView(Game game){
-		
+		super(new BorderLayout());
+		this.setBorder(BorderFactory.createEmptyBorder(0,150,0,150));
 		this.game = game;
 		init();
 	}
 	
 	private void init() {
 		JLabel texto=new JLabel("CHAT");
-		add(texto);
+		texto.setHorizontalAlignment(SwingConstants.CENTER);
+		add(texto, BorderLayout.NORTH);
 		
-		chat = new JTextArea(11,16);
+		chat = new JTextArea(8,16);
 		chat.setEditable(false);
 		add(new JScrollPane(chat), BorderLayout.CENTER);
-		
-		msgJugador = new JTextField("comenta aqui", 20);
 
-		add(msgJugador);		
+
+
+		JPanel bottom = new JPanel(new BorderLayout());
+		msgJugador = new JTextField("comenta aqui");
+
+		bottom.add(msgJugador, BorderLayout.CENTER);
 	
 		enviarBtn=new JButton("Enviar");
-		
+
 		enviarBtn.addActionListener(this);
-		
-		add(enviarBtn);	
-		
+
+		bottom.add(enviarBtn, BorderLayout.EAST);
+		add(bottom, BorderLayout.SOUTH);
 		Thread hilo = new Thread(this);
 		
 		hilo.start();
@@ -75,7 +75,7 @@ public class ChatPlayerView extends JPanel implements Runnable, ActionListener{
 			Player player = game.getCurrPlayer();
 			data.setNick(player.getAlias());
 			
-			Socket s = new Socket("192.168.252.1", 9999); //Ip del servidor al que queremos conectarnos
+			Socket s = new Socket("127.0.0.1", 9999); //Ip del servidor al que queremos conectarnos
 			
 			ObjectOutputStream datos_a_enviar = new ObjectOutputStream(s.getOutputStream());
 			datos_a_enviar.writeObject(data);

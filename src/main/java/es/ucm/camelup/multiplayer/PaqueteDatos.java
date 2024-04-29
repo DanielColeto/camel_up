@@ -1,4 +1,4 @@
-package multiplayer;
+package es.ucm.camelup.multiplayer;
 
 import java.io.Serializable;
 

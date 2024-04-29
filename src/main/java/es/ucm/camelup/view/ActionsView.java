@@ -6,8 +6,8 @@ import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
+import es.ucm.camelup.multiplayer.client.ChatPlayerView;
 import es.ucm.camelup.properties.GameProperties;
-import multiplayer.Chat;
 
 import javax.swing.*;
 import java.awt.*;
@@ -60,8 +60,8 @@ public class ActionsView extends JPanel {
 	}
 
 	private void anadirChat() {
-		Chat chat = new Chat(game);
-		this.add(chat, BorderLayout.CENTER);
+		ChatPlayerView chatView = new ChatPlayerView(game);
+		this.add(chatView, BorderLayout.CENTER);
 	}
 	public void repaintPlayer() {
 		
