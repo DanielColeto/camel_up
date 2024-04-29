@@ -1,6 +1,8 @@
 package es.ucm.camelup.logic.gameObjects;
 
-public class Player {
+import java.io.Serializable;
+
+public class Player implements Serializable {
     /**
      * Clase que representa el jugador
      */

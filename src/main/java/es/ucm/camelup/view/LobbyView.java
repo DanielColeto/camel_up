@@ -2,6 +2,7 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.events.EventListener;
+import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.events.NewClientConnectedEvent;
 import es.ucm.camelup.multiplayer.events.StartGameEvent;
 
@@ -9,6 +10,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.List;
 
 public class LobbyView extends JPanel implements EventListener {
     private JLabel label;
@@ -16,6 +19,10 @@ public class LobbyView extends JPanel implements EventListener {
     private OnlineView onlineView; // para empezar la partida
     int numPlayers = 0;
     boolean guest = false;
+
+    List<String> playerAliases = new ArrayList<>();
+    List<String> playerIps = new ArrayList<>();
+
     public LobbyView(OnlineView onlineView, boolean guest) {
         super(new BorderLayout());
         this.onlineView = onlineView;
@@ -28,12 +35,12 @@ public class LobbyView extends JPanel implements EventListener {
         startBtn = new JButton("Start");
         startBtn.setEnabled(false);
         if (guest) {
-            label.setText("ESPERANDO QUE EL PROPIETARIO EMPIECE LA PARTIDA");
+            label.setText("ESPERANDO QUE EL PROPIETARIO EMPIECE");
             startBtn.hide();
         }
         startBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                onlineView.serverStartGame();
+                onlineView.serverStartGame(getPlayerList());
             }
         });
 
@@ -44,9 +51,11 @@ public class LobbyView extends JPanel implements EventListener {
 
     @Override
     public void update(Event event) {
-        if (event instanceof NewClientConnectedEvent) {
+        if (event instanceof NewClientConnectedEvent ev) {
             if (!guest) {
                 numPlayers++;
+                playerAliases.add(ev.playerAlias);
+                playerIps.add(ev.playerIp);
                 if (numPlayers > 1) {
                     startBtn.setEnabled(true);
                 }
@@ -54,8 +63,19 @@ public class LobbyView extends JPanel implements EventListener {
                 this.revalidate();
                 this.repaint();
             }
-        } else if (event instanceof StartGameEvent) {
-            onlineView.startGame();
+        } else if (event instanceof StartGameEvent ev) {
+            onlineView.startGame(ev.players);
         }
+    }
+
+    private List<Player> getPlayerList() {
+        List<Player> result = new ArrayList<>();
+        int i = 1;
+        for (String alias: playerAliases) {
+            result.add(new Player(alias, i));
+            i++;
+        }
+
+        return result;
     }
 }

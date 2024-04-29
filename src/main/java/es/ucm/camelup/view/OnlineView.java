@@ -2,7 +2,6 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.client.Cliente;
-import es.ucm.camelup.multiplayer.data.PaqueteDatos;
 import es.ucm.camelup.multiplayer.events.NewClientConnectedEvent;
 import es.ucm.camelup.multiplayer.events.StartGameEvent;
 import es.ucm.camelup.multiplayer.server.Servidor;
@@ -13,7 +12,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
-import java.util.ArrayList;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
@@ -120,31 +118,12 @@ public class OnlineView extends JPanel {
 			}
 			String Ip = myIp.getHostAddress();
 
-		    PaqueteDatos data = new PaqueteDatos(nick.getText(), myIp.getHostAddress(), "Conectado");
-
 			cliente = new Cliente(ipHost.getText());
-			cliente.sendPackage(new NewClientConnectedEvent());
+			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
-	    public void startGame() {
-	    	this.setPreferredSize(new Dimension(500, 250));
-
-	        List<Player> jugadores = new ArrayList<>();
-
-			
-			for (int i = 0; i < 4; i++) {
-               String texto = "juan" + String.valueOf(i+1);
-
-               Player jugador_i;
-
-          
-               jugador_i = new Player(texto, i + 1);
-               
-               // Puedes realizar alguna acción con las respuestas aquí
-               jugadores.add(jugador_i);
-           }
-			
+		public void startGame(List<Player> jugadores) {
 			mainView.initGame(jugadores);
-   }
+		}
 
    private void setupServer() {
 	    LobbyView lobby = new LobbyView(this, false);
@@ -171,9 +150,9 @@ public class OnlineView extends JPanel {
 		this.repaint();
 	}
 
-	public void serverStartGame() {
+	public void serverStartGame(List<Player> players) {
 		if (servidor != null) {
-			servidor.printToAllClients(new StartGameEvent());
+			servidor.printToAllClients(new StartGameEvent(players));
 		}
 	}
 }
