@@ -1,18 +1,12 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.multiplayer.PaqueteDatos;
 import es.ucm.camelup.multiplayer.server.Servidor;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
-import java.net.InetAddress;
-import java.net.Socket;
-import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -57,7 +51,7 @@ public class OnlineView extends JPanel {
 	        msgGameNme.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 	        msgGameNme.setHorizontalAlignment(SwingConstants.CENTER);
 	        
-	        ipHost = new JTextField("", 15);
+	        ipHost = new JTextField("127.0.0.1", 15);
 	        
 	        panel.add(msgGameNme);
 	        panel.add(ipHost);
@@ -74,7 +68,7 @@ public class OnlineView extends JPanel {
 		        msgNick.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 		        msgNick.setHorizontalAlignment(SwingConstants.CENTER);
 		        
-		        nick = new JTextField("", 15);
+		        nick = new JTextField("player", 15);
 		        
 		        panel.add(msgNick);
 		        panel.add(nick);
@@ -95,16 +89,14 @@ public class OnlineView extends JPanel {
 	    	//Si el jugador decide crear la partida, crea el servidor donde el resto de jugadores se unir�n
 	    	crear.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					Servidor servidorPartida = new Servidor();
-					
-					connectPlayer();	
+					setupServer();
+					startGame();
 				}
 			});
 	    	
 	    	
 	    	unirse.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					connectPlayer();
 					startGame();
 				}
 			});
@@ -115,7 +107,7 @@ public class OnlineView extends JPanel {
 			this.view.add(bottomBar);
 	    }
 	    
-	    private void connectPlayer() {
+	   /* private void connectPlayer() {
 	    	try {
 				PaqueteDatos data = new PaqueteDatos();
 				try {
@@ -144,7 +136,7 @@ public class OnlineView extends JPanel {
 				
 				System.out.println(e1.getMessage());
 			}
-	    }
+	    }*/
 	    private void startGame() {
 	    	this.setPreferredSize(new Dimension(500, 250));
 
@@ -167,6 +159,11 @@ public class OnlineView extends JPanel {
            }
 			
 			mainView.initGame(jugadores);
+   }
+
+   private void setupServer() {
+		// nuevo hilo para ejecutar el servidor
+	   new Thread(new Servidor()).start();
    }
 	    
 }
