@@ -117,8 +117,26 @@ public class ActionsView extends JPanel implements EventListener {
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				rollDiceAnimation();
+
+				//gameView.repaintViews();
+				//devolverBotones();
+				/*
+				Timer swingTimer = new Timer(10, new ActionListener() {
+		            @Override
+		            public void actionPerformed(ActionEvent e) {
+		                
+		                
+		            	gameView.repaintViews();
+		                // Detén el temporizador si no necesitas más ejecuciones repetidas
+		                ((Timer) e.getSource()).stop();
+		            }
+		        });
+				*/
+				
+				
 			}
 		});
+		//
 		return tirarDadoBtn;
 	}
     
@@ -270,7 +288,17 @@ public class ActionsView extends JPanel implements EventListener {
     
     public void botRollDice() {
     	JButton botonRoll = this.listaBotones.get(0);
-    	botonRoll.doClick();
+    	  Timer swingTimer = new Timer(100, new ActionListener() {
+              @Override
+              public void actionPerformed(ActionEvent e) {
+            	  botonRoll.doClick();
+                  // Detén el temporizador si no necesitas más ejecuciones repetidas
+                  ((Timer) e.getSource()).stop();
+              }
+          });
+    	  swingTimer.start();
+
+    	
     }
     
     public void botApostarRonda() {

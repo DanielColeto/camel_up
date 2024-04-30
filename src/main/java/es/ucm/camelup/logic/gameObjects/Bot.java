@@ -101,12 +101,48 @@ public class Bot extends Player{
 			pos_camello = camelColorAPos(colorCamello);
 		}
 		else if(this.level == BotLevel.HARD) {
-			/*
 			List<Camel> lista_camellos = game.getOrderedCamelList();
-			CamelColor colorCamello = lista_camellos.get(lista_camellos.size() - 1).color;
-			pos_camello = camelColorAPos(colorCamello);
-			*/
-		
+			CamelColor color_camello_elegido;
+			
+			Camel primero = lista_camellos.get(lista_camellos.size() - 1);
+			Camel segundo = lista_camellos.get(lista_camellos.size() - 2);
+			Camel tercero = lista_camellos.get(lista_camellos.size() - 3);
+			Camel cuarto = lista_camellos.get(lista_camellos.size() - 4);
+			Camel quinto = lista_camellos.get(lista_camellos.size() - 5);
+			/**/
+			
+			if(!primero.hasMoved) {
+				if(!segundo.hasMoved) {
+					double probabilidadDeCero = 0.75;
+					double aleatorio = random.nextDouble();
+					if(aleatorio < probabilidadDeCero) {
+						color_camello_elegido = primero.color;
+					}
+					else {
+						color_camello_elegido = segundo.color;
+					}
+					
+				}
+				else {
+					color_camello_elegido = primero.color;
+				}
+			}
+			else if(!segundo.hasMoved){
+				color_camello_elegido = segundo.color;
+			}
+			else if(!tercero.hasMoved){
+				 if(primero.getPosition() - tercero.getPosition() >3) {
+					 
+				 }
+				
+				
+			}
+			else {
+				
+			}
+			
+			
+			//pos_camello = camelColorAPos(color_camello_elegido);
 		}
 		return pos_camello;
 	}
@@ -135,13 +171,8 @@ public class Bot extends Player{
 			//Apuesta por la victoria del primer camello.
 		}
 		else if(this.level == BotLevel.HARD) {
-			/*
-			//Apuesta por la derrota del último camello.
-			CamelColor colorCamello = lista_camellos.get(0).color;
-			pos_camello = camelColorAPos(colorCamello);
 			
-			resultado = new Pair<Integer,Boolean>(pos_camello, false);
-			*/
+			
 		}
 		return resultado;
 	}
@@ -152,9 +183,12 @@ public class Bot extends Player{
 		Integer accion = null;
 		List<Camel> lista_camellos = game.getOrderedCamelList();
 		if(this.level == BotLevel.EASY) {
-			
+			//EL BOT EASY NO PONE LOSETAS
 		}
 		else if(this.level == BotLevel.MEDIUM) {
+			//EL BOT MEDIUM NO PONE LOSETAS
+		}
+		else if(this.level == BotLevel.HARD) {
 			Integer pos_first_camel = lista_camellos.get(lista_camellos.size() - 1).getPosition();
 			Integer pos_loseta = null;
 			if(pos_first_camel < 15) {
@@ -186,9 +220,6 @@ public class Bot extends Player{
 				
 			}
 			sol = new Pair<Integer,Boolean>(pos_loseta, false);
-		}
-		else if(this.level == BotLevel.HARD) {
-			
 		}
 		return sol;
 	}
