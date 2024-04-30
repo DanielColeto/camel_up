@@ -18,6 +18,7 @@ import es.ucm.camelup.logic.snapshot.GameSnapshot;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
+import es.ucm.camelup.multiplayer.events.PutTileEvent;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
@@ -146,6 +147,9 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     {
         if (!camelManager.positionHasCamel(tile.position)) {
             tileManager.addTile(tile, getCurrPlayer());
+            if (cliente != null) {
+                cliente.sendPackage(new PutTileEvent(getCurrPlayer().getPlayerId()));
+            }
             playerManager.nextPlayer();
         } else {
             // si hay un camello en esa posición

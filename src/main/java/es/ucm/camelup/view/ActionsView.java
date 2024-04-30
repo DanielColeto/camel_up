@@ -37,7 +37,9 @@ public class ActionsView extends JPanel implements EventListener {
     	super(new BorderLayout());
 		this.game = game;
 		this.gameView = gameView;
-		gameView.getCliente().subscribe(this);
+		if(gameView.getCliente() != null){
+			gameView.getCliente().subscribe(this);
+		}
         init();
     }
 
