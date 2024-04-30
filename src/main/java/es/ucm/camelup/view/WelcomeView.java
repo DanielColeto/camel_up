@@ -56,7 +56,7 @@ public class WelcomeView extends JPanel {
     }
 
     private JLabel playOption() {
-        JLabel lbl = new JLabel("PLAY");
+        JLabel lbl = new JLabel("NUEVA PARTIDA");
         lbl.setForeground(optionNormalColor);
 
         lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
@@ -94,7 +94,7 @@ public class WelcomeView extends JPanel {
     }
 
     private JLabel loadOption() {
-        JLabel lbl = new JLabel("LOAD");
+        JLabel lbl = new JLabel("CARGAR PARTIDA");
         lbl.setForeground(optionNormalColor);
 
         lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
@@ -169,7 +169,7 @@ public class WelcomeView extends JPanel {
     }
 
     private JLabel settingsOption() {
-        JLabel lbl = new JLabel("SETTINGS");
+        JLabel lbl = new JLabel("AJUSTES");
         lbl.setForeground(optionNormalColor);
         lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
         lbl.setHorizontalAlignment(SwingConstants.CENTER);
