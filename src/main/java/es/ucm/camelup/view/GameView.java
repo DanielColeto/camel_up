@@ -24,12 +24,12 @@ public class GameView extends JPanel {
     
     
     public GameView(List<Player> jugadores) {
-        this(jugadores, null);
+        this(jugadores, null, null);
     }
-	public GameView(List<Player> jugadores, Cliente cliente) {
+	public GameView(List<Player> jugadores, Cliente cliente, Long seed) {
 		super(new BorderLayout());
 		this.cliente = cliente;
-		this.game = new Game(jugadores, this);
+		this.game = new Game(jugadores, this, seed);
 	}
 
 	public void loadGame(String fileName) throws IOException {

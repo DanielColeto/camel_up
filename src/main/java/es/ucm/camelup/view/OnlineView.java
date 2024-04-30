@@ -123,8 +123,8 @@ public class OnlineView extends JPanel {
 			cliente = new Cliente(nick.getText(), serverIp);
 			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
-		public void startGame(List<Player> jugadores) {
-			mainView.initOnlineGame(jugadores, cliente);
+		public void startGame(List<Player> jugadores, long seed) {
+			mainView.initOnlineGame(jugadores, cliente, seed);
 		}
 
    private void setupServer() {
@@ -160,6 +160,7 @@ public class OnlineView extends JPanel {
 	}
 
 	public void serverStartGame(List<Player> players) {
-		cliente.sendPackage(new StartGameEvent(players));
+		long seed = System.currentTimeMillis();
+		cliente.sendPackage(new StartGameEvent(players, seed));
 	}
 }

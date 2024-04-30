@@ -70,7 +70,7 @@ public class LobbyView extends JPanel implements EventListener {
                 this.repaint();
             }
         } else if (event instanceof StartGameEvent ev) {
-            onlineView.startGame(ev.players);
+            onlineView.startGame(ev.players, ev.seed);
         }
     }
 

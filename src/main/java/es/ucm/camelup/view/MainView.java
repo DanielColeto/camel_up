@@ -41,9 +41,9 @@ public class MainView extends JFrame {
         
     }
 
-    public void initOnlineGame(List<Player> jugadores, Cliente cliente) {
+    public void initOnlineGame(List<Player> jugadores, Cliente cliente, long seed) {
         // Mostramos el tablero
-        GameView gameView = new GameView(jugadores, cliente);
+        GameView gameView = new GameView(jugadores, cliente, seed);
         gameView.init(this);
         setView(gameView, true);
     }

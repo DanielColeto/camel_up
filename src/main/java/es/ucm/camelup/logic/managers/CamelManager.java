@@ -28,9 +28,13 @@ public class CamelManager implements Snapshotable<CamelsSnapshot> {
 	private TileManager tileManager;
 	List<EventListener> observadores = new ArrayList<>();
 
-	public CamelManager(TileManager tileManager) {
+	public CamelManager(TileManager tileManager, Long seed) {
 		this.tileManager = tileManager;
-		this.random = new Random();
+		if (seed == null) {
+			this.random = new Random();
+		} else {
+			this.random = new Random(seed);
+		}
 		this.camelsContainer = new CamelsContainer(random);
 		initialFill();
 	}
