@@ -9,8 +9,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 
 public class ChatPlayerView extends JPanel implements ActionListener, EventListener {
 	
@@ -40,7 +38,7 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 
 		JPanel bottom = new JPanel(new BorderLayout());
 		msgJugador = new JTextField("");
-
+		msgJugador.addActionListener(this);
 		bottom.add(msgJugador, BorderLayout.CENTER);
 	
 		enviarBtn=new JButton("Enviar");
@@ -53,15 +51,8 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
-        InetAddress myIp = null;
-        try {
-            myIp = InetAddress.getLocalHost();
-        } catch (UnknownHostException ex) {
-            throw new RuntimeException(ex);
-        }
-        String Ip = myIp.getHostAddress();
-
 		cliente.sendPackage(new ChatMessageEvent(cliente.getPlayerAlias(), msgJugador.getText()));
+		msgJugador.setText("");
 	}
 
 
