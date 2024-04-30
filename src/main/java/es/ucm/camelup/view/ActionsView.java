@@ -91,15 +91,7 @@ public class ActionsView extends JPanel {
 
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				
-				
-				
-				RollDiceView rollDiceView = new RollDiceView(game,game.getCurrPlayer());
-				//listaCompTirarDado.add(rollDiceView.botonesVista());
-				gameView.repaintViews();
-				
-				
-				
+				rollDiceAnimation();
 			}
 		});
 		return tirarDadoBtn;
@@ -233,6 +225,20 @@ public class ActionsView extends JPanel {
     	EndView endView = new EndView(winner, loser);
     	this.add(endView,BorderLayout.WEST);	
     }
+
+	private void rollDiceAnimation() {
+		this.remove(acciones);
+		acciones = new RollDiceView(game, this);
+		this.add(acciones,BorderLayout.WEST);
+	}
+
+	public void devolverBotones() {
+		gameView.repaintViews();
+		this.remove(acciones);
+		anadirBotones();
+		this.revalidate();
+		this.repaint();
+	}
     
     
     public void botRollDice() {
