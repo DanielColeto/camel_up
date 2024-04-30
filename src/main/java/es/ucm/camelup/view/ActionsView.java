@@ -1,11 +1,14 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
-
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
+import es.ucm.camelup.multiplayer.events.ClientActionEvent;
+import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
@@ -15,7 +18,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ActionsView extends JPanel {
+public class ActionsView extends JPanel implements EventListener {
     /**
      * Representa la vista encargada de mostrar las acciones
      */
@@ -34,6 +37,7 @@ public class ActionsView extends JPanel {
     	super(new BorderLayout());
 		this.game = game;
 		this.gameView = gameView;
+		gameView.getCliente().subscribe(this);
         init();
     }
 
@@ -258,6 +262,16 @@ public class ActionsView extends JPanel {
     	JButton botonPonerLoseta = this.listaBotones.get(1);
     	botonPonerLoseta.doClick();
     }
-    
-    
+
+
+	@Override
+	public void update(Event event) {
+		if (event instanceof ClientActionEvent ev) {
+			if (ev.playerId.equals(game.getCurrPlayer().getPlayerId())) {
+				if (ev instanceof RollDiceEvent) {
+					botRollDice();
+				}
+			}
+		}
+	}
 }
