@@ -26,7 +26,7 @@ public class ActionsView extends JPanel implements EventListener {
 	private GameView gameView;
 	private MultiplePlayersView multiplePlayersView;
 	private JPanel acciones;
-	
+
 	
 	private List<JButton> listaBotones = new ArrayList<>();
 	//private List<JButton> listaCompApRonda = new ArrayList<>();
@@ -240,10 +240,12 @@ public class ActionsView extends JPanel implements EventListener {
 
 	public void devolverBotones() {
 		gameView.repaintViews();
-		this.remove(acciones);
-		anadirBotones();
-		this.revalidate();
-		this.repaint();
+		if (!game.isGameEnded()) { // si no ha acabado, volver a pintar los botones de accion
+			this.remove(acciones);
+			anadirBotones();
+			this.revalidate();
+			this.repaint();
+		}
 	}
     
     
