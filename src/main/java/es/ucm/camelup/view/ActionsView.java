@@ -47,7 +47,23 @@ public class ActionsView extends JPanel implements EventListener {
 		// Repinta el tablero
 		// vacio
 		multiplePlayersView.repaintAll();
+		if (game.isOnline() && !game.isGameEnded()) {
+			checkClientHasTurn();
+		}
 	}
+
+	private void checkClientHasTurn() {
+		if (game.getCurrPlayer().getNetworkIdentifier().equals(gameView.getCliente().getNetworkIdentifier())) {
+			for (JButton btn: listaBotones) {
+				btn.setEnabled(true);
+			}
+		} else {
+			for (JButton btn: listaBotones) {
+				btn.setEnabled(false);
+			}
+		}
+	}
+
     private void init() {
         this.setPreferredSize(new Dimension(500, 200));
         this.setBorder(BorderFactory.createLineBorder(Color.black));

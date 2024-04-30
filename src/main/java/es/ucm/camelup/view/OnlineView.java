@@ -124,7 +124,10 @@ public class OnlineView extends JPanel {
 	   private void connectPlayer(boolean guest) {
 			
 			this.serverIp = guest ? ipHost.getText() : getClientIp();
-			cliente = new Cliente(nick.getText(), serverIp);
+		    // para que funcione con jugadores con el mismo nombre
+		    String networkId = nick.getText() + System.currentTimeMillis();
+			cliente = new Cliente(nick.getText(), networkId, serverIp);
+		   	addLobby(guest, networkId);
 	    }
 		public void startGame(List<Player> jugadores, long seed) {
 			mainView.initOnlineGame(jugadores, cliente, seed);
@@ -137,31 +140,27 @@ public class OnlineView extends JPanel {
 		Thread capturaJugadores = new Thread(servidor);
 		capturaJugadores.start();
 		connectPlayer(guest);
-	    LobbyView lobby = new LobbyView(this, guest, serverIp);
-		cliente.subscribe(lobby);
-		cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), getClientIp()));
-
-	    this.removeAll();
-		this.add(lobby);
-		this.revalidate();
-		this.repaint();
    }
 
 	private void joinGame() {
 		boolean guest = true;
 		try {
 			connectPlayer(guest);
-			LobbyView lobby = new LobbyView(this, guest, serverIp);
-			cliente.subscribe(lobby);
-			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), getClientIp()));
-			this.removeAll();
-			this.add(lobby);
-			this.revalidate();
-			this.repaint();
 		} catch (Exception e) {
 			showDialog("No se ha podido restablecer conexion con el servidor. Revise la ip.", "ERROR");
 		}
 
+	}
+
+	private void addLobby(boolean guest, String networkId) {
+		LobbyView lobby = new LobbyView(this, guest, serverIp);
+		cliente.subscribe(lobby);
+		cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), networkId));
+
+		this.removeAll();
+		this.add(lobby);
+		this.revalidate();
+		this.repaint();
 	}
 
 	public void serverStartGame(List<Player> players) {

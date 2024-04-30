@@ -5,10 +5,10 @@ import es.ucm.camelup.logic.events.Event;
 // evento que indica que se ha conectado un nuevo jugador
 public class NewClientConnectedEvent extends Event {
     public String playerAlias;
-    public String playerIp;
+    public String networkId;
 
-    public NewClientConnectedEvent(String playerAlias, String playerIp) {
+    public NewClientConnectedEvent(String playerAlias, String networkId) {
         this.playerAlias = playerAlias;
-        this.playerIp = playerIp;
+        this.networkId = networkId;
     }
 }

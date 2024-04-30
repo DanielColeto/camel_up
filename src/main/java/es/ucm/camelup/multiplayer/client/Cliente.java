@@ -18,8 +18,10 @@ public class Cliente implements Runnable {
     private ObjectInputStream inputStream;
 
     private String playerAlias;
-    public Cliente(String playerAlias, String ip) {
+    private String networkIdentifier;
+    public Cliente(String playerAlias, String networkIdentifier, String ip) {
         this.playerAlias = playerAlias;
+        this.networkIdentifier = networkIdentifier;
         setSocketConnection(ip);
     }
 
@@ -83,5 +85,9 @@ public class Cliente implements Runnable {
 
     public String getPlayerAlias() {
         return playerAlias;
+    }
+
+    public String getNetworkIdentifier() {
+        return networkIdentifier;
     }
 }

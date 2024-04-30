@@ -12,11 +12,17 @@ public class Player implements Serializable {
     private String playerId; // mezcla de alias y order;
 
     private Integer order; // cual va en la lista de turnos (para el avatar)
+    private String networkIdentifier; // para diferenciar entre sockets
     public Player(String alias, int order) {
+        this(alias, order, null);
+    }
+
+    public Player(String alias, int order, String networkIdentifier) {
         this.alias = alias;
         this.order = order;
         // Para poder sacar el alias del id
         this.playerId = alias + "#" + order;
+        this.networkIdentifier = networkIdentifier;
     }
     public void addMoney(Integer cash) {
         this.money += cash;
@@ -43,6 +49,10 @@ public class Player implements Serializable {
 
     public String getPlayerId() {
         return playerId;
+    }
+
+    public String getNetworkIdentifier() {
+        return networkIdentifier;
     }
 
     @Override

@@ -21,7 +21,7 @@ public class LobbyView extends JPanel implements EventListener {
     boolean guest = false;
 
     List<String> playerAliases = new ArrayList<>();
-    List<String> playerIps = new ArrayList<>();
+    List<String> playerNetworkIds = new ArrayList<>();
 
     public LobbyView(OnlineView onlineView, boolean guest, String serverIp) {
         super(new BorderLayout());
@@ -61,7 +61,7 @@ public class LobbyView extends JPanel implements EventListener {
             if (!guest) {
                 numPlayers++;
                 playerAliases.add(ev.playerAlias);
-                playerIps.add(ev.playerIp);
+                playerNetworkIds.add(ev.networkId);
                 if (numPlayers > 1) {
                     startBtn.setEnabled(true);
                 }
@@ -76,9 +76,9 @@ public class LobbyView extends JPanel implements EventListener {
 
     private List<Player> getPlayerList() {
         List<Player> result = new ArrayList<>();
-        int i = 1;
+        int i = 0;
         for (String alias: playerAliases) {
-            result.add(new Player(alias, i));
+            result.add(new Player(alias, i + 1, playerNetworkIds.get(i)));
             i++;
         }
 
