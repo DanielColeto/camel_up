@@ -110,18 +110,21 @@ public class OnlineView extends JPanel {
 			bottomBar.add(unirse, BorderLayout.EAST);
 			this.view.add(bottomBar);
 	    }
-
-	   private void connectPlayer(boolean guest) {
-			InetAddress myIp = null;
+	    private String getClientIp() {
+	    	InetAddress myIp = null;
 			try {
 			myIp = InetAddress.getLocalHost();
 			} catch (UnknownHostException e) {
 			throw new RuntimeException(e);
 			}
+			
 			String Ip = myIp.getHostAddress();
-			this.serverIp = guest ? ipHost.getText() : Ip;
+			return Ip;
+	    }
+	   private void connectPlayer(boolean guest) {
+			
+			this.serverIp = guest ? ipHost.getText() : getClientIp();
 			cliente = new Cliente(nick.getText(), serverIp);
-			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
 		public void startGame(List<Player> jugadores, long seed) {
 			mainView.initOnlineGame(jugadores, cliente, seed);
@@ -136,6 +139,7 @@ public class OnlineView extends JPanel {
 		connectPlayer(guest);
 	    LobbyView lobby = new LobbyView(this, guest, serverIp);
 		cliente.subscribe(lobby);
+		cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), getClientIp()));
 
 	    this.removeAll();
 		this.add(lobby);
@@ -149,6 +153,7 @@ public class OnlineView extends JPanel {
 			connectPlayer(guest);
 			LobbyView lobby = new LobbyView(this, guest, serverIp);
 			cliente.subscribe(lobby);
+			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), getClientIp()));
 			this.removeAll();
 			this.add(lobby);
 			this.revalidate();
