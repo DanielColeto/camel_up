@@ -291,6 +291,9 @@ public class ActionsView extends JPanel implements EventListener {
 				if (ev instanceof RollDiceEvent) {
 					botRollDice();
 				}
+				else if(ev instanceof RollDiceEvent) {
+					botPonerLoseta();
+				} 
 			}
 		}
 	}
