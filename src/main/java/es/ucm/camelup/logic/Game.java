@@ -16,6 +16,7 @@ import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.logic.snapshot.GameSnapshot;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
+import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
@@ -23,8 +24,6 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
-
 
 import static es.ucm.camelup.properties.GameProperties.SAVE_DIR;
 
@@ -33,13 +32,14 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     /**
      * Clase que representa el Juego
      */
-    private int currentStage;  // Número de la etapa actual
+    private int currentStage = 1;  // Número de la etapa actual
     private CamelManager camelManager;
     private PlayerManager playerManager;
     private BetManager betManager;
     private TileManager tileManager;
     private GameView gameView;
-    private boolean gameEnded;
+    private boolean gameEnded = false;
+    private Cliente cliente;
 
     List<EventListener> observadores = new ArrayList<>();
 
@@ -52,8 +52,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         betManager.subscribe(playerManager);
         tileManager.subscribe(playerManager);
         this.gameView = gameView;
-        currentStage = 1;
-        this.gameEnded = false;
+        this.cliente = gameView.getCliente();
     }
 
     public void subscribe(EventListener el) {
@@ -69,6 +68,10 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         for (EventListener el: observadores) {
             el.update(ev);
         }
+    }
+
+    public boolean isOnline() {
+        return cliente != null;
     }
     
     public int getCurrentStage() {

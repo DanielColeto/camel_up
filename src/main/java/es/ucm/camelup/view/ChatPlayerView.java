@@ -1,8 +1,11 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.multiplayer.data.PaqueteDatos;
+import es.ucm.camelup.multiplayer.client.Cliente;
+import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,17 +14,20 @@ import java.awt.event.ActionListener;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
-public class ChatPlayerView extends JPanel implements ActionListener{
+public class ChatPlayerView extends JPanel implements ActionListener, EventListener {
 	
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
 	private JButton enviarBtn;
 	private JTextField msgJugador;
 	private Game game;
+	private Cliente cliente;
 
-	public ChatPlayerView(Game game){
+	public ChatPlayerView(Game game, Cliente cliente){
 		super(new BorderLayout());
 		this.setBorder(BorderFactory.createEmptyBorder(0,150,0,150));
 		this.game = game;
+		this.cliente = cliente;
+		cliente.subscribe(this);
 		init();
 	}
 	
@@ -51,8 +57,6 @@ public class ChatPlayerView extends JPanel implements ActionListener{
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
-
-
         InetAddress myIp = null;
         try {
             myIp = InetAddress.getLocalHost();
@@ -62,16 +66,19 @@ public class ChatPlayerView extends JPanel implements ActionListener{
         String Ip = myIp.getHostAddress();
 		Player player = game.getCurrPlayer();
 
-		PaqueteDatos data = new PaqueteDatos(player.getAlias(), Ip, msgJugador.getText());
+		cliente.sendPackage(new ChatMessageEvent(player.getAlias(), msgJugador.getText()));
 	}
 
-	public void newMsg(PaqueteDatos datos_recibidos) {
 
-		if(chat.getText().equals("")) {
-			chat.append(datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
-		}
-		else {
-			chat.append("\n" + datos_recibidos.getNick() + ": " + datos_recibidos.getMsg());
+	@Override
+	public void update(Event event) {
+		if (event instanceof ChatMessageEvent ev) {
+			if(chat.getText().equals("")) {
+				chat.append(ev.playerAlias + ": " + ev.msg);
+			}
+			else {
+				chat.append("\n" + ev.playerAlias + ": " + ev.msg);
+			}
 		}
 	}
 }

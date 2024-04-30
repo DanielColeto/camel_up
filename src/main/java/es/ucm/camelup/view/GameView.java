@@ -3,6 +3,7 @@ package es.ucm.camelup.view;
 import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.multiplayer.client.Cliente;
 
 import javax.swing.*;
 import java.awt.*;
@@ -19,13 +20,17 @@ public class GameView extends JPanel {
     private BoardView boardView;
     private ActionsView actionsView;
     private ToolbarView toolbarView;
-    
+    private Cliente cliente;
     
     
     public GameView(List<Player> jugadores) {
-        super(new BorderLayout());
-        this.game = new Game(jugadores, this);
+        this(jugadores, null);
     }
+	public GameView(List<Player> jugadores, Cliente cliente) {
+		super(new BorderLayout());
+		this.cliente = cliente;
+		this.game = new Game(jugadores, this);
+	}
 
 	public void loadGame(String fileName) throws IOException {
 		game.loadGame(fileName);
@@ -52,7 +57,7 @@ public class GameView extends JPanel {
         this.add(toolbarView, BorderLayout.NORTH);
     }
 
-    private void addActionsPane() {
+	private void addActionsPane() {
         this.actionsView = new ActionsView(game, this);
         this.add(actionsView, BorderLayout.SOUTH);
     }
@@ -144,5 +149,7 @@ public class GameView extends JPanel {
 	public void botPonerLoseta() {
 		this.actionsView.botPonerLoseta();
 	}
-	
+	public Cliente getCliente() {
+		return cliente;
+	}
 }

@@ -1,13 +1,14 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.gameObjects.Player;
+import es.ucm.camelup.multiplayer.client.Cliente;
 
+import javax.sound.sampled.*;
 import javax.swing.*;
 import java.awt.*;
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
-import javax.sound.sampled.*;
-import java.io.*;
 
 import static es.ucm.camelup.properties.GameProperties.GAME_ALIAS;
 
@@ -39,6 +40,13 @@ public class MainView extends JFrame {
         
         
         
+    }
+
+    public void initOnlineGame(List<Player> jugadores, Cliente cliente) {
+        // Mostramos el tablero
+        GameView gameView = new GameView(jugadores, cliente);
+        gameView.init(this);
+        setView(gameView, true);
     }
 
     public void loadGame(String fileName) throws IOException {

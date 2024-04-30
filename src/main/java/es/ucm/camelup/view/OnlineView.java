@@ -122,7 +122,7 @@ public class OnlineView extends JPanel {
 			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
 		public void startGame(List<Player> jugadores) {
-			mainView.initGame(jugadores);
+			mainView.initOnlineGame(jugadores, cliente);
 		}
 
    private void setupServer() {
@@ -151,8 +151,6 @@ public class OnlineView extends JPanel {
 	}
 
 	public void serverStartGame(List<Player> players) {
-		if (servidor != null) {
-			servidor.printToAllClients(new StartGameEvent(players));
-		}
+		cliente.sendPackage(new StartGameEvent(players));
 	}
 }

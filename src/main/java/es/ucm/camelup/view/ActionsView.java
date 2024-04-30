@@ -48,7 +48,8 @@ public class ActionsView extends JPanel {
 		this.add(new JPanel(), BorderLayout.CENTER);
 		initPlayerView();
 		anadirBotones();
-		anadirChat();
+		if (game.isOnline())
+			anadirChat();
     }
 
 	private void initPlayerView() {
@@ -59,7 +60,7 @@ public class ActionsView extends JPanel {
 	}
 
 	private void anadirChat() {
-		ChatPlayerView chatView = new ChatPlayerView(game);
+		ChatPlayerView chatView = new ChatPlayerView(game, gameView.getCliente());
 		this.add(chatView, BorderLayout.CENTER);
 	}
 	public void repaintPlayer() {
