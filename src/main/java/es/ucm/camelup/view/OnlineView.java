@@ -118,7 +118,7 @@ public class OnlineView extends JPanel {
 			}
 			String Ip = myIp.getHostAddress();
 
-			cliente = new Cliente(ipHost.getText());
+			cliente = new Cliente(nick.getText(), ipHost.getText());
 			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
 		public void startGame(List<Player> jugadores) {

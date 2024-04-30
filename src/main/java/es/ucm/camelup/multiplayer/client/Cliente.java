@@ -16,7 +16,10 @@ public class Cliente implements Runnable {
     List<EventListener> observadores = new ArrayList<>();
     private ObjectOutputStream outputStream;
     private ObjectInputStream inputStream;
-    public Cliente(String ip) {
+
+    private String playerAlias;
+    public Cliente(String playerAlias, String ip) {
+        this.playerAlias = playerAlias;
         setSocketConnection(ip);
     }
 
@@ -73,8 +76,12 @@ public class Cliente implements Runnable {
     }
 
     public void notifyObservers(Event ev) {
-        for (EventListener el: observadores) {
+        for (EventListener el: new ArrayList<>(observadores)) {
             el.update(ev);
         }
+    }
+
+    public String getPlayerAlias() {
+        return playerAlias;
     }
 }

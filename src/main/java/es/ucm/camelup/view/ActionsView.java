@@ -60,7 +60,7 @@ public class ActionsView extends JPanel {
 	}
 
 	private void anadirChat() {
-		ChatPlayerView chatView = new ChatPlayerView(game, gameView.getCliente());
+		ChatPlayerView chatView = new ChatPlayerView(gameView.getCliente());
 		this.add(chatView, BorderLayout.CENTER);
 	}
 	public void repaintPlayer() {

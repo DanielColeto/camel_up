@@ -1,9 +1,7 @@
 package es.ucm.camelup.view;
 
-import es.ucm.camelup.logic.Game;
 import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.events.EventListener;
-import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
 
@@ -19,13 +17,11 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
 	private JButton enviarBtn;
 	private JTextField msgJugador;
-	private Game game;
 	private Cliente cliente;
 
-	public ChatPlayerView(Game game, Cliente cliente){
+	public ChatPlayerView(Cliente cliente){
 		super(new BorderLayout());
 		this.setBorder(BorderFactory.createEmptyBorder(0,150,0,150));
-		this.game = game;
 		this.cliente = cliente;
 		cliente.subscribe(this);
 		init();
@@ -43,7 +39,7 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 
 
 		JPanel bottom = new JPanel(new BorderLayout());
-		msgJugador = new JTextField("comenta aqui");
+		msgJugador = new JTextField("");
 
 		bottom.add(msgJugador, BorderLayout.CENTER);
 	
@@ -64,9 +60,8 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
             throw new RuntimeException(ex);
         }
         String Ip = myIp.getHostAddress();
-		Player player = game.getCurrPlayer();
 
-		cliente.sendPackage(new ChatMessageEvent(player.getAlias(), msgJugador.getText()));
+		cliente.sendPackage(new ChatMessageEvent(cliente.getPlayerAlias(), msgJugador.getText()));
 	}
 
 
