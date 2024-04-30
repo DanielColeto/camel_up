@@ -47,19 +47,19 @@ public class ActionsView extends JPanel implements EventListener {
 		// Repinta el tablero
 		// vacio
 		multiplePlayersView.repaintAll();
-		if (game.isOnline() && !game.isGameEnded()) {
-			checkClientHasTurn();
-		}
+		checkClientHasTurn();
 	}
 
 	private void checkClientHasTurn() {
-		if (game.getCurrPlayer().getNetworkIdentifier().equals(gameView.getCliente().getNetworkIdentifier())) {
-			for (JButton btn: listaBotones) {
-				btn.setEnabled(true);
-			}
-		} else {
-			for (JButton btn: listaBotones) {
-				btn.setEnabled(false);
+		if (game.isOnline() && !game.isGameEnded()) {
+			if (game.getCurrPlayer().getNetworkIdentifier().equals(gameView.getCliente().getNetworkIdentifier())) {
+				for (JButton btn : listaBotones) {
+					btn.setEnabled(true);
+				}
+			} else {
+				for (JButton btn : listaBotones) {
+					btn.setEnabled(false);
+				}
 			}
 		}
 	}
@@ -70,15 +70,16 @@ public class ActionsView extends JPanel implements EventListener {
 		this.add(new JPanel(), BorderLayout.CENTER);
 		initPlayerView();
 		anadirBotones();
-		if (game.isOnline())
+
+		if (game.isOnline() && !game.isGameEnded()) {
 			anadirChat();
+		}
     }
 
 	private void initPlayerView() {
 		this.multiplePlayersView = new MultiplePlayersView(GameProperties.DEF_PLAYER_COUNT, game);
 		//repaintPlayer();
 		this.add(multiplePlayersView, BorderLayout.EAST);
-		
 	}
 
 	private void anadirChat() {
@@ -91,6 +92,7 @@ public class ActionsView extends JPanel implements EventListener {
 	}
     
 	public void anadirBotones() {
+		listaBotones.clear();
 		acciones = new JPanel(new GridLayout(2,2));
 		acciones.add(crearTirarDadoBtn());
 		acciones.add(crearPonerLosetaBtn());
@@ -99,6 +101,7 @@ public class ActionsView extends JPanel implements EventListener {
 		acciones.setBackground(new Color(250,235,190));
 		acciones.setPreferredSize(new Dimension(170, 0));
 		this.add(acciones,BorderLayout.WEST);
+		checkClientHasTurn();
 	}
 	
     private JButton crearTirarDadoBtn() {
@@ -289,7 +292,7 @@ public class ActionsView extends JPanel implements EventListener {
 		if (event instanceof ClientActionEvent ev) {
 			if (ev.playerId.equals(game.getCurrPlayer().getPlayerId())) {
 				if (ev instanceof RollDiceEvent) {
-					botRollDice();
+					rollDiceAnimation();
 				}
 				else if(ev instanceof RollDiceEvent) {
 					botPonerLoseta();
