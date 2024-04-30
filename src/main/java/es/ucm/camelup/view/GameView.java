@@ -76,7 +76,7 @@ public class GameView extends JPanel {
         boardView.repaintView();
         actionsView.repaintView();
         toolbarView.repaintView();
-        if(!game.isGameEnded()) {
+        if(!game.isOnline() && !game.isGameEnded()) {
         	game.checkBots();
         }
     }

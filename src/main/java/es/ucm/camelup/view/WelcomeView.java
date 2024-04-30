@@ -17,6 +17,7 @@ import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
+import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class WelcomeView extends JPanel {
     /**
@@ -202,17 +203,5 @@ public class WelcomeView extends JPanel {
         });
 
         return lbl;
-    }
-    
-    private void showDialog(String text, String title) {
-        JDialog d = new JDialog();
-        d.setSize(300, 100);
-        d.setLocationRelativeTo(null);
-        JLabel label = new JLabel(text);
-        label.setHorizontalAlignment(SwingConstants.CENTER);
-        d.add(label);
-        d.setModal(true);
-        d.setTitle(title);
-        d.setVisible(true);
     }
 }

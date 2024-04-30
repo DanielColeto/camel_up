@@ -6,7 +6,6 @@ import es.ucm.camelup.multiplayer.client.Cliente;
 import javax.sound.sampled.*;
 import javax.swing.*;
 import java.awt.*;
-import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
@@ -83,8 +82,7 @@ public class MainView extends JFrame {
     
     private void addMusic() {
     	  try {
-              File audioFile = new File("src/main/resources/audioJuego/musica.wav");
-              AudioInputStream audioStream = AudioSystem.getAudioInputStream(audioFile);
+              AudioInputStream audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/audioJuego/musica.wav"));
               Clip clip = AudioSystem.getClip();
               clip.open(audioStream);
               clip.loop(Clip.LOOP_CONTINUOUSLY); 

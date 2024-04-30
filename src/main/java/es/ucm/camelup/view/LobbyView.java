@@ -23,13 +23,19 @@ public class LobbyView extends JPanel implements EventListener {
     List<String> playerAliases = new ArrayList<>();
     List<String> playerIps = new ArrayList<>();
 
-    public LobbyView(OnlineView onlineView, boolean guest) {
+    public LobbyView(OnlineView onlineView, boolean guest, String serverIp) {
         super(new BorderLayout());
         this.onlineView = onlineView;
         this.guest = guest;
-        init();
+        init(serverIp);
     }
-    private void init() {
+    private void init(String serverIp) {
+        JTextField serverLbl = new JTextField("IP SERVER: " + serverIp);
+        serverLbl.setEditable(false);
+        serverLbl.setBackground(null);
+        serverLbl.setBorder(null);
+        this.add(serverLbl, BorderLayout.NORTH);
+
         label = new JLabel("NUMERO DE JUGADORES CONECTADOS: 0");
         this.add(label, BorderLayout.CENTER);
         startBtn = new JButton("Start");

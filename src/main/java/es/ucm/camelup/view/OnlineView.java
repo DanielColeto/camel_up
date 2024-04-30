@@ -15,6 +15,7 @@ import java.net.UnknownHostException;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class OnlineView extends JPanel {
 		private MainView mainView;
@@ -23,6 +24,7 @@ public class OnlineView extends JPanel {
 		JTextField ipHost;
 		Cliente cliente;
 		Servidor servidor;
+		String serverIp;
 
 	    public OnlineView(MainView mainView) {
 	        super(new BorderLayout());
@@ -109,7 +111,7 @@ public class OnlineView extends JPanel {
 			this.view.add(bottomBar);
 	    }
 
-	   private void connectPlayer() {
+	   private void connectPlayer(boolean guest) {
 			InetAddress myIp = null;
 			try {
 			myIp = InetAddress.getLocalHost();
@@ -117,8 +119,8 @@ public class OnlineView extends JPanel {
 			throw new RuntimeException(e);
 			}
 			String Ip = myIp.getHostAddress();
-
-			cliente = new Cliente(nick.getText(), ipHost.getText());
+			this.serverIp = guest ? ipHost.getText() : Ip;
+			cliente = new Cliente(nick.getText(), serverIp);
 			cliente.sendPackage(new NewClientConnectedEvent(nick.getText(), Ip));
 	    }
 		public void startGame(List<Player> jugadores) {
@@ -126,12 +128,13 @@ public class OnlineView extends JPanel {
 		}
 
    private void setupServer() {
-	    LobbyView lobby = new LobbyView(this, false);
+		boolean guest = false;
 	    // nuevo hilo para ejecutar el servidor
 	    this.servidor = new Servidor();
 		Thread capturaJugadores = new Thread(servidor);
 		capturaJugadores.start();
-		connectPlayer();
+		connectPlayer(guest);
+	    LobbyView lobby = new LobbyView(this, guest, serverIp);
 		cliente.subscribe(lobby);
 
 	    this.removeAll();
@@ -141,13 +144,19 @@ public class OnlineView extends JPanel {
    }
 
 	private void joinGame() {
-		LobbyView lobby = new LobbyView(this, true);
-		connectPlayer();
-		cliente.subscribe(lobby);
-		this.removeAll();
-		this.add(lobby);
-		this.revalidate();
-		this.repaint();
+		boolean guest = true;
+		try {
+			connectPlayer(guest);
+			LobbyView lobby = new LobbyView(this, guest, serverIp);
+			cliente.subscribe(lobby);
+			this.removeAll();
+			this.add(lobby);
+			this.revalidate();
+			this.repaint();
+		} catch (Exception e) {
+			showDialog("No se ha podido restablecer conexion con el servidor. Revise la ip.", "ERROR");
+		}
+
 	}
 
 	public void serverStartGame(List<Player> players) {

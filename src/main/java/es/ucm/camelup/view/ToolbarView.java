@@ -12,6 +12,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import static es.ucm.camelup.properties.GameProperties.SAVE_FORMAT;
+import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class ToolbarView extends JPanel {
     /**
@@ -74,22 +75,11 @@ public class ToolbarView extends JPanel {
 
             }
         });
-        this.add(saveGame);
+        if (!game.isOnline()) // no se puede guardar una partida online
+            this.add(saveGame);
     }
 
     public void disableSave() {
         saveGame.hide();
-    }
-
-    private void showDialog(String text, String title) {
-        JDialog d = new JDialog();
-        d.setSize(300, 100);
-        d.setLocationRelativeTo(null);
-        JLabel label = new JLabel(text);
-        label.setHorizontalAlignment(SwingConstants.CENTER);
-        d.add(label);
-        d.setModal(true);
-        d.setTitle(title);
-        d.setVisible(true);
     }
 }
