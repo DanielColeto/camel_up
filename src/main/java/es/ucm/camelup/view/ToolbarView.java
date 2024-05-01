@@ -34,49 +34,15 @@ public class ToolbarView extends JPanel {
 
     private void init() {
         this.setBorder(BorderFactory.createLineBorder(Color.black));
-        JButton rulesBtn = new JButton("Reglas");
-        rulesBtn.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    Desktop.getDesktop().browse(URI.create("https://github.com/UCM-FDI-DISIA/project-camelup_gp/wiki/Reglas-Originales"));
-                } catch (IOException ex) {
-                    throw new RuntimeException(ex);
-                }
-            }
-        });
-
-        JButton exitBtn = new JButton("Salir");
-        exitBtn.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                // Salimos del juego
-                System.exit(0);
-            }
-        });
-        this.add(rulesBtn);
-        this.add(exitBtn);
         
-        JButton restartGame = new JButton("Reiniciar partida");
-        restartGame.addActionListener(new ActionListener() {
+        JButton settings = new JButton("Ajustes");
+        settings.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            	mainView.initFrame();
+            	SettingsView settingsView = new SettingsView(game, mainView);
             }
         });
-        this.add(restartGame);
-
-        saveGame = new JButton("Guardar partida");
-        saveGame.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                try {
-                    game.saveGame(LocalDateTime.now().format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json");
-                    showDialog("La partida se ha guardado correctamente", "INFO");
-                } catch (IOException ex) {
-                    showDialog(ex.getMessage(), "ERROR");
-                }
-
-            }
-        });
-        if (!game.isOnline()) // no se puede guardar una partida online
-            this.add(saveGame);
+        this.add(settings);
+       
     }
 
     public void disableSave() {

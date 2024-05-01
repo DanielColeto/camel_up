@@ -10,7 +10,9 @@ import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.multiplayer.events.ClientActionEvent;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
+import es.ucm.camelup.multiplayer.events.RoundBetEvent;
 import es.ucm.camelup.properties.GameProperties;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import javax.swing.*;
 import java.awt.*;
@@ -334,6 +336,16 @@ public class ActionsView extends JPanel implements EventListener {
 		}
     	gameView.repaintViews();
     }
+    
+    /*public void multiplayerRoundBetUpdate(String playerId, CamelColor camelColor, boolean forWin) {
+    	Bet bet = new Bet();
+    	bet.playerId = playerId;
+    	bet.camelColor = camelColor;
+    	bet.forWin = forWin;
+    	
+		game.placeRoundBet(bet);
+		gameView.repaintViews();
+	}*/
 
 	@Override
 	public void update(Event event) {
@@ -346,6 +358,11 @@ public class ActionsView extends JPanel implements EventListener {
 					PutTileEvent putTileEvent = (PutTileEvent) ev;
 					multiplayerPutTileUpdate(putTileEvent.getCasilla(), putTileEvent.isAhead());
 				} 
+				/*else if(ev instanceof RoundBetEvent) {
+					RoundBetEvent roundBetEvent = (RoundBetEvent) ev;
+					multiplayerRoundBetUpdate(roundBetEvent.playerId, roundBetEvent.getCamelColor(), roundBetEvent.isForWin());
+				} */
+				
 			}
 		}
 	}
