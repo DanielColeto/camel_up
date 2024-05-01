@@ -9,6 +9,7 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.multiplayer.events.ClientActionEvent;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
+import es.ucm.camelup.multiplayer.events.PutTileEvent;
 import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
@@ -242,6 +243,14 @@ public class ActionsView extends JPanel implements EventListener {
 
 		return tile;
 	}
+	
+	private Tile seleccionLoseta(Integer position, boolean ahead) {
+		Tile tile = new Tile();
+		tile.ahead = ahead;
+		tile.position = position;
+		
+		return tile;
+	}
 
 	private void showErrorDialog(String text) {
 		JDialog d = new JDialog();
@@ -268,12 +277,6 @@ public class ActionsView extends JPanel implements EventListener {
     	EndView endView = new EndView(winner, loser);
     	this.add(endView,BorderLayout.WEST);	
     }
-
-	private void rollDiceAnimation() {
-		this.remove(acciones);
-		acciones = new RollDiceView(game, this);
-		this.add(acciones,BorderLayout.WEST);
-	}
 
 	public void devolverBotones() {
 		gameView.repaintViews();
@@ -309,11 +312,28 @@ public class ActionsView extends JPanel implements EventListener {
     	JButton botonApPartida = this.listaBotones.get(3);
     	botonApPartida.doClick();
     }
+    
     public void botPonerLoseta() {
     	JButton botonPonerLoseta = this.listaBotones.get(1);
     	botonPonerLoseta.doClick();
     }
 
+
+	private void rollDiceAnimation() {
+		this.remove(acciones);
+		acciones = new RollDiceView(game, this);
+		this.add(acciones,BorderLayout.WEST);
+	}
+    private void multiplayerPutTileUpdate(Integer position, boolean ahead) {
+    	Tile tile = seleccionLoseta(position, ahead);
+    	try {
+			game.addTile(tile);
+			
+		} catch(TileException te) {
+			showErrorDialog(te.getMessage());
+		}
+    	gameView.repaintViews();
+    }
 
 	@Override
 	public void update(Event event) {
@@ -322,8 +342,9 @@ public class ActionsView extends JPanel implements EventListener {
 				if (ev instanceof RollDiceEvent) {
 					rollDiceAnimation();
 				}
-				else if(ev instanceof RollDiceEvent) {
-					botPonerLoseta();
+				else if(ev instanceof PutTileEvent) {
+					PutTileEvent putTileEvent = (PutTileEvent) ev;
+					multiplayerPutTileUpdate(putTileEvent.getCasilla(), putTileEvent.isAhead());
 				} 
 			}
 		}

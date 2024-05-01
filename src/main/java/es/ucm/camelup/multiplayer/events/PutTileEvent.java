@@ -9,4 +9,13 @@ public class PutTileEvent extends ClientActionEvent {
         this.casilla = casilla;
         this.ahead = ahead;
     }
+
+	public Integer getCasilla() {
+		return casilla;
+	}
+
+	public boolean isAhead() {
+		return ahead;
+	}
+
 }

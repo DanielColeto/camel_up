@@ -147,9 +147,9 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     {
         if (!camelManager.positionHasCamel(tile.position)) {
             tileManager.addTile(tile, getCurrPlayer());
-            /*if (cliente != null) {
-            cliente.sendPackage(new PutTileEvent(getCurrPlayer().getPlayerId(), tile.position, tile.ahead));
-        	}*/
+            if (cliente != null) {
+            	cliente.sendPackage(new PutTileEvent(getCurrPlayer().getPlayerId(), tile.position, tile.ahead));
+            }
             playerManager.nextPlayer();
         } else {
             // si hay un camello en esa posición
