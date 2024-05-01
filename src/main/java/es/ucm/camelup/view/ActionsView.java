@@ -87,6 +87,7 @@ public class ActionsView extends JPanel implements EventListener {
 
 	private void anadirChat() {
 		ChatPlayerView chatView = new ChatPlayerView(gameView.getCliente());
+		chatView.setBackground(new Color(251,176,92));
 		this.add(chatView, BorderLayout.CENTER);
 	}
 	public void repaintPlayer() {

@@ -22,7 +22,7 @@ import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
 public class OnlineOrLocalView extends JPanel{
 
     private MainView mainView;
-    Color optionHoverColor = Color.ORANGE;
+    Color optionHoverColor = new Color(250,235,190);
     Color optionNormalColor = Color.BLACK;
 
     public OnlineOrLocalView(MainView mainView) {
@@ -34,13 +34,15 @@ public class OnlineOrLocalView extends JPanel{
     private void init() {
     	this.removeAll();
         this.setBorder(new EmptyBorder(20, 40, 5, 50));
-        
+        this.setBackground(new Color(251,176,92));
         this.setPreferredSize(new Dimension(500, 250));
 
         JPanel buttonMenu = new JPanel(new GridLayout(2,1));
         buttonMenu.add(localOption());
         buttonMenu.add(onlineOption());
 
+        buttonMenu.setBackground(new Color(251,176,92));
+        
         this.add(buttonMenu, BorderLayout.CENTER);
         this.revalidate();
         this.repaint();
@@ -158,7 +160,10 @@ public class OnlineOrLocalView extends JPanel{
 				}
     		});
     	}
+    	
+    	selectPlayers.setBackground(new Color(251,176,92));
     	this.add(selectPlayers,BorderLayout.CENTER);
+    	
     	JLabel num_jugLabel = new JLabel("ELECCIÓN NÚMERO DE JUGADORES");
     	num_jugLabel.setForeground(Color.MAGENTA);
         num_jugLabel.setBorder(new EmptyBorder(0, 0, 20, 0));
@@ -175,6 +180,8 @@ public class OnlineOrLocalView extends JPanel{
                 returnToBaseView();
             }
         });
+        
+        bar.setBackground(new Color(251,176,92));
         this.add(bar, BorderLayout.SOUTH);
 
     	this.revalidate();
@@ -186,6 +193,7 @@ public class OnlineOrLocalView extends JPanel{
     	//this.setBorder(new EmptyBorder(20, 40, 50, 50));
     	JPanel panelSeleccion = new JPanel(new GridLayout(3,1));
     	panelSeleccion.setSize(new Dimension(50,50));
+    	panelSeleccion.setBackground(new Color(251,176,92));
     	this.add(panelSeleccion,BorderLayout.CENTER);
     	
     	
@@ -203,13 +211,15 @@ public class OnlineOrLocalView extends JPanel{
 
             avatars.add(new JLabel(icono));
         }
-
+        
+        avatars.setBackground(new Color(251,176,92));
         panelSeleccion.add(avatars);
     	
     	JPanel selectName= new JPanel(new GridLayout(1,num_jugadores));
     	for (Integer i = 0; i < num_jugadores; i++) {
     		
     		textFields[i] = new JTextField("Jugador " + (i + 1));
+    		textFields[i].setBackground(new Color(250,235,190));
     		selectName.add(textFields[i]);
             
     		/*
@@ -217,10 +227,11 @@ public class OnlineOrLocalView extends JPanel{
     		selectName.add(campoNombre);
     		*/
     	}
-    	
+    	selectName.setBackground(new Color(251,176,92));
     	panelSeleccion.add(selectName);
     	
     	JPanel selectBot= new JPanel(new GridLayout(1,num_jugadores));
+    	selectBot.setBackground(new Color(251,176,92));
     	String[] opciones = {"jugador", "bot"};
         
     	
@@ -231,12 +242,14 @@ public class OnlineOrLocalView extends JPanel{
     		selectBot.add(comboBox);
     		*/
     		comboBoxes[i] = new JComboBox<>(new String[]{"Jugador", "Bot EASY", "Bot MEDIUM", "Bot HARD"});
+    		comboBoxes[i].setBackground(new Color(250,235,190));
     		selectBot.add(comboBoxes[i]);
     	}
     	panelSeleccion.add(selectBot);
     	
     	JPanel panelBotonOk = new JPanel();
     	JButton botonOk = new JButton("OK");
+    	botonOk.setBackground(new Color(250,235,190));
     	
     	botonOk.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -266,9 +279,11 @@ public class OnlineOrLocalView extends JPanel{
 				mainView.initGame(jugadores);
 			}
 		});
-    	
+    
+    	panelBotonOk.setBackground(new Color(251,176,92));
     	panelBotonOk.add(botonOk);
     	this.add(panelBotonOk, BorderLayout.SOUTH);
+    	
     	this.revalidate();
     	this.repaint();
     }

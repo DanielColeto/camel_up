@@ -43,12 +43,14 @@ public class BoardView extends JPanel {
 
     private void initBottomBar() {
         this.bottomBar = new JPanel(new BorderLayout());
+        this.bottomBar.setBackground(new Color(251,176,92));
         this.add(bottomBar, BorderLayout.SOUTH);
     }
 
     private void initBoard() {
         this.currentPage = 0;
         this.board = new JPanel(new GridLayout(2, NUM_CELLS_PAGE));
+        this.board.setBackground(new Color(251,176,92));
         this.add(board, BorderLayout.CENTER);
         addLayeredCells();
     }
@@ -133,6 +135,8 @@ public class BoardView extends JPanel {
         RondaView rondaView = new RondaView(game.getCurrentStage());
         rondaView.setPreferredSize(new Dimension(250, 100));
         game.subscribe(rondaView);
+        rondaView.setBackground(new Color(251,176,92));
+        
         container.add(rondaView);
 
         Map<Integer, CamelStack> camellos = game.getCamels();
@@ -147,6 +151,7 @@ public class BoardView extends JPanel {
                 container.add(camello);
             }
         }
+        container.setBackground(new Color(251,176,92));
         bottomBar.add(container, BorderLayout.WEST);
     }
 

@@ -34,7 +34,7 @@ public class ToolbarView extends JPanel {
 
     private void init() {
         this.setBorder(BorderFactory.createLineBorder(Color.black));
-        
+        this.setBackground(new Color(251,176,92));
         JButton settings = new JButton("Ajustes");
         settings.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

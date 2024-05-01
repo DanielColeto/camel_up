@@ -25,7 +25,7 @@ public class WelcomeView extends JPanel {
      * Permite empezar el juego
      */
     private MainView mainView;
-    Color optionHoverColor = Color.ORANGE;
+    Color optionHoverColor = new Color(250,235,190);
     Color optionNormalColor = Color.BLACK;
 
     public WelcomeView(MainView mainView) {
@@ -36,6 +36,7 @@ public class WelcomeView extends JPanel {
 
     private void init() {
         this.setPreferredSize(new Dimension(500, 250));
+        this.setBackground(new Color(251,176,92));
         // Añade las partes visuales de la ventana
 
         // Titulo
@@ -51,7 +52,9 @@ public class WelcomeView extends JPanel {
         buttonMenu.add(playOption());
         buttonMenu.add(loadOption());
         buttonMenu.add(settingsOption());
-
+        
+        buttonMenu.setBackground(new Color(251,176,92));
+        
         this.add(buttonMenu, BorderLayout.CENTER);
     }
 

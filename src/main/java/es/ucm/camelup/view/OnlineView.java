@@ -10,7 +10,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.io.IOException;
 import java.net.InetAddress;
+import java.net.URI;
 import java.net.UnknownHostException;
 import java.util.List;
 
@@ -25,6 +29,9 @@ public class OnlineView extends JPanel {
 		Cliente cliente;
 		Servidor servidor;
 		String serverIp;
+		
+		Color optionHoverColor = new Color(250,235,190);
+	    Color optionNormalColor = Color.BLACK;
 
 	    public OnlineView(MainView mainView) {
 	        super(new BorderLayout());
@@ -41,6 +48,7 @@ public class OnlineView extends JPanel {
 	    	addNickTextField();
 	    	addBtns();
 	    	
+	    	view.setBackground(new Color(251,176,92));
 	        this.add(this.view);
 	        this.repaint();
 	        this.revalidate();
@@ -57,12 +65,13 @@ public class OnlineView extends JPanel {
 	        msgGameNme.setHorizontalAlignment(SwingConstants.CENTER);
 	        
 	        ipHost = new JTextField("127.0.0.1", 15);
+	        ipHost.setBackground(new Color(250,235,190));
 	        
 	        panel.add(msgGameNme);
 	        panel.add(ipHost);
 	        
 	        //panel.setBounds(20, -10, 300, 80);
-	        
+	        panel.setBackground(new Color(251,176,92));
 	        this.view.add(panel);
 	    }
 	    
@@ -74,41 +83,100 @@ public class OnlineView extends JPanel {
 		        msgNick.setHorizontalAlignment(SwingConstants.CENTER);
 		        
 		        nick = new JTextField("player", 15);
+		        nick.setBackground(new Color(250,235,190));
 		        
 		        panel.add(msgNick);
 		        panel.add(nick);
 		        
 		        //panel.setBounds(80, 60, 180, 80);
-		        
+		        panel.setBackground(new Color(251,176,92));
 		        this.view.add(panel);
 	    }
-	    private void addBtns() {
-	    	//Creamos los botones para que el jugador pueda escoger si crear o unirse a una partida
-	    	JButton crear = new JButton("CREAR");
-	    	//crear.setBounds(95,150,70,20);
-	    	
-	    	
-	    	JButton unirse = new JButton("UNIRSE");
-	    	//unirse.setBounds(175,150,70,20);
-	    	
-	    	//Si el jugador decide crear la partida, crea el servidor donde el resto de jugadores se unir�n
-	    	crear.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					setupServer();
-				}
-			});
-	    	
-	    	
-	    	unirse.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
-					joinGame();
-				}
-			});
+	    
+	    private JLabel addJoinGameLabel() {
+	        JLabel lbl = new JLabel("UNIRSE");
+	        lbl.setForeground(optionNormalColor);
 
+	        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 18));
+	        //lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+	        lbl.setPreferredSize(new Dimension(100, 50));
+	        lbl.addMouseListener(new MouseListener() {
+	            @Override
+	            public void mouseClicked(MouseEvent e) {
+	            	joinGame();
+	            }
+
+	            @Override
+	            public void mousePressed(MouseEvent e) {
+
+	            }
+
+	            @Override
+	            public void mouseReleased(MouseEvent e) {
+
+	            }
+
+	            @Override
+	            public void mouseEntered(MouseEvent e) {
+	                lbl.setForeground(optionHoverColor);
+	            }
+
+	            @Override
+	            public void mouseExited(MouseEvent e) {
+	                lbl.setForeground(optionNormalColor);
+	            }
+	        });
+
+	        return lbl;
+	    }
+	    
+	    private JLabel addCreateGameLabel() {
+	        JLabel lbl = new JLabel("CREAR");
+	        lbl.setForeground(optionNormalColor);
+
+	        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 18));
+	        //lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+	        lbl.setPreferredSize(new Dimension(100, 50));
+	        lbl.addMouseListener(new MouseListener() {
+	            @Override
+	            public void mouseClicked(MouseEvent e) {
+	            	setupServer();
+	            }
+
+	            @Override
+	            public void mousePressed(MouseEvent e) {
+
+	            }
+
+	            @Override
+	            public void mouseReleased(MouseEvent e) {
+
+	            }
+
+	            @Override
+	            public void mouseEntered(MouseEvent e) {
+	                lbl.setForeground(optionHoverColor);
+	            }
+
+	            @Override
+	            public void mouseExited(MouseEvent e) {
+	                lbl.setForeground(optionNormalColor);
+	            }
+	        });
+
+	        return lbl;
+	    }
+	    
+	    
+	    private void addBtns() {
 	    	JPanel bottomBar = new JPanel(new BorderLayout());
-			bottomBar.add(crear, BorderLayout.WEST);
-			bottomBar.add(unirse, BorderLayout.EAST);
-			this.view.add(bottomBar);
+	    	bottomBar.add(addCreateGameLabel(), BorderLayout.WEST);
+	    	bottomBar.add(addJoinGameLabel(), BorderLayout.EAST);
+	    	bottomBar.setBackground(new Color(251,176,92));
+	    	
+	    	view.add(bottomBar);
 	    }
 	    private String getClientIp() {
 	    	InetAddress myIp = null;

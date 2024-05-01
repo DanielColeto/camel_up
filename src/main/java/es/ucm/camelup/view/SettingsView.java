@@ -30,7 +30,7 @@ public class SettingsView extends JDialog{
 	private MainView mainView;
     private Game game;
     
-    Color optionHoverColor = Color.ORANGE;
+    Color optionHoverColor = new Color(250,235,190);
     Color optionNormalColor = Color.BLACK;
 
 	public SettingsView(Game game, MainView mainView){
@@ -43,6 +43,8 @@ public class SettingsView extends JDialog{
     	//Configuramos la nueva ventana
 		this.setSize(new Dimension(500, 350));
 	    this.setLocationRelativeTo(null);
+	    this.setBackground(new Color(251,176,92));
+	    
 	    String title = "Ajustes";
 	    this.setTitle(title);
          
@@ -63,7 +65,8 @@ public class SettingsView extends JDialog{
         view.add(addRestartLabel());
         view.add(addExitLabel());
         
-  
+        view.setBackground(new Color(251,176,92));
+        
         this.add(view);
         
         setModal(true);

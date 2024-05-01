@@ -34,12 +34,17 @@ public class LobbyView extends JPanel implements EventListener {
         serverLbl.setEditable(false);
         serverLbl.setBackground(null);
         serverLbl.setBorder(null);
+        serverLbl.setBackground(new Color(251,176,92));
         this.add(serverLbl, BorderLayout.NORTH);
 
         label = new JLabel("NUMERO DE JUGADORES CONECTADOS: 0");
+        label.setBackground(new Color(251,176,92));
         this.add(label, BorderLayout.CENTER);
+        
         startBtn = new JButton("Start");
+        startBtn.setBackground(new Color(250,235,190));
         startBtn.setEnabled(false);
+        
         if (guest) {
             label.setText("ESPERANDO QUE EL PROPIETARIO EMPIECE");
             startBtn.hide();

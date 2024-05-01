@@ -22,6 +22,7 @@ public class MainView extends JFrame {
 
     public void initFrame() {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        
         addMusic();
         setView(new WelcomeView(this), false);
 

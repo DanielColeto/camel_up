@@ -9,6 +9,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.BorderFactory;
+import javax.swing.border.Border;
 
 public class ChatPlayerView extends JPanel implements ActionListener, EventListener {
 	
@@ -32,20 +34,34 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 		
 		chat = new JTextArea(8,16);
 		chat.setEditable(false);
+		chat.setBackground(new Color(250,235,190));
+		
+		Border border = BorderFactory.createLineBorder(Color.BLACK);
+		chat.setBorder(BorderFactory.createCompoundBorder(border,
+	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 		add(new JScrollPane(chat), BorderLayout.CENTER);
-
-
 
 		JPanel bottom = new JPanel(new BorderLayout());
 		msgJugador = new JTextField("");
 		msgJugador.addActionListener(this);
+		msgJugador.setBackground(new Color(250,235,190));
+		Border borderMsg = BorderFactory.createLineBorder(Color.BLACK);
+		msgJugador.setBorder(BorderFactory.createCompoundBorder(borderMsg,
+	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 		bottom.add(msgJugador, BorderLayout.CENTER);
 	
 		enviarBtn=new JButton("Enviar");
 
 		enviarBtn.addActionListener(this);
-
+		
+		enviarBtn.setBackground(new Color(251,176,92));
+		Border borderBtn = BorderFactory.createLineBorder(Color.BLACK);
+		enviarBtn.setBorder(BorderFactory.createCompoundBorder(borderBtn,
+	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
+		
 		bottom.add(enviarBtn, BorderLayout.EAST);
+		bottom.setBackground(new Color(251,176,92));
+		
 		add(bottom, BorderLayout.SOUTH);
 	}
 	
