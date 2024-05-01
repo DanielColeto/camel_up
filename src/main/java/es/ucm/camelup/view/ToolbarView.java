@@ -6,13 +6,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.IOException;
-import java.net.URI;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
-import static es.ucm.camelup.properties.GameProperties.SAVE_FORMAT;
-import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class ToolbarView extends JPanel {
     /**
@@ -43,9 +36,5 @@ public class ToolbarView extends JPanel {
         });
         this.add(settings);
        
-    }
-
-    public void disableSave() {
-        saveGame.hide();
     }
 }

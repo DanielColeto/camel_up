@@ -1,15 +1,9 @@
 package es.ucm.camelup.view;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
-import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
-import static es.ucm.camelup.properties.GameProperties.SAVE_FORMAT;
-import static es.ucm.camelup.view.DialogUtils.showDialog;
+import es.ucm.camelup.logic.Game;
 
-import java.awt.Color;
-import java.awt.Desktop;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GridLayout;
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.IOException;
@@ -17,11 +11,8 @@ import java.net.URI;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-import javax.swing.JDialog;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.SwingConstants;
-import es.ucm.camelup.logic.Game;
+import static es.ucm.camelup.properties.GameProperties.*;
+import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 
 public class SettingsView extends JDialog{
@@ -59,7 +50,7 @@ public class SettingsView extends JDialog{
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
         
         view.add(addRulesLabel());
-        if(!game.isOnline()) {
+        if(!game.isOnline() && !game.isGameEnded()) {
             view.add(addSaveGameLabel());
         } 
         view.add(addRestartLabel());
