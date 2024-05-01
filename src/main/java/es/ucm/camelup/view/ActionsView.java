@@ -8,11 +8,9 @@ import es.ucm.camelup.logic.gameObjects.Bet;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.multiplayer.events.ClientActionEvent;
-import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
-import es.ucm.camelup.multiplayer.events.RoundBetEvent;
+import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.properties.GameProperties;
-import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import javax.swing.*;
 import java.awt.*;
@@ -69,7 +67,6 @@ public class ActionsView extends JPanel implements EventListener {
 
     private void init() {
         this.setPreferredSize(new Dimension(500, 200));
-        this.setBorder(BorderFactory.createLineBorder(Color.black));
 		this.add(new JPanel(), BorderLayout.CENTER);
 		initPlayerView();
 		anadirBotones();
@@ -98,6 +95,7 @@ public class ActionsView extends JPanel implements EventListener {
 	public void anadirBotones() {
 		listaBotones.clear();
 		acciones = new JPanel(new GridLayout(2,2));
+		acciones.setBorder(BorderFactory.createMatteBorder(0,0,0,1,Color.black));
 		acciones.add(crearTirarDadoBtn());
 		acciones.add(crearPonerLosetaBtn());
 		acciones.add(crearApostarRondaBtn());

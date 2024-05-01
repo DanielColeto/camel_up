@@ -6,11 +6,11 @@ import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
 
 import javax.swing.*;
+import javax.swing.border.Border;
+import javax.swing.text.DefaultCaret;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.BorderFactory;
-import javax.swing.border.Border;
 
 public class ChatPlayerView extends JPanel implements ActionListener, EventListener {
 	
@@ -39,6 +39,10 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 		Border border = BorderFactory.createLineBorder(Color.BLACK);
 		chat.setBorder(BorderFactory.createCompoundBorder(border,
 	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
+
+		DefaultCaret caret = (DefaultCaret)chat.getCaret(); // para que deslice abajo despues del mensaje
+		caret.setUpdatePolicy(DefaultCaret.ALWAYS_UPDATE);
+
 		add(new JScrollPane(chat), BorderLayout.CENTER);
 
 		JPanel bottom = new JPanel(new BorderLayout());

@@ -13,6 +13,8 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
+import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+
 public class LobbyView extends JPanel implements EventListener {
     private JLabel label;
     private JButton startBtn;
@@ -25,6 +27,7 @@ public class LobbyView extends JPanel implements EventListener {
 
     public LobbyView(OnlineView onlineView, boolean guest, String serverIp) {
         super(new BorderLayout());
+        this.setBackground(new Color(251,176,92));
         this.onlineView = onlineView;
         this.guest = guest;
         init(serverIp);
@@ -35,10 +38,12 @@ public class LobbyView extends JPanel implements EventListener {
         serverLbl.setBackground(null);
         serverLbl.setBorder(null);
         serverLbl.setBackground(new Color(251,176,92));
+        serverLbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 20));
         this.add(serverLbl, BorderLayout.NORTH);
 
-        label = new JLabel("NUMERO DE JUGADORES CONECTADOS: 0");
+        label = new JLabel("JUGADORES CONECTADOS: 0");
         label.setBackground(new Color(251,176,92));
+        label.setFont(new Font(FONT_FAMILY, Font.PLAIN, 14));
         this.add(label, BorderLayout.CENTER);
         
         startBtn = new JButton("Start");
@@ -70,7 +75,7 @@ public class LobbyView extends JPanel implements EventListener {
                 if (numPlayers > 1) {
                     startBtn.setEnabled(true);
                 }
-                label.setText("NUMERO DE JUGADORES CONECTADOS: " + numPlayers);
+                label.setText("JUGADORES CONECTADOS: " + numPlayers);
                 this.revalidate();
                 this.repaint();
             }

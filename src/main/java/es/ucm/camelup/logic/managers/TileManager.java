@@ -43,12 +43,12 @@ public class TileManager implements Snapshotable<TilesSnapshot> {
     public void addTile(Tile tile, Player player) throws TileException {
         tile.playerId = player.getPlayerId();
 
-        if (hasAdjacentTiles(tile.position)) {
-            throw new AdjacentTiles(getAdjacentTile(tile.position).position);
+        if (hasEnemyAdjacentTiles(tile.position, tile.playerId)) {
+            throw new AdjacentTiles(getAdjacentEnemyTile(tile.position, tile.playerId).position);
         }
 
         if (player.getTilePosition().equals(tile.position)) {
-            // la loseta actual está en la posición nueva
+            // la loseta actual está en la posición seleccionada como "nueva"
             Tile previous = tiles.get(player.getTilePosition());
 
             if (previous != null && previous.equals(tile)) {
@@ -72,23 +72,25 @@ public class TileManager implements Snapshotable<TilesSnapshot> {
     }
 
     /**
-     * Función para determinar si la posición tiene losetas adyacentes
+     * Función para determinar si la posición tiene losetas adyacentes puestas por el ENEMIGO
      * @param position la posición que se revisa
-     * @return true, si tiene losetas adyacentes
+     * @param playerId id del jugador, para no tener en cuenta losetas puestas por él
+     * @return true, si tiene losetas adyacentes puestas por el ENEMIGO
      */
-    private boolean hasAdjacentTiles(int position) {
-        return getAdjacentTile(position) != null;
+    private boolean hasEnemyAdjacentTiles(int position, String playerId) {
+        return getAdjacentEnemyTile(position, playerId) != null;
     }
 
     /**
-     * Devuelve la loseta adyacente a la posición seleccionada
+     * Devuelve la loseta adyacente a la posición seleccionada que no pertenece al jugador pasado
      * @param position la posición que se analiza
+     * @param playerId id del jugador, para no devolver losetas puestas por él
      * @return loseta adyacente
      */
-    private Tile getAdjacentTile(int position) {
-        if (tiles.get(position - 1) != null) {
+    private Tile getAdjacentEnemyTile(int position, String playerId) {
+        if (tiles.get(position - 1) != null && !tiles.get(position - 1).playerId.equals(playerId)) {
             return tiles.get(position - 1); // devuelve anterior
-        } else if (tiles.get(position + 1) != null) {
+        } else if (tiles.get(position + 1) != null && !tiles.get(position + 1).playerId.equals(playerId)) {
             return tiles.get(position + 1); // devuelve siguiente
         }
 

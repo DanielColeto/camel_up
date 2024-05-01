@@ -145,6 +145,44 @@ public class TileManagerTest {
 
         tileManager.addTile(tile2, player2); // error - 2 losetas seguidas
     }
+
+    /**
+     * Usuario intenta colocar la loseta adyacente a la SUYA
+     */
+    @Test
+    public void addTileTest7() throws TileException {
+        Player player1 = new Player("pl1", 1);
+        Tile tile1 = new Tile();
+        tile1.position = 6;
+        tile1.ahead = false;
+
+        tileManager.addTile(tile1, player1);
+
+        Tile tile2 = new Tile();
+        tile2.position = 5;
+        tile2.ahead = true;
+
+        tileManager.addTile(tile2, player1);
+    }
+
+    /**
+     * Usuario intenta colocar la loseta adyacente a la SUYA
+     */
+    @Test
+    public void addTileTest8() throws TileException {
+        Player player1 = new Player("pl1", 1);
+        Tile tile1 = new Tile();
+        tile1.position = 0;
+        tile1.ahead = false;
+
+        tileManager.addTile(tile1, player1);
+
+        Tile tile2 = new Tile();
+        tile2.position = 1;
+        tile2.ahead = true;
+
+        tileManager.addTile(tile2, player1);
+    }
   
 	 @Test
 	 public void noTileInPos() {

@@ -15,6 +15,7 @@ public class CirculosView extends JPanel implements EventListener {
     private Integer ladoPanel;
 
     public CirculosView(CamelColor color, boolean relleno, Integer ladoPanel) {
+        this.setBackground(new Color(251,176,92));
         this.color = color;
         this.relleno = relleno; 
         this.ladoPanel = ladoPanel;
@@ -45,11 +46,11 @@ public class CirculosView extends JPanel implements EventListener {
         Graphics2D g2d = (Graphics2D) g; 
         
         Ellipse2D.Double circle = new Ellipse2D.Double((ladoPanel - ladoCirculo) / 2,(ladoPanel - ladoCirculo) / 2, ladoCirculo, ladoCirculo);
-
+        g2d.setColor(Color.gray);
         if (relleno) {
             g2d.setColor(camelColorToColor(color));
-            g2d.fill(circle); 
         }
+        g2d.fill(circle);
 
         g2d.setStroke(new BasicStroke(2)); // Grosor del borde: 2 píxeles
 
