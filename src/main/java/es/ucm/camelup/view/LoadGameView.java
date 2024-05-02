@@ -13,6 +13,8 @@ import java.util.Collections;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
+import static es.ucm.camelup.view.DialogUtils.showConfirmDialog;
+import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class LoadGameView extends JPanel {
     private WelcomeView welcomeView;
@@ -59,8 +61,9 @@ public class LoadGameView extends JPanel {
                 JButton avatar = new JButton(icono);
                 avatar.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
-
-                        welcomeView.loadSelectedGame(savedFile);
+                        if (showConfirmDialog("Quiere eliminar esta partida?", "INFO")) {
+                        deleteFileAndReloadView(savedFile);
+                        }
                     }
                 });
                 panel.add(avatar, BorderLayout.EAST);
@@ -101,5 +104,18 @@ public class LoadGameView extends JPanel {
         fileNames.sort(Collections.reverseOrder());
 
         return fileNames;
+    }
+
+    private void deleteFileAndReloadView(String fileName) {
+        File myObj = new File(SAVE_DIR + fileName);
+        if (myObj.delete()) {
+            this.removeAll();
+            addSavedGames();
+            addButtons();
+            this.revalidate();
+            this.repaint();
+        } else {
+            showDialog("Ha ocurrido un error al intentar eliminar partida", "ERROR");
+        }
     }
 }

@@ -23,4 +23,23 @@ public class DialogUtils {
         d.setTitle(title);
         d.setVisible(true);
     }
+
+    /**
+     * Muestra ventana modal para confirmar la accion
+     * @param text el texto de la pregunta
+     * @param title el titulo de la ventana
+     * @return true si el usuario ha elegido que sí, false si ha elegido que no
+     */
+    public static boolean showConfirmDialog(String text, String title) {
+        Object[] options = {"SI", "NO"};
+        int confirm = JOptionPane.showOptionDialog(null,
+                text,
+                title,
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.PLAIN_MESSAGE,
+                null,     //do not use a custom Icon
+                options,  //the titles of buttons
+                options[0]);
+        return confirm == JOptionPane.YES_OPTION;
+    }
 }
