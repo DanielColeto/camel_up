@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 
 import static es.ucm.camelup.properties.GameProperties.*;
+import static es.ucm.camelup.view.DialogUtils.showConfirmDialog;
 
 
 public class SettingsView extends JDialog{
@@ -139,9 +140,14 @@ public class SettingsView extends JDialog{
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-            	 System.exit(0);
-            	 setVisible(false);
-                 dispose();
+                setVisible(false);
+                if (showExitDialog()) {
+                    System.exit(0);
+                    setVisible(false);
+                    dispose();
+                } else {
+                    setVisible(true);
+                }
             }
 
             @Override
@@ -167,7 +173,11 @@ public class SettingsView extends JDialog{
 
         return lbl;
     }
-    
+
+    private boolean showExitDialog() {
+        String title = game.isOnline() ? "La partida actual se terminará para TODOS. Quiere salir?" : "La partida actual no se guardará. Quiere salir?";
+        return showConfirmDialog(title, "INFO");
+    }
     private JLabel addRestartLabel() {
         JLabel lbl = new JLabel("SALIR PARTIDA");
         lbl.setForeground(optionNormalColor);
@@ -179,9 +189,14 @@ public class SettingsView extends JDialog{
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-            	mainView.initFrame();
-            	setVisible(false);
-                dispose();
+                setVisible(false);
+                if (showExitDialog()) {
+                    mainView.initFrame();
+                    setVisible(false);
+                    dispose();
+                } else {
+                    setVisible(true);
+                }
             }
 
             @Override
