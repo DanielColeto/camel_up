@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.io.File;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.showDialog;
@@ -76,9 +77,16 @@ public class SettingsView extends JDialog{
             @Override
             public void mouseClicked(MouseEvent e) {
             	try {
-                    Desktop.getDesktop().browse(URI.create("https://github.com/UCM-FDI-DISIA/project-camelup_gp/wiki/Reglas-Originales"));
-                    setVisible(false);
-                    dispose();
+                    //Desktop.getDesktop().browse(URI.create("https://github.com/UCM-FDI-DISIA/project-camelup_gp/wiki/Reglas-Originales"));
+                    //setVisible(false);
+                    //dispose();
+            		File pdfFile = new File("src/main/resources/Reglas/Reglas.pdf");
+                    if (pdfFile.exists()) {
+                        Desktop.getDesktop().open(pdfFile);
+                    } else {
+                        System.out.println("El archivo no existe.");
+                        // Puedes mostrar un mensaje de error al usuario aquí
+                    }
                 } catch (IOException ex) {
                     throw new RuntimeException(ex);
                 }
