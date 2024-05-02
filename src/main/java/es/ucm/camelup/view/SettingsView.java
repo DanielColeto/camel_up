@@ -331,7 +331,7 @@ public class SettingsView extends JDialog{
 
         // Botón de aceptar
         JButton acceptButton = new JButton("Aceptar");
-        acceptButton.setBackground(new Color(210, 180, 140)); // Un color más oscuro de arena
+        acceptButton.setBackground(new Color(210, 180, 140)); //Un color más oscuro de arena
         acceptButton.setForeground(Color.BLACK);
         acceptButton.addActionListener(e -> audioSettingsDialog.dispose());
 

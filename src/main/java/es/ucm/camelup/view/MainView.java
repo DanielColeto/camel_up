@@ -127,7 +127,7 @@ public class MainView extends JFrame {
             float dB = (float) (Math.log(volume <= 0.0 ? 0.0001 : volume) / Math.log(10.0) * 20.0);
             dB += extraGain;  // Añade el extraGain si deseas más volumen
 
-            // Asegúrate de no exceder los límites permitidos
+            //Asegúrate de no exceder los límites permitidos
             dB = Math.min(dB, maxGain);
 
             gainControl.setValue(dB);
