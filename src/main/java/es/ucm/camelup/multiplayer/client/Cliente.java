@@ -3,6 +3,7 @@ package es.ucm.camelup.multiplayer.client;
 import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.multiplayer.data.PaqueteDatos;
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
@@ -70,6 +71,8 @@ public class Cliente implements Runnable {
                 }
             }
         } catch (IOException e) {
+            // se perdió conexión con el servidor -> terminar partida
+            notifyObservers(new PlayerExitedEvent());
             e.printStackTrace();
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -85,6 +88,10 @@ public class Cliente implements Runnable {
     public void subscribe(EventListener el) {
         if (!observadores.contains(el))
             observadores.add(el);
+    }
+
+    public void unsubscribe(EventListener el) {
+        observadores.remove(el);
     }
 
     public void notifyObservers(Event ev) {

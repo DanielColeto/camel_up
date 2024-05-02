@@ -1,5 +1,7 @@
 package es.ucm.camelup.multiplayer.server;
 
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -31,7 +33,8 @@ public class ServerThread extends Thread {
 
 
         } catch (Exception e) {
-            e.printStackTrace();
+            // se perdió conexión con el cliente -> terminar la partida
+            printToAllClients(new PlayerExitedEvent());
         } finally {
             try {
                 output.close();
@@ -43,10 +46,14 @@ public class ServerThread extends Thread {
     }
 
     // notifica a todos los clientes de la acción
-    private void printToAllClients(Object datos) throws IOException {
-        for( ServerThread sT: threadList) {
-            sT.output.writeObject(datos);
-        }
+    private void printToAllClients(Object datos) {
+        for (ServerThread sT : threadList) {
+            try {
+                sT.output.writeObject(datos);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
+        }
     }
 }
