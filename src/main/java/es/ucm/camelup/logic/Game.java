@@ -46,7 +46,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 
     List<EventListener> observadores = new ArrayList<>();
 
-    public Game(List<Player> jugadores, GameView gameView, Long seed) {
+    public Game(List<Player> jugadores, GameView gameView, Long seed, Cliente cliente) {
         this.playerManager = new PlayerManager(jugadores);
         this.tileManager = new TileManager();
         this.camelManager = new CamelManager(tileManager, seed);
@@ -55,7 +55,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         betManager.subscribe(playerManager);
         tileManager.subscribe(playerManager);
         this.gameView = gameView;
-        this.cliente = gameView.getCliente();
+        this.cliente = cliente;
     }
 
     public void subscribe(EventListener el) {
@@ -295,7 +295,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     public boolean isGameEnded() {
     	return this.gameEnded;
     }
-    
-
-    
+    public Cliente getCliente() {
+        return cliente;
+    }
 }

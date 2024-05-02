@@ -33,8 +33,8 @@ public class MainView extends JFrame {
 
     public void initGame(List<Player> jugadores) {
         // Mostramos el tablero
-        GameView gameView = new GameView(jugadores);
-        gameView.init(this);
+        GameView gameView = new GameView(this, jugadores);
+        gameView.init();
         setView(gameView, true);
                 
         gameView.checkBots();
@@ -45,16 +45,16 @@ public class MainView extends JFrame {
 
     public void initOnlineGame(List<Player> jugadores, Cliente cliente, long seed) {
         // Mostramos el tablero
-        GameView gameView = new GameView(jugadores, cliente, seed);
-        gameView.init(this);
+        GameView gameView = new GameView(this, jugadores, cliente, seed);
+        gameView.init();
         setView(gameView, true);
     }
 
     public void loadGame(String fileName) throws IOException {
         // Mostramos el tablero
-        GameView gameView = new GameView(null);
+        GameView gameView = new GameView(this, null);
         gameView.loadGame(fileName);
-        gameView.init(this);
+        gameView.init();
         setView(gameView, true);
     }
 

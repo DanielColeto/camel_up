@@ -1,6 +1,7 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 
 import javax.swing.*;
 import java.awt.*;
@@ -142,6 +143,7 @@ public class SettingsView extends JDialog{
             public void mouseClicked(MouseEvent e) {
                 setVisible(false);
                 if (showExitDialog()) {
+                    game.getCliente().sendPackage(new PlayerExitedEvent(game.getCliente().getPlayerAlias()));
                     System.exit(0);
                     setVisible(false);
                     dispose();
@@ -191,6 +193,7 @@ public class SettingsView extends JDialog{
             public void mouseClicked(MouseEvent e) {
                 setVisible(false);
                 if (showExitDialog()) {
+                    game.getCliente().sendPackage(new PlayerExitedEvent(game.getCliente().getPlayerAlias()));
                     mainView.initFrame();
                     setVisible(false);
                     dispose();

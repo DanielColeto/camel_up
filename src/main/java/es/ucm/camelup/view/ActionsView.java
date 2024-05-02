@@ -41,8 +41,8 @@ public class ActionsView extends JPanel implements EventListener {
     	super(new BorderLayout());
 		this.game = game;
 		this.gameView = gameView;
-		if(gameView.getCliente() != null){
-			gameView.getCliente().subscribe(this);
+		if(game.isOnline()){
+			game.getCliente().subscribe(this);
 		}
         init();
     }
@@ -56,7 +56,7 @@ public class ActionsView extends JPanel implements EventListener {
 
 	private void checkClientHasTurn() {
 		if (game.isOnline() && !game.isGameEnded()) {
-			if (game.getCurrPlayer().getNetworkIdentifier().equals(gameView.getCliente().getNetworkIdentifier())) {
+			if (game.getCurrPlayer().getNetworkIdentifier().equals(game.getCliente().getNetworkIdentifier())) {
 				for (JButton btn : listaBotones) {
 					btn.setEnabled(true);
 				}
@@ -86,7 +86,7 @@ public class ActionsView extends JPanel implements EventListener {
 	}
 
 	private void anadirChat() {
-		ChatPlayerView chatView = new ChatPlayerView(gameView.getCliente());
+		ChatPlayerView chatView = new ChatPlayerView(game.getCliente());
 		chatView.setBackground(DARK_ORANGE);
 		this.add(chatView, BorderLayout.CENTER);
 	}

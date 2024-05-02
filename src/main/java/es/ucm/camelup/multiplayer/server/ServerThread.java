@@ -32,6 +32,13 @@ public class ServerThread extends Thread {
 
         } catch (Exception e) {
             e.printStackTrace();
+        } finally {
+            try {
+                output.close();
+                socket.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 

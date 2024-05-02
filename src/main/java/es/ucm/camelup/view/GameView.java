@@ -1,35 +1,40 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.events.Event;
+import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.client.Cliente;
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
 
-public class GameView extends JPanel {
+import static es.ucm.camelup.view.DialogUtils.showDialog;
+
+public class GameView extends JPanel implements EventListener {
     /**
      * Representa la vista del juego
      */
 
 	
     private Game game;
+	private MainView mainView;
     private BoardView boardView;
     private ActionsView actionsView;
     private ToolbarView toolbarView;
-    private Cliente cliente;
-    
-    
-    public GameView(List<Player> jugadores) {
-        this(jugadores, null, null);
+
+    public GameView(MainView mainView, List<Player> jugadores) {
+        this(mainView, jugadores, null, null);
     }
-	public GameView(List<Player> jugadores, Cliente cliente, Long seed) {
+	public GameView(MainView mainView, List<Player> jugadores, Cliente cliente, Long seed) {
 		super(new BorderLayout());
-		this.cliente = cliente;
-		this.game = new Game(jugadores, this, seed);
+		this.mainView = mainView;
+		cliente.subscribe(this);
+		this.game = new Game(jugadores, this, seed, cliente);
 	}
 
 	public void loadGame(String fileName) throws IOException {
@@ -37,10 +42,10 @@ public class GameView extends JPanel {
 	}
 
 
-    public void init(MainView mainView) {
+    public void init() {
         addBoard();
         addActionsPane();
-        addMenuBar(mainView);
+        addMenuBar();
     }
     
     public void checkBots() {
@@ -52,7 +57,7 @@ public class GameView extends JPanel {
         this.add(boardView, BorderLayout.CENTER);
     }
 
-    private void addMenuBar(MainView mainView) {
+    private void addMenuBar() {
         this.toolbarView = new ToolbarView(game, mainView);
         this.add(toolbarView, BorderLayout.NORTH);
     }
@@ -108,7 +113,7 @@ public class GameView extends JPanel {
 				else {
 					ganadores += ", " + p.getAlias();
 				}
-				
+
 			}
 			label.setText(label.getText() + ganadores);
 		}
@@ -133,12 +138,12 @@ public class GameView extends JPanel {
 		
 		
 	}
-	
-	
+
+
 	public void botRollDice() {
 		this.actionsView.botRollDice();
 	}
-	
+
 	public void botApostarRonda() {
 		this.actionsView.botApostarRonda();
 	}
@@ -148,7 +153,12 @@ public class GameView extends JPanel {
 	public void botPonerLoseta() {
 		this.actionsView.botPonerLoseta();
 	}
-	public Cliente getCliente() {
-		return cliente;
+
+	@Override
+	public void update(Event event) {
+		if (event instanceof PlayerExitedEvent ev) {
+			mainView.initFrame();
+			showDialog("El jugador " + ev.playerAlias + " ha desconectado. La partida ha terminado.", "INFO");
+		}
 	}
 }
