@@ -19,6 +19,7 @@ public class Cliente implements Runnable {
 
     private String playerAlias;
     private String networkIdentifier;
+    private Socket socket;
     public Cliente(String playerAlias, String networkIdentifier, String ip) {
         this.playerAlias = playerAlias;
         this.networkIdentifier = networkIdentifier;
@@ -27,7 +28,7 @@ public class Cliente implements Runnable {
 
     private void setSocketConnection(String ip) {
         try {
-            Socket socket = new Socket(ip, 9999); //Ip del servidor al que queremos conectarnos
+            socket = new Socket(ip, 9999); //Ip del servidor al que queremos conectarnos
             this.outputStream = new ObjectOutputStream(socket.getOutputStream());
             this.inputStream = new ObjectInputStream(socket.getInputStream());
             new Thread(this).start();
@@ -43,7 +44,16 @@ public class Cliente implements Runnable {
         try {
             outputStream.writeObject(data);
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
+        }
+    }
+
+    public void close() {
+        try {
+            outputStream.close();
+            socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 

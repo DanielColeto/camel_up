@@ -143,10 +143,13 @@ public class SettingsView extends JDialog{
             public void mouseClicked(MouseEvent e) {
                 setVisible(false);
                 if (showExitDialog()) {
-                    game.getCliente().sendPackage(new PlayerExitedEvent(game.getCliente().getPlayerAlias()));
-                    System.exit(0);
-                    setVisible(false);
+                    if (game.isOnline()) {
+                        String playerAlias = game.getCliente().getPlayerAlias();
+                        String playerId = game.getCliente().getNetworkIdentifier();
+                        game.getCliente().sendPackage(new PlayerExitedEvent(playerAlias, playerId));
+                    }
                     dispose();
+                    System.exit(0);
                 } else {
                     setVisible(true);
                 }
@@ -193,9 +196,12 @@ public class SettingsView extends JDialog{
             public void mouseClicked(MouseEvent e) {
                 setVisible(false);
                 if (showExitDialog()) {
-                    game.getCliente().sendPackage(new PlayerExitedEvent(game.getCliente().getPlayerAlias()));
+                    if (game.isOnline()) {
+                        String playerAlias = game.getCliente().getPlayerAlias();
+                        String playerId = game.getCliente().getNetworkIdentifier();
+                        game.getCliente().sendPackage(new PlayerExitedEvent(playerAlias, playerId));
+                    }
                     mainView.initFrame();
-                    setVisible(false);
                     dispose();
                 } else {
                     setVisible(true);

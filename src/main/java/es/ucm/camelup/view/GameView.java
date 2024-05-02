@@ -33,8 +33,9 @@ public class GameView extends JPanel implements EventListener {
 	public GameView(MainView mainView, List<Player> jugadores, Cliente cliente, Long seed) {
 		super(new BorderLayout());
 		this.mainView = mainView;
-		cliente.subscribe(this);
 		this.game = new Game(jugadores, this, seed, cliente);
+		if (cliente != null)
+			cliente.subscribe(this);
 	}
 
 	public void loadGame(String fileName) throws IOException {
@@ -157,8 +158,12 @@ public class GameView extends JPanel implements EventListener {
 	@Override
 	public void update(Event event) {
 		if (event instanceof PlayerExitedEvent ev) {
-			mainView.initFrame();
-			showDialog("El jugador " + ev.playerAlias + " ha desconectado. La partida ha terminado.", "INFO");
+			if (!game.getCliente().getNetworkIdentifier().equals(ev.playerId)) {
+				game.getCliente().close();
+				mainView.initFrame();
+				showDialog("El jugador " + ev.playerAlias + " ha desconectado. La partida ha terminado.", "INFO");
+
+			}
 		}
 	}
 }

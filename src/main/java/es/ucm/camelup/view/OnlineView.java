@@ -8,13 +8,9 @@ import es.ucm.camelup.multiplayer.server.Servidor;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.io.IOException;
 import java.net.InetAddress;
-import java.net.URI;
 import java.net.UnknownHostException;
 import java.util.List;
 
@@ -232,6 +228,8 @@ public class OnlineView extends JPanel {
 	}
 
 	public void serverStartGame(List<Player> players) {
+		// ya nadie se va a unir, cerramos el servidor de invitación, para cuando alguien cree otra partida se pueda hacer
+		servidor.closeJoinServer();
 		long seed = System.currentTimeMillis();
 		cliente.sendPackage(new StartGameEvent(players, seed));
 	}
