@@ -15,8 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
-import static es.ucm.camelup.properties.GameProperties.GAME_TITLE;
+import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class WelcomeView extends JPanel {
@@ -25,7 +24,7 @@ public class WelcomeView extends JPanel {
      * Permite empezar el juego
      */
     private MainView mainView;
-    Color optionHoverColor = new Color(250,235,190);
+    Color optionHoverColor = LIGHT_ORANGE;
     Color optionNormalColor = Color.BLACK;
 
     public WelcomeView(MainView mainView) {
@@ -36,7 +35,7 @@ public class WelcomeView extends JPanel {
 
     private void init() {
         this.setPreferredSize(new Dimension(500, 250));
-        this.setBackground(new Color(251,176,92));
+        this.setBackground(DARK_ORANGE);
         // Añade las partes visuales de la ventana
 
         // Titulo
@@ -53,7 +52,7 @@ public class WelcomeView extends JPanel {
         buttonMenu.add(loadOption());
         buttonMenu.add(settingsOption());
         
-        buttonMenu.setBackground(new Color(251,176,92));
+        buttonMenu.setBackground(DARK_ORANGE);
         
         this.add(buttonMenu, BorderLayout.CENTER);
     }

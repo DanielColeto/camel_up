@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
+
 public class PutTileView extends JDialog{
 	
 	private JLayeredPane TileView;
@@ -57,7 +59,7 @@ public class PutTileView extends JDialog{
     	losetas.setPreferredSize(new Dimension(100, 200));
     	losetas.setOpaque(false);
     	
-    	this.getContentPane().setBackground(new Color(251,176,92));
+    	this.getContentPane().setBackground(DARK_ORANGE);
     	
         for (Integer img_casilla = 1; img_casilla < 17; img_casilla++) { //Creamos una matriz con las distintas losetas que se pueden selecionar
         	

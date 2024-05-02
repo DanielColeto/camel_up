@@ -19,6 +19,9 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
+import static es.ucm.camelup.properties.GameProperties.LIGHT_ORANGE;
+
 public class ActionsView extends JPanel implements EventListener {
     /**
      * Representa la vista encargada de mostrar las acciones
@@ -84,7 +87,7 @@ public class ActionsView extends JPanel implements EventListener {
 
 	private void anadirChat() {
 		ChatPlayerView chatView = new ChatPlayerView(gameView.getCliente());
-		chatView.setBackground(new Color(251,176,92));
+		chatView.setBackground(DARK_ORANGE);
 		this.add(chatView, BorderLayout.CENTER);
 	}
 	public void repaintPlayer() {
@@ -100,7 +103,7 @@ public class ActionsView extends JPanel implements EventListener {
 		acciones.add(crearPonerLosetaBtn());
 		acciones.add(crearApostarRondaBtn());
 		acciones.add(crearApostarPartidaBtn());
-		acciones.setBackground(new Color(250,235,190));
+		acciones.setBackground(LIGHT_ORANGE);
 		acciones.setPreferredSize(new Dimension(170, 0));
 		this.add(acciones,BorderLayout.WEST);
 		checkClientHasTurn();

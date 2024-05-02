@@ -9,6 +9,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
 import static es.ucm.camelup.properties.GameProperties.DEFAULT_CAMELS;
 
 
@@ -32,7 +33,7 @@ public class RollDiceView extends JPanel{
 	}
   
 	private void init() {
-    	this.setBackground(new Color(251,176,92));
+    	this.setBackground(DARK_ORANGE);
         mostrarResultado();
         this.repaint();
         this.revalidate();

@@ -13,7 +13,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+import static es.ucm.camelup.properties.GameProperties.*;
 
 public class LobbyView extends JPanel implements EventListener {
     private JLabel label;
@@ -27,7 +27,7 @@ public class LobbyView extends JPanel implements EventListener {
 
     public LobbyView(OnlineView onlineView, boolean guest, String serverIp) {
         super(new BorderLayout());
-        this.setBackground(new Color(251,176,92));
+        this.setBackground(DARK_ORANGE);
         this.onlineView = onlineView;
         this.guest = guest;
         init(serverIp);
@@ -37,17 +37,17 @@ public class LobbyView extends JPanel implements EventListener {
         serverLbl.setEditable(false);
         serverLbl.setBackground(null);
         serverLbl.setBorder(null);
-        serverLbl.setBackground(new Color(251,176,92));
+        serverLbl.setBackground(DARK_ORANGE);
         serverLbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 20));
         this.add(serverLbl, BorderLayout.NORTH);
 
         label = new JLabel("JUGADORES CONECTADOS: 0");
-        label.setBackground(new Color(251,176,92));
+        label.setBackground(DARK_ORANGE);
         label.setFont(new Font(FONT_FAMILY, Font.PLAIN, 14));
         this.add(label, BorderLayout.CENTER);
         
         startBtn = new JButton("Start");
-        startBtn.setBackground(new Color(250,235,190));
+        startBtn.setBackground(LIGHT_ORANGE);
         startBtn.setEnabled(false);
         
         if (guest) {

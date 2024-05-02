@@ -12,6 +12,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
+import static es.ucm.camelup.properties.GameProperties.LIGHT_ORANGE;
+
 public class ChatPlayerView extends JPanel implements ActionListener, EventListener {
 	
 	private JTextArea chat; //Muestra como se va desarrollando la partida y los msg de los jugadores
@@ -34,7 +37,7 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 		
 		chat = new JTextArea(8,16);
 		chat.setEditable(false);
-		chat.setBackground(new Color(250,235,190));
+		chat.setBackground(LIGHT_ORANGE);
 		
 		Border border = BorderFactory.createLineBorder(Color.BLACK);
 		chat.setBorder(BorderFactory.createCompoundBorder(border,
@@ -48,7 +51,7 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 		JPanel bottom = new JPanel(new BorderLayout());
 		msgJugador = new JTextField("");
 		msgJugador.addActionListener(this);
-		msgJugador.setBackground(new Color(250,235,190));
+		msgJugador.setBackground(LIGHT_ORANGE);
 		Border borderMsg = BorderFactory.createLineBorder(Color.BLACK);
 		msgJugador.setBorder(BorderFactory.createCompoundBorder(borderMsg,
 	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
@@ -58,13 +61,13 @@ public class ChatPlayerView extends JPanel implements ActionListener, EventListe
 
 		enviarBtn.addActionListener(this);
 		
-		enviarBtn.setBackground(new Color(251,176,92));
+		enviarBtn.setBackground(DARK_ORANGE);
 		Border borderBtn = BorderFactory.createLineBorder(Color.BLACK);
 		enviarBtn.setBorder(BorderFactory.createCompoundBorder(borderBtn,
 	            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 		
 		bottom.add(enviarBtn, BorderLayout.EAST);
-		bottom.setBackground(new Color(251,176,92));
+		bottom.setBackground(DARK_ORANGE);
 		
 		add(bottom, BorderLayout.SOUTH);
 	}

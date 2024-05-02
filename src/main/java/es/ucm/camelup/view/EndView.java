@@ -5,6 +5,8 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import javax.swing.*;
 import java.awt.*;
 
+import static es.ucm.camelup.properties.GameProperties.LIGHT_ORANGE;
+
 public class EndView extends JPanel{
 	private Camel winner;
 	private Camel loser;
@@ -17,7 +19,7 @@ public class EndView extends JPanel{
 	}
 	
 	private void init() {
-		this.setBackground(new Color(250,235,190));
+		this.setBackground(LIGHT_ORANGE);
 
         this.setPreferredSize(new Dimension(300, 300));
         this.setBorder(BorderFactory.createLineBorder(Color.black));

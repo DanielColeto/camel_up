@@ -8,6 +8,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
+
 public class CirculosView extends JPanel implements EventListener {
     private static final Integer ladoCirculo = 50;
 	private CamelColor color;
@@ -15,7 +17,7 @@ public class CirculosView extends JPanel implements EventListener {
     private Integer ladoPanel;
 
     public CirculosView(CamelColor color, boolean relleno, Integer ladoPanel) {
-        this.setBackground(new Color(251,176,92));
+        this.setBackground(DARK_ORANGE);
         this.color = color;
         this.relleno = relleno; 
         this.ladoPanel = ladoPanel;

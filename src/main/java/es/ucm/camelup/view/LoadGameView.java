@@ -25,6 +25,7 @@ public class LoadGameView extends JPanel {
 
     private void addSavedGames() {
         JPanel container = new JPanel(new GridLayout(MAX_SAVED,1));
+        container.setBackground(DARK_ORANGE);
         fillContainer(container);
         this.add(container, BorderLayout.CENTER);
     }
@@ -32,7 +33,10 @@ public class LoadGameView extends JPanel {
     private void fillContainer(JPanel container) {
         List<LocalDateTime> fileNames = getSavedFiles();
         for (int i = 0; i < MAX_SAVED; i++) {
+            JPanel panel = new JPanel(new BorderLayout());
+            panel.setBackground(DARK_ORANGE);
             JButton slot = new JButton();
+            panel.add(slot, BorderLayout.CENTER);
             String title = "SLOT " + (i + 1);
             String slotInfo = "VACIO";
             slot.setEnabled(false); // no se puede hacer click
@@ -45,18 +49,33 @@ public class LoadGameView extends JPanel {
                         welcomeView.loadSelectedGame(savedFile);
                     }
                 });
+
+                String imagePath = "/imagenes/auxiliares/modificacion/trash.png";
+                ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+                Image image = icono.getImage(); // transform it
+                Image newimg = image.getScaledInstance(25, 25,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+                icono = new ImageIcon(newimg);  // transform it back
+
+                JButton avatar = new JButton(icono);
+                avatar.addActionListener(new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+
+                        welcomeView.loadSelectedGame(savedFile);
+                    }
+                });
+                panel.add(avatar, BorderLayout.EAST);
             }
             slot.setText(title + " - " + slotInfo);
             slot.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 
-
-            container.add(slot);
+            container.add(panel);
         }
     }
 
     private void addButtons() {
         JButton cancel = new JButton("VOLVER");
         JPanel bar = new JPanel(new BorderLayout());
+        bar.setBackground(DARK_ORANGE);
         bar.add(cancel, BorderLayout.WEST);
         cancel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

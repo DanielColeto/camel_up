@@ -18,7 +18,7 @@ import java.net.URI;
 import java.net.UnknownHostException;
 import java.util.List;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class OnlineView extends JPanel {
@@ -30,7 +30,7 @@ public class OnlineView extends JPanel {
 		Servidor servidor;
 		String serverIp;
 		
-		Color optionHoverColor = new Color(250,235,190);
+		Color optionHoverColor = LIGHT_ORANGE;
 	    Color optionNormalColor = Color.BLACK;
 
 	    public OnlineView(MainView mainView) {
@@ -48,7 +48,7 @@ public class OnlineView extends JPanel {
 	    	addNickTextField();
 	    	addBtns();
 	    	
-	    	view.setBackground(new Color(251,176,92));
+	    	view.setBackground(DARK_ORANGE);
 	        this.add(this.view);
 	        this.repaint();
 	        this.revalidate();
@@ -65,13 +65,13 @@ public class OnlineView extends JPanel {
 	        msgGameNme.setHorizontalAlignment(SwingConstants.CENTER);
 	        
 	        ipHost = new JTextField("127.0.0.1", 15);
-	        ipHost.setBackground(new Color(250,235,190));
+	        ipHost.setBackground(LIGHT_ORANGE);
 	        
 	        panel.add(msgGameNme);
 	        panel.add(ipHost);
 	        
 	        //panel.setBounds(20, -10, 300, 80);
-	        panel.setBackground(new Color(251,176,92));
+	        panel.setBackground(DARK_ORANGE);
 	        this.view.add(panel);
 	    }
 	    
@@ -83,13 +83,13 @@ public class OnlineView extends JPanel {
 		        msgNick.setHorizontalAlignment(SwingConstants.CENTER);
 		        
 		        nick = new JTextField("player", 15);
-		        nick.setBackground(new Color(250,235,190));
+		        nick.setBackground(LIGHT_ORANGE);
 		        
 		        panel.add(msgNick);
 		        panel.add(nick);
 		        
 		        //panel.setBounds(80, 60, 180, 80);
-		        panel.setBackground(new Color(251,176,92));
+		        panel.setBackground(DARK_ORANGE);
 		        this.view.add(panel);
 	    }
 	    
@@ -174,7 +174,7 @@ public class OnlineView extends JPanel {
 	    	JPanel bottomBar = new JPanel(new BorderLayout());
 	    	bottomBar.add(addCreateGameLabel(), BorderLayout.WEST);
 	    	bottomBar.add(addJoinGameLabel(), BorderLayout.EAST);
-	    	bottomBar.setBackground(new Color(251,176,92));
+	    	bottomBar.setBackground(DARK_ORANGE);
 	    	
 	    	view.add(bottomBar);
 	    }

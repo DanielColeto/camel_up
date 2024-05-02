@@ -13,8 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static es.ucm.camelup.properties.GameProperties.NUM_CELLS;
-import static es.ucm.camelup.properties.GameProperties.NUM_CELLS_PAGE;
+import static es.ucm.camelup.properties.GameProperties.*;
 
 public class BoardView extends JPanel {
     Integer currentPage;
@@ -43,14 +42,14 @@ public class BoardView extends JPanel {
 
     private void initBottomBar() {
         this.bottomBar = new JPanel(new BorderLayout());
-        this.bottomBar.setBackground(new Color(251,176,92));
+        this.bottomBar.setBackground(DARK_ORANGE);
         this.add(bottomBar, BorderLayout.SOUTH);
     }
 
     private void initBoard() {
         this.currentPage = 0;
         this.board = new JPanel(new GridLayout(2, NUM_CELLS_PAGE));
-        this.board.setBackground(new Color(251,176,92));
+        this.board.setBackground(DARK_ORANGE);
         this.add(board, BorderLayout.CENTER);
         addLayeredCells();
     }
@@ -135,7 +134,7 @@ public class BoardView extends JPanel {
         RondaView rondaView = new RondaView(game.getCurrentStage());
         rondaView.setPreferredSize(new Dimension(250, 100));
         game.subscribe(rondaView);
-        rondaView.setBackground(new Color(251,176,92));
+        rondaView.setBackground(DARK_ORANGE);
         
         container.add(rondaView);
 
@@ -151,7 +150,7 @@ public class BoardView extends JPanel {
                 container.add(camello);
             }
         }
-        container.setBackground(new Color(251,176,92));
+        container.setBackground(DARK_ORANGE);
         bottomBar.add(container, BorderLayout.WEST);
     }
 

@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
+import static es.ucm.camelup.properties.GameProperties.LIGHT_ORANGE;
 
 public class PlayerView extends JPanel {
     /**
@@ -30,7 +31,7 @@ public class PlayerView extends JPanel {
         if (isCurrent) { // si el jugador tiene turno - colorearlo de otra forma
             this.setBackground(Color.orange);
         } else {
-            this.setBackground(new Color(250,235,190));
+            this.setBackground(LIGHT_ORANGE);
         }
         //Icon icono = new ImageIcon(getClass().getResource("/imagenes/jugadores/arab_avatar.png"));
         String imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + ".png";
@@ -70,7 +71,7 @@ public class PlayerView extends JPanel {
         if (isCurrent) {
             this.setBackground(Color.orange);
         } else {
-            this.setBackground(new Color(250,235,190));
+            this.setBackground(LIGHT_ORANGE);
         }
         this.revalidate();
         this.repaint();

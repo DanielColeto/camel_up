@@ -7,6 +7,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
+
 public class ToolbarView extends JPanel {
     /**
      * Represental la vista del menu superior
@@ -27,7 +29,7 @@ public class ToolbarView extends JPanel {
 
     private void init() {
         this.setBorder(BorderFactory.createLineBorder(Color.black));
-        this.setBackground(new Color(251,176,92));
+        this.setBackground(DARK_ORANGE);
         JButton settings = new JButton("Ajustes");
         settings.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
