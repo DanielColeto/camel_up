@@ -15,6 +15,7 @@ public class MainView extends JFrame {
     /**
      * La vista principal que controla las otras vistas
       */
+	private Clip musicClip;
     public MainView(){
         super(GAME_ALIAS);
         initFrame();
@@ -81,14 +82,55 @@ public class MainView extends JFrame {
         this.setLocation(dim.width/2-this.getWidth()/2, dim.height/2-this.getHeight()/2);
     }
     
+    
     private void addMusic() {
-    	  try {
-              AudioInputStream audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/audioJuego/musica.wav"));
-              Clip clip = AudioSystem.getClip();
-              clip.open(audioStream);
-              clip.loop(Clip.LOOP_CONTINUOUSLY); 
-          } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
-              e.printStackTrace();
-          }
+        try {
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(getClass().getResource("/audioJuego/musica.wav"));
+            musicClip = AudioSystem.getClip();  // Usar la referencia de la clase
+            musicClip.open(audioStream);
+            musicClip.loop(Clip.LOOP_CONTINUOUSLY); 
+        } catch (UnsupportedAudioFileException | LineUnavailableException | IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void toggleMusic(boolean on) {
+        if (musicClip != null) {
+            if (on) {
+                if (!musicClip.isRunning()) {
+                    musicClip.start();
+                }
+            } else {
+                if (musicClip.isRunning()) {
+                    musicClip.stop();
+                }
+            }
+        }
+    }
+    //public void setVolume(float volume) {
+        //if (musicClip != null) {
+            //FloatControl gainControl = (FloatControl) musicClip.getControl(FloatControl.Type.MASTER_GAIN);
+            //float dB = (float) (Math.log(volume <= 0.0 ? 0.0001 : volume) / Math.log(10.0) * 20.0);
+            //gainControl.setValue(dB);
+        //}
+    //}
+    public void setVolume(float volume) {
+        if (musicClip != null) {
+            FloatControl gainControl = (FloatControl) musicClip.getControl(FloatControl.Type.MASTER_GAIN);
+            float maxGain = gainControl.getMaximum();  // Obtén el máximo ganancia permitida
+
+            // Aquí podrías decidir aumentar más allá del 0 dB si el hardware lo permite
+            // Por ejemplo, permitir que el volumen máximo sea el 50% más alto del máximo de gain
+            float extraGain = maxGain > 0 ? maxGain * 0.5f : 0;  // Aumenta hasta un 50% del máximo si es positivo
+
+            // Calcula el dB desde el porcentaje del volumen
+            float dB = (float) (Math.log(volume <= 0.0 ? 0.0001 : volume) / Math.log(10.0) * 20.0);
+            dB += extraGain;  // Añade el extraGain si deseas más volumen
+
+            // Asegúrate de no exceder los límites permitidos
+            dB = Math.min(dB, maxGain);
+
+            gainControl.setValue(dB);
+        }
     }
 }
