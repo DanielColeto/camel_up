@@ -11,11 +11,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-
-import es.ucm.camelup.view.OnlineView;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 
@@ -147,9 +144,10 @@ public class OnlineOrLocalView extends JPanel{
     private void panelSelectNumeroDeJugadores() {
     	this.removeAll();
     	this.setBorder(new EmptyBorder(10, 20, 20, 20));
-    	JPanel selectPlayers = new JPanel(new GridLayout(2,2,10,10));
+    	JPanel selectPlayers = new JPanel(new GridLayout(1,4,10,10));
     	for(Integer i = 2; i <=5; i++) {
-    		JButton boton = new JButton(i + " JUGADORES");
+    		JButton boton = new JButton(String.valueOf(i));
+            boton.setFont(new Font("Serif", Font.BOLD, 30));
     		boton.setForeground(Color.BLUE);
     		selectPlayers.add(boton);
     		Integer num_jugadores = i;
@@ -164,11 +162,11 @@ public class OnlineOrLocalView extends JPanel{
     	selectPlayers.setBackground(DARK_ORANGE);
     	this.add(selectPlayers,BorderLayout.CENTER);
     	
-    	JLabel num_jugLabel = new JLabel("ELECCIÓN NÚMERO DE JUGADORES");
-    	num_jugLabel.setForeground(Color.MAGENTA);
+    	JLabel num_jugLabel = new JLabel("NÚMERO DE JUGADORES");
+    	num_jugLabel.setForeground(Color.black);
         num_jugLabel.setBorder(new EmptyBorder(0, 0, 20, 0));
         num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
-		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+		num_jugLabel.setFont(new Font(FONT_FAMILY, Font.BOLD, 20));
     	this.add(num_jugLabel, BorderLayout.NORTH);
     	// boton para volver atras
 

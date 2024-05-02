@@ -2,23 +2,16 @@ package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
 
-
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ItemEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 import static es.ucm.camelup.properties.GameProperties.*;
-import static es.ucm.camelup.view.DialogUtils.showDialog;
-import java.awt.event.ItemEvent;
-import javax.swing.event.ChangeListener;
-import javax.swing.event.ChangeEvent;
-import javax.sound.sampled.FloatControl;
 
 
 public class SettingsView extends JDialog{
@@ -29,6 +22,7 @@ public class SettingsView extends JDialog{
     
     Color optionHoverColor = LIGHT_ORANGE;
     Color optionNormalColor = Color.BLACK;
+    Font optFont = new Font(FONT_FAMILY, Font.PLAIN, 18);
     
     private static float lastVolumeLevel = 75;
 
@@ -40,44 +34,52 @@ public class SettingsView extends JDialog{
 	
     private void init() {
     	//Configuramos la nueva ventana
-		this.setSize(new Dimension(500, 350));
+		this.setSize(new Dimension(500, 300));
 	    this.setLocationRelativeTo(null);
 	    this.setBackground(DARK_ORANGE);
 	    
 	    String title = "Ajustes";
 	    this.setTitle(title);
-         
-    	view = new JPanel(new GridLayout(4,1));
-    	
+
     	this.getContentPane().setBackground(DARK_ORANGE);
-    	
+    	/*
     	JLabel titleLabel = new JLabel(GAME_TITLE);
         titleLabel.setPreferredSize(new Dimension(500, 50));
         titleLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 32));
         // Centramos
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        
-        view.add(addRulesLabel());
-        if(!game.isOnline() && !game.isGameEnded()) {
-            view.add(addSaveGameLabel());
-        } 
-        view.add(addRestartLabel());
-        view.add(addExitLabel());
-        view.add(addAudioLabel());
-        
-        view.setBackground(DARK_ORANGE);
-        
-        this.add(view);
+        */
+        setButtonsList();
         
         setModal(true);
         setVisible(true);
     }
-    
+
+    public void setButtonsList() {
+        if (view != null) {
+            remove(view);
+        }
+        view = new JPanel(new GridLayout(5,1));
+
+        view.add(addRulesLabel());
+        if(!game.isOnline() && !game.isGameEnded()) {
+            view.add(addSaveGameLabel());
+        }
+        view.add(addRestartLabel());
+        view.add(addExitLabel());
+        view.add(addAudioLabel());
+
+        view.setBackground(DARK_ORANGE);
+
+        this.add(view);
+        revalidate();
+        repaint();
+    }
     private JLabel addRulesLabel() {
         JLabel lbl = new JLabel("REGLAS");
         lbl.setForeground(optionNormalColor);
 
-        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setFont(optFont);
         lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
         lbl.setPreferredSize(new Dimension(100, 50));
@@ -130,7 +132,7 @@ public class SettingsView extends JDialog{
         JLabel lbl = new JLabel("CERRAR APLICACION");
         lbl.setForeground(optionNormalColor);
 
-        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setFont(optFont);
         lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
         lbl.setPreferredSize(new Dimension(100, 50));
@@ -170,7 +172,7 @@ public class SettingsView extends JDialog{
         JLabel lbl = new JLabel("SALIR PARTIDA");
         lbl.setForeground(optionNormalColor);
 
-        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setFont(optFont);
         lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
         lbl.setPreferredSize(new Dimension(100, 50));
@@ -210,21 +212,24 @@ public class SettingsView extends JDialog{
         JLabel lbl = new JLabel("GUADAR PARTIDA");
         lbl.setForeground(optionNormalColor);
 
-        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setFont(optFont);
         lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
         lbl.setPreferredSize(new Dimension(100, 50));
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-            	try {
-                    game.saveGame(LocalDateTime.now().format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json");
-                    showDialog("La partida se ha guardado correctamente", "INFO");
+                addSaveView();
+                /*
+                try {
+                    //game.saveGame(LocalDateTime.now().format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json");
+                    //showDialog("La partida se ha guardado correctamente", "INFO");
                 } catch (IOException ex) {
                     showDialog(ex.getMessage(), "ERROR");
                 }
-            	setVisible(false);
+                setVisible(false);
                 dispose();
+                */
             }
 
             @Override
@@ -250,11 +255,19 @@ public class SettingsView extends JDialog{
 
         return lbl;
     }
+
+    private void addSaveView() {
+        remove(view);
+        view = new SaveGameView(this, game);
+        add(view);
+        revalidate();
+        repaint();
+    }
     private JLabel addAudioLabel() {
-    	 JLabel lbl = new JLabel("Ajustes de Audio");
+    	 JLabel lbl = new JLabel("AJUSTES DE AUDIO");
          lbl.setForeground(optionNormalColor);
          
-         lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+         lbl.setFont(optFont);
          lbl.setHorizontalAlignment(SwingConstants.CENTER);
 
          lbl.setPreferredSize(new Dimension(100, 50));
