@@ -20,6 +20,7 @@ import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
 import es.ucm.camelup.multiplayer.events.RoundBetEvent;
+import es.ucm.camelup.multiplayer.events.GameBetEvent;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
@@ -124,6 +125,9 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         bet.playerId = getCurrPlayer().getPlayerId(); // especifica dueño de la apuesta
         boolean success = betManager.placeGameBet(bet);
         if (success) {
+        	if (cliente != null) {
+            	cliente.sendPackage(new GameBetEvent(bet.playerId, bet.camelColor, bet.forWin));
+            }
             playerManager.nextPlayer();
         }
         return success;

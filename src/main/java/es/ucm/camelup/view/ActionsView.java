@@ -12,6 +12,7 @@ import es.ucm.camelup.multiplayer.events.ClientActionEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
 import es.ucm.camelup.multiplayer.events.RoundBetEvent;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
+import es.ucm.camelup.multiplayer.events.GameBetEvent;
 import es.ucm.camelup.properties.GameProperties;
 
 import javax.swing.*;
@@ -332,6 +333,16 @@ public class ActionsView extends JPanel implements EventListener {
 		game.placeRoundBet(bet);
 		this.repaintView();
 	}
+    
+    public void multiplayerGameBetUpdate(String playerId, CamelColor camelColor, boolean forWin) {
+    	Bet bet = new Bet();
+    	bet.playerId = playerId;
+    	bet.camelColor = camelColor;
+    	bet.forWin = forWin;
+    	
+		game.placeGameBet(bet);
+		this.repaintView();
+	}
 
 	@Override
 	public void update(Event event) {
@@ -348,6 +359,10 @@ public class ActionsView extends JPanel implements EventListener {
 					RoundBetEvent roundBetEvent = (RoundBetEvent) ev;
 					multiplayerRoundBetUpdate(roundBetEvent.playerId, roundBetEvent.getCamelColor());
 				} 
+				else if(ev instanceof GameBetEvent) {
+					GameBetEvent gameBetEvent = (GameBetEvent) ev;
+					multiplayerGameBetUpdate(gameBetEvent.playerId, gameBetEvent.getCamelColor(), gameBetEvent.isForWin());
+				}
 				
 			}
 		}
