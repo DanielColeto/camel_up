@@ -68,8 +68,8 @@ public class SettingsView extends JDialog{
             view.add(addSaveGameLabel());
         }
         view.add(addRestartLabel());
-        view.add(addExitLabel());
         view.add(addAudioLabel());
+        view.add(addExitLabel());
 
         view.setBackground(DARK_ORANGE);
 

@@ -140,7 +140,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         boolean success = betManager.placeRoundBet(bet);
         if (success) {
         	if (cliente != null) {
-            	cliente.sendPackage(new RoundBetEvent(bet.playerId, bet.camelColor, bet.forWin));
+            	cliente.sendPackage(new RoundBetEvent(bet.playerId, bet.camelColor));
             }
             playerManager.nextPlayer();
         }

@@ -1,6 +1,7 @@
 package es.ucm.camelup.view;
 
 import es.ucm.camelup.logic.Game;
+import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.logic.exceptions.TileException;
@@ -9,6 +10,7 @@ import es.ucm.camelup.logic.gameObjects.Camel;
 import es.ucm.camelup.logic.gameObjects.Tile;
 import es.ucm.camelup.multiplayer.events.ClientActionEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
+import es.ucm.camelup.multiplayer.events.RoundBetEvent;
 import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.properties.GameProperties;
 
@@ -121,27 +123,10 @@ public class ActionsView extends JPanel implements EventListener {
 
 		tirarDadoBtn.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				rollDiceAnimation();
-
-				//gameView.repaintViews();
-				//devolverBotones();
-				/*
-				Timer swingTimer = new Timer(10, new ActionListener() {
-		            @Override
-		            public void actionPerformed(ActionEvent e) {
-		                
-		                
-		            	gameView.repaintViews();
-		                // Detén el temporizador si no necesitas más ejecuciones repetidas
-		                ((Timer) e.getSource()).stop();
-		            }
-		        });
-				*/
-				
-				
+				rollDiceAnimation();		
 			}
 		});
-		//
+		
 		return tirarDadoBtn;
 	}
     
@@ -339,15 +324,14 @@ public class ActionsView extends JPanel implements EventListener {
     	gameView.repaintViews();
     }
     
-    /*public void multiplayerRoundBetUpdate(String playerId, CamelColor camelColor, boolean forWin) {
+    public void multiplayerRoundBetUpdate(String playerId, CamelColor camelColor) {
     	Bet bet = new Bet();
     	bet.playerId = playerId;
     	bet.camelColor = camelColor;
-    	bet.forWin = forWin;
     	
 		game.placeRoundBet(bet);
-		gameView.repaintViews();
-	}*/
+		this.repaintView();
+	}
 
 	@Override
 	public void update(Event event) {
@@ -360,10 +344,10 @@ public class ActionsView extends JPanel implements EventListener {
 					PutTileEvent putTileEvent = (PutTileEvent) ev;
 					multiplayerPutTileUpdate(putTileEvent.getCasilla(), putTileEvent.isAhead());
 				} 
-				/*else if(ev instanceof RoundBetEvent) {
+				else if(ev instanceof RoundBetEvent) {
 					RoundBetEvent roundBetEvent = (RoundBetEvent) ev;
-					multiplayerRoundBetUpdate(roundBetEvent.playerId, roundBetEvent.getCamelColor(), roundBetEvent.isForWin());
-				} */
+					multiplayerRoundBetUpdate(roundBetEvent.playerId, roundBetEvent.getCamelColor());
+				} 
 				
 			}
 		}
