@@ -158,10 +158,10 @@ public class GameView extends JPanel implements EventListener {
 	@Override
 	public void update(Event event) {
 		if (event instanceof PlayerExitedEvent ev) {
+			game.getCliente().close();
+			// unsubscribe para no recibir el mismo evento dos veces
+			game.getCliente().unsubscribe(this);
 			if (!game.getCliente().getNetworkIdentifier().equals(ev.playerId)) {
-				game.getCliente().close();
-				// unsubscribe para no recibir el mismo evento dos veces
-				game.getCliente().unsubscribe(this);
 				mainView.initFrame();
 				String alias = ev.playerAlias == null ? "Un jugador" : ev.playerAlias;
 				showDialog(alias + " se ha desconectado. La partida ha terminado.", "INFO");
