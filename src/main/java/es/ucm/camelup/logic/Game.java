@@ -109,12 +109,17 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     	playerManager.rollMoney();
     	Pair<String, Integer> pair = camelManager.tirarDado();
 
-        if (cliente != null) {
+        if (currClientTurn()) {
             cliente.sendPackage(new RollDiceEvent(getCurrPlayer().getPlayerId()));
         }
 
         playerManager.nextPlayer();
         return pair;
+    }
+
+    // Devuelve true si el cliente actual tiene el turno (para ONLINE solo)
+    private boolean currClientTurn() {
+        return cliente != null && getCurrPlayer().getNetworkIdentifier().equals(cliente.getNetworkIdentifier());
     }
 
     /**
@@ -126,9 +131,9 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         bet.playerId = getCurrPlayer().getPlayerId(); // especifica dueño de la apuesta
         boolean success = betManager.placeGameBet(bet);
         if (success) {
-        	if (cliente != null) {
+        	if (currClientTurn()) {
             	cliente.sendPackage(new GameBetEvent(bet.playerId, bet.camelColor, bet.forWin));
-            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, bet.playerId + "ha apostado por partida"));
+            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, "HA APOSTADO POR PARTIDA"));
             }
             playerManager.nextPlayer();
         }
@@ -145,9 +150,9 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         bet.playerId = getCurrPlayer().getPlayerId(); // especifica dueño de la apuesta
         boolean success = betManager.placeRoundBet(bet);
         if (success) {
-        	if (cliente != null) {
+        	if (currClientTurn()) {
             	cliente.sendPackage(new RoundBetEvent(bet.playerId, bet.camelColor));
-            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, bet.playerId + "ha apostado por ronda"));
+            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, "HA APOSTADO POR RONDA"));
 
             }
             playerManager.nextPlayer();
@@ -159,7 +164,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     {
         if (!camelManager.positionHasCamel(tile.position)) {
             tileManager.addTile(tile, getCurrPlayer());
-            if (cliente != null) {
+            if (currClientTurn()) {
             	cliente.sendPackage(new PutTileEvent(getCurrPlayer().getPlayerId(), tile.position, tile.ahead));
             }
             playerManager.nextPlayer();
