@@ -111,6 +111,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
 
         if (currClientTurn()) {
             cliente.sendPackage(new RollDiceEvent(getCurrPlayer().getPlayerId()));
+        	cliente.sendPackage(new ChatMessageEvent("JUEGO", cliente.getPlayerAlias() + " ha tirado el dado"));
         }
 
         playerManager.nextPlayer();
@@ -133,7 +134,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         if (success) {
         	if (currClientTurn()) {
             	cliente.sendPackage(new GameBetEvent(bet.playerId, bet.camelColor, bet.forWin));
-            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, "HA APOSTADO POR PARTIDA"));
+            	cliente.sendPackage(new ChatMessageEvent("JUEGO", cliente.getPlayerAlias() + " ha apostado por partida"));
             }
             playerManager.nextPlayer();
         }
@@ -152,7 +153,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         if (success) {
         	if (currClientTurn()) {
             	cliente.sendPackage(new RoundBetEvent(bet.playerId, bet.camelColor));
-            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, "HA APOSTADO POR RONDA"));
+            	cliente.sendPackage(new ChatMessageEvent("JUEGO", cliente.getPlayerAlias() + " ha apostado por ronda"));
 
             }
             playerManager.nextPlayer();
@@ -166,6 +167,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
             tileManager.addTile(tile, getCurrPlayer());
             if (currClientTurn()) {
             	cliente.sendPackage(new PutTileEvent(getCurrPlayer().getPlayerId(), tile.position, tile.ahead));
+            	cliente.sendPackage(new ChatMessageEvent("JUEGO", cliente.getPlayerAlias() + " ha puesto una loseta"));
             }
             playerManager.nextPlayer();
         } else {
