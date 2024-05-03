@@ -21,6 +21,7 @@ import es.ucm.camelup.multiplayer.events.RollDiceEvent;
 import es.ucm.camelup.multiplayer.events.PutTileEvent;
 import es.ucm.camelup.multiplayer.events.RoundBetEvent;
 import es.ucm.camelup.multiplayer.events.GameBetEvent;
+import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
@@ -127,6 +128,7 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         if (success) {
         	if (cliente != null) {
             	cliente.sendPackage(new GameBetEvent(bet.playerId, bet.camelColor, bet.forWin));
+            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, bet.playerId + "ha apostado por partida"));
             }
             playerManager.nextPlayer();
         }
@@ -145,6 +147,8 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
         if (success) {
         	if (cliente != null) {
             	cliente.sendPackage(new RoundBetEvent(bet.playerId, bet.camelColor));
+            	cliente.sendPackage(new ChatMessageEvent(bet.playerId, bet.playerId + "ha apostado por ronda"));
+
             }
             playerManager.nextPlayer();
         }
