@@ -25,6 +25,10 @@ import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
+import javax.swing.*;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -282,28 +286,42 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     */
     public void checkBots() {
     	if(this.getCurrPlayer().isBot()) {
+    		/*
     		try {
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-    		
-    		
+			*/
     		int accionAleatoria = this.playerManager.accionBot(this);
     		
-    		if(accionAleatoria == 0) {
-    			this.gameView.botRollDice();
-    		}
-    		else if(accionAleatoria == 1) {
-    			this.gameView.botApostarRonda();
-    		}
-    		else if(accionAleatoria == 2) {
-    			this.gameView.botApostarPartida();
-    		}
-    		else if(accionAleatoria == 3){
-    			this.gameView.botPonerLoseta();
-    		}
+    		
+    		
+    		Timer swingTimer = new Timer(1000, new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                	if(accionAleatoria == 0) {
+            			gameView.botRollDice();
+            		}
+            		else if(accionAleatoria == 1) {
+            			gameView.botApostarRonda();
+            		}
+            		else if(accionAleatoria == 2) {
+            			gameView.botApostarPartida();
+            		}
+            		else if(accionAleatoria == 3){
+            			gameView.botPonerLoseta();
+            		}
+                    
+                	((Timer) e.getSource()).stop();
+                }
+            });
+
+    		swingTimer.start();
+    		
+    		
+    		
     	}
     }
     
