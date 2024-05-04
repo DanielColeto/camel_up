@@ -18,15 +18,29 @@ public class Bot extends Player{
 	private Random random;
 	private BotLevel level;
 	private int contador_losetas;
+	private int contador_apuestas_partida;
+	private int contador_apuestas_ronda;
+	private int currentStage;
+
 	public Bot(String alias, int order, BotLevel level) {
 		super(alias, order);
 		this.level = level;
 		this.random = new Random();
 		this.contador_losetas = 0;
+		this.contador_apuestas_partida = 0;
+		this.contador_apuestas_ronda = 0;
+		this.currentStage = 0;
 	}
 	
 	public Integer selectAccion(Game game){
 		Integer accion = null;
+		
+		if(game.getCurrentStage() > this.currentStage) { //Si hemos pasado de ronda, el bot puede colocar más losetas.
+			this.currentStage = game.getCurrentStage();
+			this.contador_losetas = 0;
+			this.contador_apuestas_ronda = 0;
+		}
+		
 		if(this.level == BotLevel.EASY) {
     		accion = random.nextInt(4);
 		}
@@ -53,104 +67,170 @@ public class Bot extends Player{
 	}
 	
 	private Integer eleccionAccionHard(Game game) {
+		
 		Integer seleccion = null;
 		int numUnmovedCamels = game.getNumUnmovedCamels();
 		List<Camel> lista_camellos = game.getOrderedCamelList();
-		if(lista_camellos.get(lista_camellos.size() - 1).getPosition() > 13) {
-			double probabilidadDeCero = 0.65;
-			double aleatorio = random.nextDouble();
-			if(aleatorio < probabilidadDeCero) {
-				seleccion = 2; //Apuesta por partida
-			}
-			else {
-				seleccion = 1; //Apuesta por ronda
-			}
-		}
-		else if(this.contador_losetas <= 2) {
-			if(lista_camellos.get(lista_camellos.size() - 1).getPosition() < 8){
-				if(numUnmovedCamels == 1) {
-					double probabilidadDeCero = 0.85;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						seleccion = 1; //Apuesta por ronda
-					}
-					else {
-						seleccion = 0; //Tirar dado
-					}
-				}
-				else if(numUnmovedCamels == 2) {
-					double probabilidadDeCero = 0.60;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						seleccion = 1; //Apuesta por ronda
-					}
-					else {
-						seleccion = 0; //Tirar dado
-					}
+		if(lista_camellos.get(lista_camellos.size() - 1).getPosition() > 13) { //Si los camellos están a punto de llegar a meta
+			if(this.contador_apuestas_partida < 3) {
+				/*
+				 * 
+				 */
+				double probabilidadDeCero = 0.70;
+				double aleatorio = random.nextDouble();
+				if(aleatorio < probabilidadDeCero) {
+					this.contador_apuestas_partida = this.contador_apuestas_partida + 1;
+					seleccion = 2; //Apuesta por partida
 				}
 				else {
-					double probabilidadDeCero = 0.35;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						this.contador_losetas = this.contador_losetas + 1;
-						seleccion = 3; //Poner loseta.
-					}
-					else {
-						seleccion = 0; //Tirar dado
-					}
-				}
-			}
-			else {
-				if(numUnmovedCamels <= 2) {
+					this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
 					seleccion = 1; //Apuesta por ronda
 				}
-				else {
-					double probabilidadDeCero = 0.70;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						seleccion = 0; //Tirar dado
-					}
-					else {
-						this.contador_losetas = this.contador_losetas + 1;
-						seleccion = 3; //Poner loseta.
-					}
-				}
-			}
-		}
-		else {
-			if(lista_camellos.get(lista_camellos.size() - 1).getPosition() < 8){
-				if(numUnmovedCamels == 1) {
-					double probabilidadDeCero = 0.85;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						seleccion = 1; //Apuesta por ronda
-					}
-					else {
-						seleccion = 0; //Tirar dado
-					}
-				}
-				else if(numUnmovedCamels == 2) {
-					double probabilidadDeCero = 0.60;
-					double aleatorio = random.nextDouble();
-					if(aleatorio < probabilidadDeCero) {
-						seleccion = 1; //Apuesta por ronda
-					}
-					else {
-						seleccion = 0; //Tirar dado
-					}
-				}
-				else {
-					seleccion = 0; //Tirar dado
-				}
+				/*
+				 * 
+				 */
 			}
 			else {
-				if(numUnmovedCamels <= 2) {
-					seleccion = 1; //Apuesta por ronda
+				seleccion = 0; //Tirar dado
+			}
+			
+				
+		}
+		else if(this.contador_losetas == 0) {
+			/*
+			*
+			*
+			*/
+			
+			
+			if(this.contador_apuestas_ronda < 2) {
+				if(lista_camellos.get(lista_camellos.size() - 1).getPosition() < 8){ //Si los camellos estan al principio del tablero
+					if(numUnmovedCamels == 1) {
+						double probabilidadDeCero = 0.85;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+							seleccion = 1; //Apuesta por ronda
+						}
+						else {
+							seleccion = 0; //Tirar dado
+						}
+					}
+					else if(numUnmovedCamels == 2) {
+						double probabilidadDeCero = 0.60;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+							seleccion = 1; //Apuesta por ronda
+						}
+						else {
+							seleccion = 0; //Tirar dado
+						}
+					}
+					else {
+						double probabilidadDeCero = 0.35;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							this.contador_losetas = this.contador_losetas + 1;
+							seleccion = 3; //Poner loseta.
+						}
+						else {
+							seleccion = 0; //Tirar dado
+						}
+					}
 				}
-				else {
-					seleccion = 0; //Tirar dado
+				else {	//Si los camellos están por la mitad del tablero
+					if(numUnmovedCamels <= 2) {
+						this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+						seleccion = 1; //Apuesta por ronda
+					}
+					else {
+						double probabilidadDeCero = 0.70;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							seleccion = 0; //Tirar dado
+						}
+						else {
+							this.contador_losetas = this.contador_losetas + 1;
+							seleccion = 3; //Poner loseta.
+						}
+					}
 				}
 			}
+			else {		
+				double probabilidadDeCero = 0.70;
+				double aleatorio = random.nextDouble();
+				if(aleatorio < probabilidadDeCero) {
+					seleccion = 0; //Tirar dado
+				}
+				else {
+					this.contador_losetas = this.contador_losetas + 1;
+					seleccion = 3; //Poner loseta.
+				}				
+			}
+			
+			
+			/*
+			*
+			*
+			*/
+		}
+		else { // Si el bot ya ha puesto su loseta esta ronda.
+			
+			/*
+			*
+			*
+			*/
+			
+			
+			if(this.contador_apuestas_ronda < 4) {
+				if(lista_camellos.get(lista_camellos.size() - 1).getPosition() < 8){
+					if(numUnmovedCamels == 1) {
+						double probabilidadDeCero = 0.85;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+							seleccion = 1; //Apuesta por ronda
+						}
+						else {
+							seleccion = 0; //Tirar dado
+						}
+					}
+					else if(numUnmovedCamels == 2) {
+						double probabilidadDeCero = 0.60;
+						double aleatorio = random.nextDouble();
+						if(aleatorio < probabilidadDeCero) {
+							this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+							seleccion = 1; //Apuesta por ronda
+						}
+						else {
+							seleccion = 0; //Tirar dado
+						}
+					}
+					else {
+						seleccion = 0; //Tirar dado
+					}
+				}
+				else {
+					if(numUnmovedCamels <= 2) {
+						this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+						seleccion = 1; //Apuesta por ronda
+					}
+					else {
+						seleccion = 0; //Tirar dado
+					}
+				}
+				
+				
+			}
+			else {		
+				seleccion = 0; //Tirar dado		
+			}
+			
+			/*
+			 * 
+			 * 
+			 */
 		}
 		return seleccion;
 	}
@@ -270,6 +350,8 @@ public class Bot extends Player{
 		}
 		else if(this.level == BotLevel.HARD) {
 			//APUESTA O AL GANADOR EN ESE MOMENTO O AL PERDEDOR EN ESE MOMENTO	
+			
+			
 			Integer seleccionApuesta = random.nextInt(2);
 			if(seleccionApuesta == 0) {
 				CamelColor colorCamello = lista_camellos.get(lista_camellos.size() - 1).color;
@@ -302,10 +384,10 @@ public class Bot extends Player{
 			Integer pos_first_camel = lista_camellos.get(lista_camellos.size() - 1).getPosition();
 			
 			if(pos_first_camel < 15) {
-				if(pos_first_camel + 2 <= 15 && game.tileInPosition(pos_first_camel + 2) != null) {
+				if(pos_first_camel + 2 <= 15 && game.tileInPosition(pos_first_camel + 2) == null) {
 					pos_loseta = pos_first_camel + 2;
 				}
-				else if(game.tileInPosition(pos_first_camel + 1) != null){
+				else if(game.tileInPosition(pos_first_camel + 1) == null){
 					pos_loseta = pos_first_camel + 1;
 				}
 			}
@@ -316,7 +398,7 @@ public class Bot extends Player{
 				while(!ok && i <= 5) {
 					if((lista_camellos.get(lista_camellos.size() - i).getPosition() - 
 							lista_camellos.get(lista_camellos.size() - 1 - i).getPosition()) > 0
-							&& game.tileInPosition(lista_camellos.get(lista_camellos.size() - 1).getPosition() - 1) != null) {
+							&& game.tileInPosition(lista_camellos.get(lista_camellos.size() - 1).getPosition() - 1) == null) {
 						
 						pos_loseta = lista_camellos.get(lista_camellos.size() - 1).getPosition() - 1;
 						ok = true;
@@ -325,7 +407,7 @@ public class Bot extends Player{
 						i++;
 					}
 				}
-				if(!ok && game.tileInPosition(lista_camellos.get(0).getPosition() - 1) != null) {
+				if(!ok && game.tileInPosition(lista_camellos.get(0).getPosition() - 1) == null) {
 					pos_loseta = lista_camellos.get(0).getPosition() - 1;
 				}
 				
