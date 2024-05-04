@@ -23,7 +23,7 @@ public class WelcomeView extends JPanel {
     // para poder volver atrás
     private static final JPanel cards = new JPanel(new CardLayout());
     int currViewIndex = 0;
-    JButton backBtn;
+    public JButton backBtn;
 
     public WelcomeView(MainView mainView) {
         super(new BorderLayout());

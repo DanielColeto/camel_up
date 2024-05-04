@@ -35,6 +35,15 @@ public class OnlineView extends JPanel {
 	        init();
 	    }
 
+		public void closeConnections() {
+			if (cliente != null) {
+				cliente.close();
+			}
+			if (servidor != null) {
+				servidor.closeJoinServer();
+			}
+		}
+
 	    private void init() {
 	    	this.removeAll();
 	       // this.setBorder(new EmptyBorder(20, 40, 5, 50));

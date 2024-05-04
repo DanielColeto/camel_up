@@ -3,6 +3,8 @@ package es.ucm.camelup.view;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 
@@ -118,7 +120,14 @@ public class OnlineOrLocalView extends JPanel{
 
     private void showOnlineView() {
         this.setBorder(new EmptyBorder(20, 40, 5, 50));
-        welcomeView.toNextCard(new OnlineView(mainView));
+        OnlineView panel = new OnlineView(mainView);
+        welcomeView.toNextCard(panel);
+        welcomeView.backBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                panel.closeConnections();
+                welcomeView.backBtn.removeActionListener(this);
+            }
+        });
     }
 
     
