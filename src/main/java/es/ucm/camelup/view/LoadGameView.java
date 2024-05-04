@@ -22,7 +22,6 @@ public class LoadGameView extends JPanel {
         super(new BorderLayout());
         this.welcomeView = welcomeView;
         addSavedGames();
-        addButtons();
     }
 
     private void addSavedGames() {
@@ -75,19 +74,6 @@ public class LoadGameView extends JPanel {
         }
     }
 
-    private void addButtons() {
-        JButton cancel = new JButton("VOLVER");
-        JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(DARK_ORANGE);
-        bar.add(cancel, BorderLayout.WEST);
-        cancel.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                welcomeView.returnToBaseView();
-            }
-        });
-        this.add(bar, BorderLayout.SOUTH);
-    }
-
     private List<LocalDateTime> getSavedFiles() {
         File dir = new File(SAVE_DIR);
         File[] directoryListing = dir.listFiles();
@@ -111,7 +97,6 @@ public class LoadGameView extends JPanel {
         if (myObj.delete()) {
             this.removeAll();
             addSavedGames();
-            addButtons();
             this.revalidate();
             this.repaint();
         } else {

@@ -1,9 +1,5 @@
 package es.ucm.camelup.view;
 
-import es.ucm.camelup.logic.gameObjects.Bot;
-import es.ucm.camelup.logic.gameObjects.Player;
-import es.ucm.camelup.logic.gameObjects.enums.BotLevel;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
@@ -12,8 +8,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.showDialog;
@@ -26,9 +20,14 @@ public class WelcomeView extends JPanel {
     private MainView mainView;
     Color optionHoverColor = LIGHT_ORANGE;
     Color optionNormalColor = Color.BLACK;
+    // para poder volver atrás
+    private static final JPanel cards = new JPanel(new CardLayout());
+    int currViewIndex = 0;
+    JButton backBtn;
 
     public WelcomeView(MainView mainView) {
         super(new BorderLayout());
+        cards.removeAll();
         this.mainView = mainView; // para mostrar el tablero despues de pulsar jugar
         init();
     }
@@ -53,8 +52,30 @@ public class WelcomeView extends JPanel {
         buttonMenu.add(settingsOption());
         
         buttonMenu.setBackground(DARK_ORANGE);
-        
-        this.add(buttonMenu, BorderLayout.CENTER);
+        cards.add(buttonMenu);
+        this.add(cards, BorderLayout.CENTER);
+
+        // acción de vuelta atrás
+        backBtn = new JButton("VOLVER");
+        backBtn.setVisible(false);
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.setBackground(DARK_ORANGE);
+        bar.add(backBtn, BorderLayout.WEST);
+        bar.setBorder(new EmptyBorder(0,50,20,0));
+        backBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                cards.remove(cards.getComponent(currViewIndex));
+                ((CardLayout) cards.getLayout()).last(cards);
+                currViewIndex--;
+                validateBackBtn();
+            }
+        });
+        this.add(bar, BorderLayout.SOUTH);
+    }
+
+    private void validateBackBtn() {
+        backBtn.setVisible(currViewIndex > 0);
     }
 
     private JLabel playOption() {
@@ -133,33 +154,28 @@ public class WelcomeView extends JPanel {
 
         return lbl;
     }
+    public void toNextCard(Component component) {
+        // para poder volver atras
+        cards.add(component);
 
-    private void showOnlineOrLocalView() {
-        this.removeAll();
-        this.setBorder(new EmptyBorder(20, 40, 5, 50));
-        this.add(new OnlineOrLocalView(this.mainView));
-
+        CardLayout cl = (CardLayout) cards.getLayout();
+        cl.next(cards);
+        currViewIndex++;
+        validateBackBtn();
 
         this.revalidate();
         this.repaint();
+    }
+
+    private void showOnlineOrLocalView() {
+        this.setBorder(new EmptyBorder(20, 40, 5, 50));
+
+        toNextCard(new OnlineOrLocalView(mainView, this));
     }
     
     private void showLoadView() {
-        this.removeAll();
         this.setBorder(new EmptyBorder(20, 40, 5, 50));
-        this.add(new LoadGameView(this));
-
-
-        this.revalidate();
-        this.repaint();
-    }
-
-    public void returnToBaseView() {
-        this.removeAll();
-        init();
-
-        this.revalidate();
-        this.repaint();
+        toNextCard(new LoadGameView(this));
     }
 
     public void loadSelectedGame(String fileName) {
