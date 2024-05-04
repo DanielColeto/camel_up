@@ -251,7 +251,30 @@ public class ActionsView extends JPanel implements EventListener {
 		d.add(label);
 		d.setModal(true);
 		d.setTitle("ERROR");
+		
+		
+		
+		Timer swingTimer = new Timer(2000, new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                
+                
+            	d.dispose();
+            	
+                // Detén el temporizador si no necesitas más ejecuciones repetidas
+                ((Timer) e.getSource()).stop();
+            }
+        });
+
+        if(game.getCurrPlayer().isBot()){
+        	swingTimer.start();
+        }
+        
 		d.setVisible(true);
+		
+
+        
+		
 	}
     
     private void quitarFondoBtn(JButton btn) {
