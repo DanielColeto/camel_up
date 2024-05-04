@@ -56,14 +56,21 @@ public class Bot extends Player{
 	
 	private Integer eleccionAccionMedium(Game game) {
 		int numUnmovedCamels = game.getNumUnmovedCamels();
-		//Integer turno = game.getTurno();
-		//Integer num_jugadores = game.getPlayers().size();
-		if(numUnmovedCamels <= 2) {
-			return 1; //APOSTAR RONDA
+		
+		if(this.contador_apuestas_ronda < 2) {
+			if(numUnmovedCamels <= 2) {
+				this.contador_apuestas_ronda = this.contador_apuestas_ronda + 1;
+				return 1; //APOSTAR RONDA
+			}
+			else {
+				return 0; //TIRAR
+			}
 		}
 		else {
 			return 0; //TIRAR
 		}
+		
+		
 	}
 	
 	private Integer eleccionAccionHard(Game game) {
