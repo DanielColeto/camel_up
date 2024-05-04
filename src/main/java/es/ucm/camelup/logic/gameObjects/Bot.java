@@ -261,7 +261,9 @@ public class Bot extends Player{
 		List<Camel> lista_camellos = game.getOrderedCamelList();
 		
 		if(this.level == BotLevel.EASY) {
-			//BOT EASY NO APUESTA POR PARTIDA
+			pos_camello = random.nextInt(5);
+			boolean direccion = random.nextBoolean();
+			resultado = new Pair<Integer,Boolean>(pos_camello, direccion);
 		}
 		else if(this.level == BotLevel.MEDIUM) {
 			//BOT MEDIUM NO APUESTA POR PARTIDA
@@ -286,17 +288,19 @@ public class Bot extends Player{
 	//Dado un nivel de bot, toma una decisión si pone una loseta
 	public Pair<Integer, Boolean> seleccionarLoseta(Game game) {
 		Pair<Integer,Boolean> sol = null;
-		Integer accion = null;
+		Integer pos_loseta = null;
 		List<Camel> lista_camellos = game.getOrderedCamelList();
 		if(this.level == BotLevel.EASY) {
-			//EL BOT EASY NO PONE LOSETAS
+			pos_loseta = random.nextInt(16);
+			boolean direccion = random.nextBoolean();
+			sol = new Pair<Integer,Boolean>(pos_loseta, direccion);
 		}
 		else if(this.level == BotLevel.MEDIUM) {
 			//EL BOT MEDIUM NO PONE LOSETAS
 		}
 		else if(this.level == BotLevel.HARD) {
 			Integer pos_first_camel = lista_camellos.get(lista_camellos.size() - 1).getPosition();
-			Integer pos_loseta = null;
+			
 			if(pos_first_camel < 15) {
 				if(pos_first_camel + 2 <= 15 && game.tileInPosition(pos_first_camel + 2) != null) {
 					pos_loseta = pos_first_camel + 2;
