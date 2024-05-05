@@ -14,8 +14,7 @@ import java.time.Instant;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
-import static es.ucm.camelup.view.DialogUtils.showConfirmDialog;
-import static es.ucm.camelup.view.DialogUtils.showDialog;
+import static es.ucm.camelup.view.DialogUtils.*;
 
 public class SaveGameView extends JPanel {
     private SettingsView settingsView;
@@ -41,13 +40,26 @@ public class SaveGameView extends JPanel {
         for (int i = 0; i < MAX_SAVED; i++) {
             JPanel panel;
             if (i < games.size()) {
-                Instant instant = Instant.ofEpochSecond(games.get(i).timestamp);
+                GameSnapshot game = games.get(i);
+                Instant instant = Instant.ofEpochSecond(game.timestamp);
                 String savedFile = SAVE_FORMATTER.format(instant) + ".json";
-                panel = new SavedGameView(false, games.get(i).gameAlias, instant);
+                panel = new SavedGameView(false, game.gameAlias, instant);
                 ((SavedGameView) panel).deleteBtn.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         if (showConfirmDialog("Quiere eliminar esta partida?", "INFO")) {
                             deleteFileAndReloadView(savedFile);
+                        }
+                    }
+                });
+
+                ((SavedGameView) panel).editBtn.addActionListener(new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+                        game.gameAlias = showInputDialog("Introduzca el nuevo nombre", "Cambiar nombre", game.gameAlias);
+                        try {
+                            SaveLoadManager.saveGame(game, savedFile);
+                            reloadView();
+                        } catch (IOException ignored) {
+                            showDialog("Error al guardar el archivo", "ERROR");
                         }
                     }
                 });

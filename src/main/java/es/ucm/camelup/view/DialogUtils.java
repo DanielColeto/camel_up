@@ -42,4 +42,21 @@ public class DialogUtils {
                 options[0]);
         return confirm == JOptionPane.YES_OPTION;
     }
+
+    /**
+     * Muestra ventana modal para introducir un valor
+     * @param text el texto de la pregunta
+     * @return true si el usuario ha elegido que sí, false si ha elegido que no
+     */
+    public static String showInputDialog(String text, String title, String defaultValue) {
+
+        String input = (String) JOptionPane.showInputDialog(null,
+                text,
+                title,
+                JOptionPane.PLAIN_MESSAGE,
+                null,     //do not use a custom Icon
+                null,
+                defaultValue);
+        return input;
+    }
 }

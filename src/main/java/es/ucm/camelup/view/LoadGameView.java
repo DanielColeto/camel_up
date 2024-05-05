@@ -8,12 +8,12 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
-import static es.ucm.camelup.view.DialogUtils.showConfirmDialog;
-import static es.ucm.camelup.view.DialogUtils.showDialog;
+import static es.ucm.camelup.view.DialogUtils.*;
 
 public class LoadGameView extends JPanel {
     private WelcomeView welcomeView;
@@ -36,9 +36,10 @@ public class LoadGameView extends JPanel {
 
             JPanel panel;
             if (i < games.size()) {
-                Instant instant = Instant.ofEpochSecond(games.get(i).timestamp);
+                GameSnapshot game = games.get(i);
+                Instant instant = Instant.ofEpochSecond(game.timestamp);
                 String savedFile = SAVE_FORMATTER.format(instant) + ".json";
-                panel = new SavedGameView(true, games.get(i).gameAlias, instant);
+                panel = new SavedGameView(true, game.gameAlias, instant);
                 ((SavedGameView) panel).slot.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         welcomeView.loadSelectedGame(savedFile);
@@ -48,6 +49,18 @@ public class LoadGameView extends JPanel {
                     public void actionPerformed(ActionEvent e) {
                         if (showConfirmDialog("Quiere eliminar esta partida?", "INFO")) {
                             deleteFileAndReloadView(savedFile);
+                        }
+                    }
+                });
+
+                ((SavedGameView) panel).editBtn.addActionListener(new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+                        game.gameAlias = showInputDialog("Introduzca el nuevo nombre", "Cambiar nombre", game.gameAlias);
+                        try {
+                            SaveLoadManager.saveGame(game, savedFile);
+                            reloadView();
+                        } catch (IOException ignored) {
+                            showDialog("Error al guardar el archivo", "ERROR");
                         }
                     }
                 });
@@ -65,14 +78,16 @@ public class LoadGameView extends JPanel {
     }
 
 
-
+    private void reloadView() {
+        this.removeAll();
+        addSavedGames();
+        this.revalidate();
+        this.repaint();
+    }
     private void deleteFileAndReloadView(String fileName) {
         File myObj = new File(SAVE_DIR + fileName);
         if (myObj.delete()) {
-            this.removeAll();
-            addSavedGames();
-            this.revalidate();
-            this.repaint();
+            reloadView();
         } else {
             showDialog("Ha ocurrido un error al intentar eliminar partida", "ERROR");
         }
