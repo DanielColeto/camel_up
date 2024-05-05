@@ -21,6 +21,7 @@ public class SaveGameView extends JPanel {
     private Game game;
     public SaveGameView(SettingsView settingsView, Game game) {
         super(new BorderLayout());
+        this.setOpaque(false);
         this.game = game;
         this.settingsView = settingsView;
         addSavedGames();
@@ -29,7 +30,7 @@ public class SaveGameView extends JPanel {
 
     private void addSavedGames() {
         JPanel container = new JPanel(new GridLayout(MAX_SAVED,1));
-        container.setBackground(DARK_ORANGE);
+        container.setOpaque(false);
         fillContainer(container);
         this.add(container, BorderLayout.CENTER);
     }
@@ -65,7 +66,7 @@ public class SaveGameView extends JPanel {
                 });
             } else {
                 panel = new JPanel(new BorderLayout());
-                panel.setBackground(DARK_ORANGE);
+                panel.setOpaque(false);
                 JButton slot = new JButton();
                 panel.add(slot, BorderLayout.CENTER);
                 if (first) {
@@ -96,7 +97,7 @@ public class SaveGameView extends JPanel {
     private void addButtons() {
         JButton cancel = new JButton("VOLVER");
         JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(DARK_ORANGE);
+        bar.setOpaque(false);
         bar.add(cancel, BorderLayout.WEST);
         cancel.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

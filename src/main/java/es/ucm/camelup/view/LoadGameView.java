@@ -19,13 +19,14 @@ public class LoadGameView extends JPanel {
     private WelcomeView welcomeView;
     public LoadGameView(WelcomeView welcomeView) {
         super(new BorderLayout());
+        this.setOpaque(false);
         this.welcomeView = welcomeView;
         addSavedGames();
     }
 
     private void addSavedGames() {
         JPanel container = new JPanel(new GridLayout(MAX_SAVED,1));
-        container.setBackground(DARK_ORANGE);
+        container.setOpaque(false);
         fillContainer(container);
         this.add(container, BorderLayout.CENTER);
     }
@@ -66,7 +67,7 @@ public class LoadGameView extends JPanel {
                 });
             } else {
                 panel = new JPanel(new BorderLayout());
-                panel.setBackground(DARK_ORANGE);
+                panel.setOpaque(false);
                 JButton slot = new JButton();
                 slot.setEnabled(false); // no se puede hacer click
                 panel.add(slot, BorderLayout.CENTER);

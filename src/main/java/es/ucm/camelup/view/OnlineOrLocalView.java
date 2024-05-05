@@ -12,7 +12,7 @@ public class OnlineOrLocalView extends JPanel{
 
     private MainView mainView;
     private WelcomeView welcomeView;
-    Color optionHoverColor = LIGHT_ORANGE;
+    Color optionHoverColor = Color.GRAY;
     Color optionNormalColor = Color.BLACK;
 
     public OnlineOrLocalView(MainView mainView, WelcomeView welcomeView) {
@@ -24,16 +24,15 @@ public class OnlineOrLocalView extends JPanel{
 
     private void init() {
     	this.removeAll();
+        this.setOpaque(false);
         this.setBorder(new EmptyBorder(20, 40, 5, 50));
-        this.setBackground(DARK_ORANGE);
         this.setPreferredSize(new Dimension(500, 250));
 
         JPanel buttonMenu = new JPanel(new GridLayout(2,1));
         buttonMenu.add(localOption());
         buttonMenu.add(onlineOption());
 
-        buttonMenu.setBackground(DARK_ORANGE);
-        
+        buttonMenu.setOpaque(false);
         this.add(buttonMenu, BorderLayout.CENTER);
         this.revalidate();
         this.repaint();

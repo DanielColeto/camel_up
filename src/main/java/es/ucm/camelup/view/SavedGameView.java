@@ -16,7 +16,7 @@ public class SavedGameView extends JPanel {
     public JButton editBtn;
     public SavedGameView(boolean enabled, String gameAlias, Instant instant) {
         super(new BorderLayout());
-        this.setBackground(DARK_ORANGE);
+        this.setOpaque(false);
         init(enabled, gameAlias, instant);
     }
 
@@ -48,7 +48,7 @@ public class SavedGameView extends JPanel {
         icono = new ImageIcon(newimg);  // transform it back
         deleteBtn = new JButton(icono);
 
-        btnContainer.setBackground(DARK_ORANGE);
+        btnContainer.setOpaque(false);
         btnContainer.add(deleteBtn);
         this.add(btnContainer, BorderLayout.EAST);
 

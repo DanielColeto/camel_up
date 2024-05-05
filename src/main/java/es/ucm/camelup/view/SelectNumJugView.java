@@ -17,7 +17,7 @@ public class SelectNumJugView extends JPanel{
     private WelcomeView welcomeView;
     public SelectNumJugView(MainView mainView, WelcomeView welcomeView) {
         super(new BorderLayout());
-        this.setBackground(DARK_ORANGE);
+        this.setOpaque(false);
         this.mainView = mainView;
         this.welcomeView = welcomeView;
         init();
@@ -38,12 +38,12 @@ public class SelectNumJugView extends JPanel{
             });
         }
 
-        selectPlayers.setBackground(DARK_ORANGE);
+        selectPlayers.setOpaque(false);
         this.add(selectPlayers,BorderLayout.CENTER);
 
         JLabel num_jugLabel = new JLabel("NÚMERO DE JUGADORES");
         num_jugLabel.setForeground(Color.black);
-        num_jugLabel.setBackground(DARK_ORANGE);
+        num_jugLabel.setOpaque(false);
         num_jugLabel.setBorder(new EmptyBorder(0, 0, 20, 0));
         num_jugLabel.setHorizontalAlignment(SwingConstants.CENTER);
         num_jugLabel.setFont(new Font(FONT_FAMILY, Font.BOLD, 20));

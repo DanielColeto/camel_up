@@ -25,7 +25,19 @@ public class MainView extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         
         addMusic();
-        setView(new WelcomeView(this), false);
+
+        // add background
+        String imagePath = "/imagenes/auxiliares/background.png";
+        ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+        Image image = icono.getImage(); // transform it
+        Image newimg = image.getScaledInstance(500, 250,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+        icono = new ImageIcon(newimg);  // transform it back
+
+        Container backImage = new JLabel(icono);
+        backImage.setLayout(new BorderLayout());
+        backImage.add(new WelcomeView(this));
+        backImage.setPreferredSize(new Dimension(500, 250));
+        setView(backImage, false);
 
         // Mostramos la vista
         this.setVisible(true);

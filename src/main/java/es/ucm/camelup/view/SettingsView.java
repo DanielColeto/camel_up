@@ -22,8 +22,8 @@ public class SettingsView extends JDialog{
 	private MainView mainView;
     private Game game;
     private boolean pantallaInicio;
-    
-    Color optionHoverColor = LIGHT_ORANGE;
+
+    Color optionHoverColor = Color.GRAY;
     Color optionNormalColor = Color.BLACK;
     Font optFont = new Font(FONT_FAMILY, Font.PLAIN, 18);
     
@@ -45,13 +45,19 @@ public class SettingsView extends JDialog{
     	//Configuramos la nueva ventana
 		this.setSize(new Dimension(500, 300));
 	    this.setLocationRelativeTo(null);
-	    this.setBackground(DARK_ORANGE);
-	    
 	    String title = "Ajustes";
 	    this.setTitle(title);
+        // añadimos fondo
+        String imagePath = "/imagenes/auxiliares/background.png";
+        ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+        Image image = icono.getImage(); // transform it
+        Image newimg = image.getScaledInstance(500, 300,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+        icono = new ImageIcon(newimg);  // transform it back
 
-    	this.getContentPane().setBackground(DARK_ORANGE);
-
+        Container backImage = new JLabel(icono);
+        backImage.setLayout(new BorderLayout());
+        backImage.setPreferredSize(new Dimension(500, 300));
+        this.setContentPane(backImage);
         setButtonsList();
         
         setModal(true);
@@ -81,8 +87,7 @@ public class SettingsView extends JDialog{
         if(!pantallaInicio) {
         	view.add(addExitLabel());
         }
-
-        view.setBackground(DARK_ORANGE);
+        view.setOpaque(false);
 
         this.add(view);
         revalidate();
@@ -244,7 +249,7 @@ public class SettingsView extends JDialog{
     }
     
     private JLabel addSaveGameLabel() {
-        JLabel lbl = new JLabel("GUADAR PARTIDA");
+        JLabel lbl = new JLabel("GUARDAR PARTIDA");
         lbl.setForeground(optionNormalColor);
 
         lbl.setFont(optFont);

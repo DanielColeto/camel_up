@@ -18,7 +18,7 @@ public class WelcomeView extends JPanel {
      * Permite empezar el juego
      */
     private MainView mainView;
-    Color optionHoverColor = LIGHT_ORANGE;
+    Color optionHoverColor = Color.GRAY;
     Color optionNormalColor = Color.BLACK;
     // para poder volver atrás
     private static final JPanel cards = new JPanel(new CardLayout());
@@ -34,7 +34,8 @@ public class WelcomeView extends JPanel {
 
     private void init() {
         this.setPreferredSize(new Dimension(500, 250));
-        this.setBackground(DARK_ORANGE);
+        this.setOpaque(false);
+        cards.setOpaque(false);
         // Añade las partes visuales de la ventana
 
         // Titulo
@@ -50,8 +51,8 @@ public class WelcomeView extends JPanel {
         buttonMenu.add(playOption());
         buttonMenu.add(loadOption());
         buttonMenu.add(settingsOption());
-        
-        buttonMenu.setBackground(DARK_ORANGE);
+
+        buttonMenu.setOpaque(false);
         cards.add(buttonMenu);
         this.add(cards, BorderLayout.CENTER);
 
@@ -59,7 +60,7 @@ public class WelcomeView extends JPanel {
         backBtn = new JButton("VOLVER");
         backBtn.setVisible(false);
         JPanel bar = new JPanel(new BorderLayout());
-        bar.setBackground(DARK_ORANGE);
+        bar.setOpaque(false);
         bar.add(backBtn, BorderLayout.WEST);
         bar.setBorder(new EmptyBorder(0,50,20,0));
         backBtn.addActionListener(new ActionListener() {

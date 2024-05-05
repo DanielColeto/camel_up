@@ -29,7 +29,7 @@ public class LobbyView extends JPanel implements EventListener {
 
     public LobbyView(OnlineView onlineView, boolean guest, String serverIp) {
         super(new BorderLayout());
-        this.setBackground(DARK_ORANGE);
+        this.setOpaque(false);
         this.onlineView = onlineView;
         this.guest = guest;
         init(serverIp);
@@ -39,13 +39,13 @@ public class LobbyView extends JPanel implements EventListener {
         serverLbl.setEditable(false);
         serverLbl.setBackground(null);
         serverLbl.setBorder(null);
-        serverLbl.setBackground(DARK_ORANGE);
+        serverLbl.setOpaque(false);
         serverLbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 20));
         this.add(serverLbl, BorderLayout.NORTH);
 
         label = new JLabel("JUGADORES CONECTADOS: 0");
-        label.setBackground(DARK_ORANGE);
-        label.setFont(new Font(FONT_FAMILY, Font.PLAIN, 14));
+        label.setOpaque(false);
+        label.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
         this.add(label, BorderLayout.CENTER);
         
         startBtn = new JButton("Start");

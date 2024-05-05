@@ -30,8 +30,8 @@ public class OnlineView extends JPanel {
 		Cliente cliente;
 		Servidor servidor;
 		String serverIp;
-		
-		Color optionHoverColor = LIGHT_ORANGE;
+
+		Color optionHoverColor = Color.GRAY;
 	    Color optionNormalColor = Color.BLACK;
 
 	    public OnlineView(MainView mainView, WelcomeView welcomeView) {
@@ -72,6 +72,7 @@ public class OnlineView extends JPanel {
 
 	    private void init() {
 	    	this.removeAll();
+			this.setOpaque(false);
 	       // this.setBorder(new EmptyBorder(20, 40, 5, 50));
 	    	this.view = new JPanel(new GridLayout(3,1));
 	
@@ -79,7 +80,7 @@ public class OnlineView extends JPanel {
 	    	addNickTextField();
 	    	addBtns();
 	    	
-	    	view.setBackground(DARK_ORANGE);
+	    	view.setOpaque(false);
 	        this.add(this.view);
 	        this.repaint();
 	        this.revalidate();
@@ -102,14 +103,14 @@ public class OnlineView extends JPanel {
 	        panel.add(ipHost);
 	        
 	        //panel.setBounds(20, -10, 300, 80);
-	        panel.setBackground(DARK_ORANGE);
+	        panel.setOpaque(false);
 	        this.view.add(panel);
 	    }
 	    
 	    private void addNickTextField() {
 	    	 JPanel panel = new JPanel();
 		        panel.setLayout(new FlowLayout());
-		        JLabel msgNick= new JLabel("Nick:");
+		        JLabel msgNick= new JLabel("NICK:");
 		        msgNick.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 		        msgNick.setHorizontalAlignment(SwingConstants.CENTER);
 		        
@@ -120,7 +121,7 @@ public class OnlineView extends JPanel {
 		        panel.add(nick);
 		        
 		        //panel.setBounds(80, 60, 180, 80);
-		        panel.setBackground(DARK_ORANGE);
+		        panel.setOpaque(false);
 		        this.view.add(panel);
 	    }
 	    
@@ -205,7 +206,7 @@ public class OnlineView extends JPanel {
 	    	JPanel bottomBar = new JPanel(new BorderLayout());
 	    	bottomBar.add(addCreateGameLabel(), BorderLayout.WEST);
 	    	bottomBar.add(addJoinGameLabel(), BorderLayout.EAST);
-	    	bottomBar.setBackground(DARK_ORANGE);
+	    	bottomBar.setOpaque(false);
 	    	
 	    	view.add(bottomBar);
 	    }

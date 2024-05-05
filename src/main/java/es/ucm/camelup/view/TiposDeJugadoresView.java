@@ -56,7 +56,7 @@ public class TiposDeJugadoresView extends JPanel {
     private void init() {
         JPanel panelSeleccion = new JPanel(new GridLayout(3,1));
         panelSeleccion.setSize(new Dimension(50,50));
-        panelSeleccion.setBackground(DARK_ORANGE);
+        panelSeleccion.setOpaque(false);
         this.add(panelSeleccion,BorderLayout.CENTER);
 
 
@@ -75,7 +75,7 @@ public class TiposDeJugadoresView extends JPanel {
             avatars.add(new JLabel(icono));
         }
 
-        avatars.setBackground(DARK_ORANGE);
+        avatars.setOpaque(false);
         panelSeleccion.add(avatars);
 
         JPanel selectName= new JPanel(new GridLayout(1,num_jugadores));
@@ -90,11 +90,11 @@ public class TiposDeJugadoresView extends JPanel {
     		selectName.add(campoNombre);
     		*/
         }
-        selectName.setBackground(DARK_ORANGE);
+        selectName.setOpaque(false);
         panelSeleccion.add(selectName);
 
         JPanel selectBot= new JPanel(new GridLayout(1,num_jugadores));
-        selectBot.setBackground(DARK_ORANGE);
+        selectBot.setOpaque(false);
         String[] opciones = {"jugador", "bot"};
 
 
@@ -139,7 +139,7 @@ public class TiposDeJugadoresView extends JPanel {
             }
         });
 
-        panelBotonOk.setBackground(DARK_ORANGE);
+        panelBotonOk.setOpaque(false);
         panelBotonOk.add(botonOk);
         this.add(panelBotonOk, BorderLayout.SOUTH);
 
