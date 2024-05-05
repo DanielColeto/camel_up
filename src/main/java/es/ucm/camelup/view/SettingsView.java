@@ -28,6 +28,7 @@ public class SettingsView extends JDialog{
     Font optFont = new Font(FONT_FAMILY, Font.PLAIN, 18);
     
     private static float lastVolumeLevel = 75;
+    private float previousVolumeLevel = lastVolumeLevel;
 
 	public SettingsView(Game game, MainView mainView, boolean pantallaInicio){
 		this.game = game;
@@ -369,13 +370,15 @@ public class SettingsView extends JDialog{
 
         toggleMusicButton.addItemListener(e -> {
             if (e.getStateChange() == ItemEvent.SELECTED) {
-                lastVolumeLevel = volumeSlider.getValue();
+            	lastVolumeLevel = previousVolumeLevel;
                 mainView.setVolume(lastVolumeLevel / 100f);
+                volumeSlider.setValue((int) lastVolumeLevel);
                 toggleMusicButton.setForeground(Color.GREEN);
             } else {
-                mainView.setVolume(0f); // Mute the music
+            	previousVolumeLevel = lastVolumeLevel;
+                mainView.setVolume(0f);
                 lastVolumeLevel = 0;
-                volumeSlider.setValue(0); //Reset the slider to 0
+                volumeSlider.setValue(0);
                 toggleMusicButton.setForeground(Color.RED);
             }
         });
