@@ -343,19 +343,17 @@ public class SettingsView extends JDialog{
     private void showAudioSettings() {
         JDialog audioSettingsDialog = new JDialog(this, "Configuración de Audio", true);
         audioSettingsDialog.setSize(new Dimension(300, 200));
-        JPanel audioBtns = new JPanel(new GridLayout(2,1));
-        //audioSettingsDialog.setLayout(new GridLayout(3, 1));
+        audioSettingsDialog.setLayout(new BorderLayout());
         
-        // Personalización del fondo y los colores
         audioSettingsDialog.getContentPane().setBackground(DARK_ORANGE); // Color arena del desierto
-        
-        JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100% con un valor inicial del 75%
+
+        JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100%
         volumeSlider.setMajorTickSpacing(25);
         volumeSlider.setMinorTickSpacing(5);
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(true);
         volumeSlider.setBackground(DARK_ORANGE); // Color arena del desierto
-        
+
         // Listener para el JSlider que ajusta el volumen
         volumeSlider.addChangeListener(e -> {
             if (!volumeSlider.getValueIsAdjusting()) {
@@ -364,75 +362,45 @@ public class SettingsView extends JDialog{
                 mainView.setVolume(volume); // Ajusta el volumen
             }
         });
-        
-        JToggleButton toggleMusicButton = new JToggleButton("Audio", false);
-        toggleMusicButton.setForeground(Color.GREEN);
+
+        JToggleButton toggleMusicButton = new JToggleButton("Audio", lastVolumeLevel > 0);
+        toggleMusicButton.setForeground(lastVolumeLevel > 0 ? Color.GREEN : Color.RED);
         toggleMusicButton.setBackground(DARK_ORANGE);
 
         toggleMusicButton.addItemListener(e -> {
-            mainView.toggleMusic(e.getStateChange() == ItemEvent.SELECTED);
-            if (lastVolumeLevel != 0) {
-            	toggleMusicButton.setSelected(false);
-                lastVolumeLevel = 0;
-                toggleMusicButton.setForeground(Color.RED);
-            } else {
-            	toggleMusicButton.setSelected(false);
+            if (e.getStateChange() == ItemEvent.SELECTED) {
                 lastVolumeLevel = volumeSlider.getValue();
+                mainView.setVolume(lastVolumeLevel / 100f);
                 toggleMusicButton.setForeground(Color.GREEN);
+            } else {
+                mainView.setVolume(0f); // Mute the music
+                lastVolumeLevel = 0;
+                volumeSlider.setValue(0); //Reset the slider to 0
+                toggleMusicButton.setForeground(Color.RED);
             }
         });
-        
+
+        JPanel audioBtns = new JPanel(new GridLayout(2, 1));
         audioBtns.add(volumeSlider);
         audioBtns.add(toggleMusicButton);
         audioBtns.setBackground(DARK_ORANGE);
-        
-        audioSettingsDialog.add(audioBtns, BorderLayout.CENTER);
-        
-        audioSettingsDialog.add(addReturnButton(), BorderLayout.SOUTH);
 
+        audioSettingsDialog.add(audioBtns, BorderLayout.CENTER);
+        audioSettingsDialog.add(addReturnButton(), BorderLayout.SOUTH);
 
         audioSettingsDialog.setLocationRelativeTo(this);
         audioSettingsDialog.setVisible(true);
-        this.revalidate();
-        this.repaint();
     }
-    
-    private JLabel addReturnButton() {
-    	JLabel lbl = new JLabel("VOLVER");
-        lbl.setForeground(optionNormalColor);
 
-        lbl.setFont(optFont);
-        lbl.setHorizontalAlignment(SwingConstants.CENTER);
-
-        lbl.setPreferredSize(new Dimension(100, 50));
-        lbl.addMouseListener(new MouseListener() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                setVisible(false);
-                dispose();
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-
-            }
-
-            @Override
-            public void mouseReleased(MouseEvent e) {
-
-            }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                lbl.setForeground(optionHoverColor);
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-                lbl.setForeground(optionNormalColor);
-            }
+    private JButton addReturnButton() {
+        JButton returnButton = new JButton("VOLVER");
+        returnButton.setForeground(optionNormalColor);
+        returnButton.setFont(optFont);
+        returnButton.addActionListener(e -> {
+            setVisible(false);
+            dispose();
         });
-        return lbl;
+        return returnButton;
     }
     
  }
