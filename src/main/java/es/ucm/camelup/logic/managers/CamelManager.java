@@ -59,7 +59,10 @@ public class CamelManager implements Snapshotable<CamelsSnapshot> {
 	 */
 	private void initialFill() {
 		for (CamelColor col: DEFAULT_CAMELS) {
-			camelsContainer.addCamel(new Camel(col, getRandomSteps()));
+			if (col == CamelColor.BLUE) {
+				camelsContainer.addCamel(new Camel(col, 15));
+			} else
+				camelsContainer.addCamel(new Camel(col, 0));
 		}
 	}
 

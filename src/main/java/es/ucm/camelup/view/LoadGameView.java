@@ -9,8 +9,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
@@ -35,46 +33,33 @@ public class LoadGameView extends JPanel {
     private void fillContainer(JPanel container) {
         List<GameSnapshot> games = SaveLoadManager.getSavedFiles();
         for (int i = 0; i < MAX_SAVED; i++) {
-            JPanel panel = new JPanel(new BorderLayout());
-            panel.setBackground(DARK_ORANGE);
-            JButton slot = new JButton();
-            panel.add(slot, BorderLayout.CENTER);
-            String title = "SLOT " + (i + 1);
-            String slotInfo = "VACIO";
-            slot.setEnabled(false); // no se puede hacer click
+
+            JPanel panel;
             if (i < games.size()) {
-                slot.setEnabled(true); // SE puede hacer click
                 Instant instant = Instant.ofEpochSecond(games.get(i).timestamp);
-                slotInfo = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(ZoneId.systemDefault()).format(instant);
                 String savedFile = SAVE_FORMATTER.format(instant) + ".json";
-                if (games.get(i).gameAlias != null) {
-                    title = games.get(i).gameAlias;
-                }
-                slot.addActionListener(new ActionListener() {
+                panel = new SavedGameView(true, games.get(i).gameAlias, instant);
+                ((SavedGameView) panel).slot.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         welcomeView.loadSelectedGame(savedFile);
                     }
                 });
-
-                String imagePath = "/imagenes/auxiliares/modificacion/trash.png";
-                ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
-                Image image = icono.getImage(); // transform it
-                Image newimg = image.getScaledInstance(25, 25,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
-                icono = new ImageIcon(newimg);  // transform it back
-
-                JButton avatar = new JButton(icono);
-                avatar.addActionListener(new ActionListener() {
+                ((SavedGameView) panel).deleteBtn.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         if (showConfirmDialog("Quiere eliminar esta partida?", "INFO")) {
-                        deleteFileAndReloadView(savedFile);
+                            deleteFileAndReloadView(savedFile);
                         }
                     }
                 });
-                panel.add(avatar, BorderLayout.EAST);
+            } else {
+                panel = new JPanel(new BorderLayout());
+                panel.setBackground(DARK_ORANGE);
+                JButton slot = new JButton();
+                slot.setEnabled(false); // no se puede hacer click
+                panel.add(slot, BorderLayout.CENTER);
+                slot.setText("VACIO");
+                slot.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
             }
-            slot.setText(title + " - " + slotInfo);
-            slot.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
-
             container.add(panel);
         }
     }

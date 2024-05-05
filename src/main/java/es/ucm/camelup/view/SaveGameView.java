@@ -11,8 +11,6 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.IOException;
 import java.time.Instant;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
@@ -41,52 +39,43 @@ public class SaveGameView extends JPanel {
         List<GameSnapshot> games = SaveLoadManager.getSavedFiles();
         boolean first = true;
         for (int i = 0; i < MAX_SAVED; i++) {
-            JPanel panel = new JPanel(new BorderLayout());
-            panel.setBackground(DARK_ORANGE);
-            JButton slot = new JButton();
-            panel.add(slot, BorderLayout.CENTER);
-            String title = "SLOT " + (i + 1);
-            String slotInfo = "VACIO";
-            slot.setEnabled(false); // no se puede hacer click
+            JPanel panel;
             if (i < games.size()) {
                 Instant instant = Instant.ofEpochSecond(games.get(i).timestamp);
-                slotInfo = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(ZoneId.systemDefault()).format(instant);
                 String savedFile = SAVE_FORMATTER.format(instant) + ".json";
-                if (games.get(i).gameAlias != null) {
-                    title = games.get(i).gameAlias;
-                }
-                String imagePath = "/imagenes/auxiliares/modificacion/trash.png";
-                ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
-                Image image = icono.getImage(); // transform it
-                Image newimg = image.getScaledInstance(25, 25,  Image.SCALE_SMOOTH); // scale it the smooth way
-                icono = new ImageIcon(newimg);  // transform it back
-
-                JButton avatar = new JButton(icono);
-                avatar.addActionListener(new ActionListener() {
+                panel = new SavedGameView(false, games.get(i).gameAlias, instant);
+                ((SavedGameView) panel).deleteBtn.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         if (showConfirmDialog("Quiere eliminar esta partida?", "INFO")) {
-                        deleteFileAndReloadView(savedFile);
+                            deleteFileAndReloadView(savedFile);
                         }
                     }
                 });
-                panel.add(avatar, BorderLayout.EAST);
-            } else if (first) {
-                first = false;
-                slot.setEnabled(true);
-            }
-            slot.addActionListener(new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    try {
-                        game.saveGame("Juego de " + game.getCurrPlayer().getAlias());
-                        reloadView();
-                    } catch (IOException ex) {
-                        showDialog(ex.getMessage(), "ERROR");
-                    }
+            } else {
+                panel = new JPanel(new BorderLayout());
+                panel.setBackground(DARK_ORANGE);
+                JButton slot = new JButton();
+                panel.add(slot, BorderLayout.CENTER);
+                if (first) {
+                    first = false;
+                    slot.setEnabled(true);
+                } else {
+                    slot.setEnabled(false); // no se puede hacer click
                 }
-            });
+                slot.setText("VACIO");
+                slot.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
+                slot.addActionListener(new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+                        try {
+                            game.saveGame("Juego de " + game.getCurrPlayer().getAlias());
+                            reloadView();
+                        } catch (IOException ex) {
+                            showDialog(ex.getMessage(), "ERROR");
+                        }
+                    }
+                });
+            }
 
-            slot.setText(title + " - " + slotInfo);
-            slot.setFont(new Font(FONT_FAMILY, Font.PLAIN, 16));
 
             container.add(panel);
         }
