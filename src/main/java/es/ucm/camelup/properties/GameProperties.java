@@ -3,6 +3,8 @@ package es.ucm.camelup.properties;
 import es.ucm.camelup.logic.gameObjects.enums.CamelColor;
 
 import java.awt.*;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 
 public class GameProperties {
     /**
@@ -36,7 +38,8 @@ public class GameProperties {
     // Guardar/Cargar partidas
     public static final String SAVE_DIR = "saved/";
     public static final int MAX_SAVED = 5;
-    public static final String SAVE_FORMAT = "HH_mm__dd_MM_yyyy";
+    private static final String SAVE_FORMAT = "HH_mm_ss__dd_MM_uuuu";
+    public static final DateTimeFormatter SAVE_FORMATTER = DateTimeFormatter.ofPattern(SAVE_FORMAT).withZone(ZoneId.systemDefault() );
 
     // Colores
     public static final Color DARK_ORANGE = new Color(251,176,92);

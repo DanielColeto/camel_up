@@ -1,15 +1,16 @@
 package es.ucm.camelup.view;
 
+import es.ucm.camelup.logic.snapshot.GameSnapshot;
+import es.ucm.camelup.logic.snapshot.SaveLoadManager;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import static es.ucm.camelup.properties.GameProperties.*;
@@ -32,7 +33,7 @@ public class LoadGameView extends JPanel {
     }
 
     private void fillContainer(JPanel container) {
-        List<LocalDateTime> fileNames = getSavedFiles();
+        List<GameSnapshot> games = SaveLoadManager.getSavedFiles();
         for (int i = 0; i < MAX_SAVED; i++) {
             JPanel panel = new JPanel(new BorderLayout());
             panel.setBackground(DARK_ORANGE);
@@ -41,10 +42,14 @@ public class LoadGameView extends JPanel {
             String title = "SLOT " + (i + 1);
             String slotInfo = "VACIO";
             slot.setEnabled(false); // no se puede hacer click
-            if (i < fileNames.size()) {
+            if (i < games.size()) {
                 slot.setEnabled(true); // SE puede hacer click
-                slotInfo = fileNames.get(i).format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy"));
-                String savedFile = fileNames.get(i).format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json";
+                Instant instant = Instant.ofEpochSecond(games.get(i).timestamp);
+                slotInfo = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(ZoneId.systemDefault()).format(instant);
+                String savedFile = SAVE_FORMATTER.format(instant) + ".json";
+                if (games.get(i).gameAlias != null) {
+                    title = games.get(i).gameAlias;
+                }
                 slot.addActionListener(new ActionListener() {
                     public void actionPerformed(ActionEvent e) {
                         welcomeView.loadSelectedGame(savedFile);
@@ -74,23 +79,7 @@ public class LoadGameView extends JPanel {
         }
     }
 
-    private List<LocalDateTime> getSavedFiles() {
-        File dir = new File(SAVE_DIR);
-        File[] directoryListing = dir.listFiles();
-        List<LocalDateTime> fileNames = new ArrayList<>();
-        if (directoryListing != null) {
-            for (File child : directoryListing) {
-                try {
-                    // Quitamos la extensión final
-                    fileNames.add(LocalDateTime.parse(child.getName().replace(".json", ""), DateTimeFormatter.ofPattern(SAVE_FORMAT)));
-                } catch (DateTimeParseException dt) {}
-            }
-        }
 
-        Collections.sort(fileNames);
-
-        return fileNames;
-    }
 
     private void deleteFileAndReloadView(String fileName) {
         File myObj = new File(SAVE_DIR + fileName);

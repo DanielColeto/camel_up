@@ -1,7 +1,5 @@
 package es.ucm.camelup.logic;
 
-import com.google.gson.Gson;
-import com.google.gson.stream.JsonReader;
 import es.ucm.camelup.logic.events.*;
 import es.ucm.camelup.logic.exceptions.TileException;
 import es.ucm.camelup.logic.exceptions.TilePlacedOnCamel;
@@ -15,26 +13,23 @@ import es.ucm.camelup.logic.managers.CamelManager;
 import es.ucm.camelup.logic.managers.PlayerManager;
 import es.ucm.camelup.logic.managers.TileManager;
 import es.ucm.camelup.logic.snapshot.GameSnapshot;
+import es.ucm.camelup.logic.snapshot.SaveLoadManager;
 import es.ucm.camelup.logic.snapshot.Snapshotable;
 import es.ucm.camelup.multiplayer.client.Cliente;
-import es.ucm.camelup.multiplayer.events.RollDiceEvent;
-import es.ucm.camelup.multiplayer.events.PutTileEvent;
-import es.ucm.camelup.multiplayer.events.RoundBetEvent;
-import es.ucm.camelup.multiplayer.events.GameBetEvent;
-import es.ucm.camelup.multiplayer.events.ChatMessageEvent;
+import es.ucm.camelup.multiplayer.events.*;
 import es.ucm.camelup.view.GameView;
 import utils.Pair;
 
 import javax.swing.*;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.*;
+import java.io.IOException;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import static es.ucm.camelup.properties.GameProperties.SAVE_DIR;
+import static es.ucm.camelup.properties.GameProperties.SAVE_FORMATTER;
 
 
 public class Game implements EventListener, Snapshotable<GameSnapshot> {
@@ -235,29 +230,17 @@ public class Game implements EventListener, Snapshotable<GameSnapshot> {
     }
 
 
-    public void saveGame(String nombrePartida) throws IOException {
+    public void saveGame(String gameAlias) throws IOException {
         GameSnapshot snapshot = getSnapshot();
-        Gson gson = new Gson();
-        String json = gson.toJson(snapshot);
-
-        try {
-            File outFile = new File(SAVE_DIR);
-            if (!outFile.exists()){
-                outFile.mkdirs();
-            }
-            BufferedWriter writer = new BufferedWriter(new FileWriter(SAVE_DIR + nombrePartida));
-            writer.write(json);
-
-            writer.close();
-        } catch (IOException e) {
-            throw new IOException("Error en la escritura del archivo " + SAVE_DIR + nombrePartida);
-        }
+        Instant timestamp = Instant.now();
+        snapshot.timestamp = timestamp.getEpochSecond();
+        snapshot.gameAlias = gameAlias;
+        String filename = SAVE_FORMATTER.format(timestamp) + ".json";
+        SaveLoadManager.saveGame(snapshot, filename);
     }
 
     public void loadGame(String nombrePartida) throws IOException {
-        Gson gson = new Gson();
-        GameSnapshot snapshot = gson.fromJson(new JsonReader(new FileReader(SAVE_DIR + nombrePartida)), GameSnapshot.class);
-        setFromSnapshot(snapshot);
+        setFromSnapshot(SaveLoadManager.loadGame(nombrePartida));
     }
 
     @Override
