@@ -42,7 +42,7 @@ public class GameProperties {
     public static final DateTimeFormatter SAVE_FORMATTER = DateTimeFormatter.ofPattern(SAVE_FORMAT).withZone(ZoneId.systemDefault() );
 
     // Colores
-    public static final Color DARK_ORANGE = new Color(251,176,92);
+    public static final Color DARK_ORANGE = new Color(234,210,175);
     public static final Color LIGHT_ORANGE = new Color(250,235,190);
 
     // ONLINE
