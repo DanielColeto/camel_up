@@ -42,6 +42,7 @@ public class ActionsView extends JPanel implements EventListener {
 	
     public ActionsView(Game game, GameView gameView) {
     	super(new BorderLayout());
+		this.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
 		this.game = game;
 		this.gameView = gameView;
 		if(game.isOnline()){

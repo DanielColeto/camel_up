@@ -9,14 +9,9 @@ import utils.Pair;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import java.awt.event.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
 
@@ -35,9 +30,9 @@ public class PutTileView extends JDialog{
     	this.player = player;
         this.setSize(new Dimension(500, 350));
         this.setLocationRelativeTo(null);
-        String title = "Colocar loseta";
+        String title = "COLOCAR LOSETA";
         if (player.placedTile()) {
-            title = "Mover loseta";
+            title = "MOVER LOSETA";
         }
         this.setTitle(title);
         init();
@@ -82,6 +77,8 @@ public class PutTileView extends JDialog{
         
         //Creamos el titulo
         JLabel title = new JLabel("SELECCIONE LA CASILLA");
+        title.setFont(new Font("Serif", Font.BOLD, 18));
+        title.setForeground(new Color(129, 109, 92));
         title.setHorizontalAlignment(SwingConstants.CENTER);
         
         //Anadimos las casillas a la ventanas

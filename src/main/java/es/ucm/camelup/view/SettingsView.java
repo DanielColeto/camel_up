@@ -398,7 +398,7 @@ public class SettingsView extends JDialog{
     }
     
     private JLabel addReturnButton() {
-    	JLabel lbl = new JLabel("Volver");
+    	JLabel lbl = new JLabel("VOLVER");
         lbl.setForeground(optionNormalColor);
 
         lbl.setFont(optFont);
