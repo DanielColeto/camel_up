@@ -123,16 +123,17 @@ public class PlayerView extends JPanel {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + ".png";
+                Color skyBlue = new Color(225, 246, 255);
                 if (numIter % 2 == 0) {
                     setBackground(LIGHT_ORANGE);
                 } else {
-                    setBackground(Color.YELLOW);
+                    setBackground(skyBlue);
                     // añadimos corona
                     imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + "_corona.png";
                 }
                 numIter++;
                 if (numIter >= 10) {
-                    setBackground(Color.YELLOW);
+                    setBackground(skyBlue);
                     // añadimos corona
                     imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + "_corona.png";
                     timer.stop();

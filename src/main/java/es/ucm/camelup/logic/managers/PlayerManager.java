@@ -24,19 +24,6 @@ public class PlayerManager implements Snapshotable<PlayersSnapshot>, EventListen
         this.curentPlayer = 0;
     }
 
-    /**
-     * Inicializa la lista de jugadores
-     * @param playerCount numero de jugadores
-     */
-    /*
-    private void init(Integer playerCount) {
-        for (int i = 0; i < playerCount; i++) {
-            players.add(new Player("JUGADOR " + (i + 1)));
-        }
-        // fixme decide who is first ... no hace falta
-        
-    }
-    */
     public Integer getTurno() {
     	return this.curentPlayer;
     }
