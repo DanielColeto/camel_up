@@ -21,6 +21,7 @@ public class SettingsView extends JDialog{
 	private JPanel view;  
 	private MainView mainView;
     private Game game;
+    private boolean pantallaInicio;
     
     Color optionHoverColor = LIGHT_ORANGE;
     Color optionNormalColor = Color.BLACK;
@@ -28,9 +29,15 @@ public class SettingsView extends JDialog{
     
     private static float lastVolumeLevel = 75;
 
-	public SettingsView(Game game, MainView mainView){
+	public SettingsView(Game game, MainView mainView, boolean pantallaInicio){
 		this.game = game;
 		this.mainView = mainView;
+		this.pantallaInicio = pantallaInicio;
+        init();  
+	}
+	public SettingsView(MainView mainView, boolean pantallaInicio){
+		this.mainView = mainView;
+		this.pantallaInicio = pantallaInicio;
         init();  
 	}
 	
@@ -44,13 +51,7 @@ public class SettingsView extends JDialog{
 	    this.setTitle(title);
 
     	this.getContentPane().setBackground(DARK_ORANGE);
-    	/*
-    	JLabel titleLabel = new JLabel(GAME_TITLE);
-        titleLabel.setPreferredSize(new Dimension(500, 50));
-        titleLabel.setFont(new Font(FONT_FAMILY, Font.PLAIN, 32));
-        // Centramos
-        titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        */
+
         setButtonsList();
         
         setModal(true);
@@ -61,15 +62,25 @@ public class SettingsView extends JDialog{
         if (view != null) {
             remove(view);
         }
-        view = new JPanel(new GridLayout(5,1));
+        if(pantallaInicio) {
+        	 view = new JPanel(new GridLayout(2,1));
+        }
+        else {
+        	 view = new JPanel(new GridLayout(5,1));
+        }
 
         view.add(addRulesLabel());
-        if(!game.isOnline() && !game.isGameEnded()) {
-            view.add(addSaveGameLabel());
+        if(!pantallaInicio) {
+	        if(!game.isOnline() && !game.isGameEnded()) {
+	            view.add(addSaveGameLabel());
+	        }
+	        view.add(addRestartLabel());
         }
-        view.add(addRestartLabel());
+        
         view.add(addAudioLabel());
-        view.add(addExitLabel());
+        if(!pantallaInicio) {
+        	view.add(addExitLabel());
+        }
 
         view.setBackground(DARK_ORANGE);
 

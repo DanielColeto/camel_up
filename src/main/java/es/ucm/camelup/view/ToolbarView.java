@@ -33,7 +33,7 @@ public class ToolbarView extends JPanel {
         JButton settings = new JButton("Ajustes");
         settings.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            	SettingsView settingsView = new SettingsView(game, mainView);
+            	SettingsView settingsView = new SettingsView(game, mainView, false);
             }
         });
         this.add(settings);

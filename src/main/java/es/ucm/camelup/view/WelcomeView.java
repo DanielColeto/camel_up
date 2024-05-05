@@ -196,7 +196,7 @@ public class WelcomeView extends JPanel {
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                // acción al hacer click
+            	SettingsView settingsView = new SettingsView(mainView, true);
             }
 
             @Override
