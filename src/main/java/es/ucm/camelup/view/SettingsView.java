@@ -338,35 +338,18 @@ public class SettingsView extends JDialog{
     private void showAudioSettings() {
         JDialog audioSettingsDialog = new JDialog(this, "Configuración de Audio", true);
         audioSettingsDialog.setSize(new Dimension(300, 200));
-        audioSettingsDialog.setLayout(new GridLayout(4, 1));
+        JPanel audioBtns = new JPanel(new GridLayout(2,1));
+        //audioSettingsDialog.setLayout(new GridLayout(3, 1));
         
         // Personalización del fondo y los colores
-        audioSettingsDialog.getContentPane().setBackground(new Color(245, 222, 179)); // Color arena del desierto
-        
-        JToggleButton toggleMusicButton = new JToggleButton("Música", true);
-        toggleMusicButton.addItemListener(e -> {
-            mainView.toggleMusic(e.getStateChange() == ItemEvent.SELECTED);
-        });
-        toggleMusicButton.setBackground(new Color(210, 180, 140)); // Un color más oscuro de arena
-        toggleMusicButton.setForeground(Color.BLACK);
-        
-        JLabel controlMusicLabel = new JLabel("Control de Música:", SwingConstants.CENTER);
-        controlMusicLabel.setOpaque(true);
-        controlMusicLabel.setBackground(new Color(233, 194, 123)); // Color claro del desierto
-        controlMusicLabel.setForeground(Color.BLACK);
-        
-        // Ejemplo de controlador de volumen
-        JLabel volumeLabel = new JLabel("Volumen:", SwingConstants.CENTER);
-        volumeLabel.setOpaque(true);
-        volumeLabel.setBackground(new Color(233, 194, 123)); // Color claro del desierto
-        volumeLabel.setForeground(Color.BLACK);
+        audioSettingsDialog.getContentPane().setBackground(DARK_ORANGE); // Color arena del desierto
         
         JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100% con un valor inicial del 75%
         volumeSlider.setMajorTickSpacing(25);
         volumeSlider.setMinorTickSpacing(5);
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(true);
-        volumeSlider.setBackground(new Color(245, 222, 179)); // Color arena del desierto
+        volumeSlider.setBackground(DARK_ORANGE); // Color arena del desierto
         
         // Listener para el JSlider que ajusta el volumen
         volumeSlider.addChangeListener(e -> {
@@ -376,21 +359,75 @@ public class SettingsView extends JDialog{
                 mainView.setVolume(volume); // Ajusta el volumen
             }
         });
+        
+        JToggleButton toggleMusicButton = new JToggleButton("Audio", false);
+        toggleMusicButton.setForeground(Color.GREEN);
+        toggleMusicButton.setBackground(DARK_ORANGE);
 
-        // Botón de aceptar
-        JButton acceptButton = new JButton("Aceptar");
-        acceptButton.setBackground(new Color(210, 180, 140)); //Un color más oscuro de arena
-        acceptButton.setForeground(Color.BLACK);
-        acceptButton.addActionListener(e -> audioSettingsDialog.dispose());
+        toggleMusicButton.addItemListener(e -> {
+            mainView.toggleMusic(e.getStateChange() == ItemEvent.SELECTED);
+            if (lastVolumeLevel != 0) {
+            	toggleMusicButton.setSelected(false);
+                lastVolumeLevel = 0;
+                toggleMusicButton.setForeground(Color.RED);
+            } else {
+            	toggleMusicButton.setSelected(false);
+                lastVolumeLevel = volumeSlider.getValue();
+                toggleMusicButton.setForeground(Color.GREEN);
+            }
+        });
+        
+        audioBtns.add(volumeSlider);
+        audioBtns.add(toggleMusicButton);
+        audioBtns.setBackground(DARK_ORANGE);
+        
+        audioSettingsDialog.add(audioBtns, BorderLayout.CENTER);
+        
+        audioSettingsDialog.add(addReturnButton(), BorderLayout.SOUTH);
 
-        audioSettingsDialog.add(controlMusicLabel);
-        audioSettingsDialog.add(toggleMusicButton);
-        audioSettingsDialog.add(volumeLabel);
-        audioSettingsDialog.add(volumeSlider);
-        audioSettingsDialog.add(acceptButton);
 
         audioSettingsDialog.setLocationRelativeTo(this);
         audioSettingsDialog.setVisible(true);
+        this.revalidate();
+        this.repaint();
+    }
+    
+    private JLabel addReturnButton() {
+    	JLabel lbl = new JLabel("Volver");
+        lbl.setForeground(optionNormalColor);
+
+        lbl.setFont(optFont);
+        lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lbl.setPreferredSize(new Dimension(100, 50));
+        lbl.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                setVisible(false);
+                dispose();
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                lbl.setForeground(optionHoverColor);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                lbl.setForeground(optionNormalColor);
+            }
+        });
+        return lbl;
     }
     
  }
