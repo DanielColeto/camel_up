@@ -4,6 +4,7 @@ import es.ucm.camelup.logic.events.Event;
 import es.ucm.camelup.logic.events.EventListener;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.events.NewClientConnectedEvent;
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 import es.ucm.camelup.multiplayer.events.StartGameEvent;
 
 import javax.swing.*;
@@ -21,6 +22,7 @@ public class LobbyView extends JPanel implements EventListener {
     private OnlineView onlineView; // para empezar la partida
     int numPlayers = 0;
     boolean guest = false;
+    boolean exited = false;
 
     List<String> playerAliases = new ArrayList<>();
     List<String> playerNetworkIds = new ArrayList<>();
@@ -81,6 +83,11 @@ public class LobbyView extends JPanel implements EventListener {
             }
         } else if (event instanceof StartGameEvent ev) {
             onlineView.startGame(ev.players, ev.seed);
+        } else if (event instanceof PlayerExitedEvent ev) {
+            if (!exited) {
+                exited = true;
+                onlineView.playerExited(ev);
+            }
         }
     }
 

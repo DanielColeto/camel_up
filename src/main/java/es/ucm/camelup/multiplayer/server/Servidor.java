@@ -6,13 +6,17 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 
+import static es.ucm.camelup.properties.GameProperties.PORT;
+
 public class Servidor implements Runnable {
 	ArrayList<ServerThread> clients = new ArrayList<>();
 	ServerSocket server;
+	public Servidor() throws IOException {
+		server = new ServerSocket(PORT);
+	}
 	@Override
 	public void run() {
 		try {
-			server = new ServerSocket(9999);
 			while(true) {
 				Socket receptor = server.accept();
 				ServerThread serverThread = new ServerThread(receptor, clients);

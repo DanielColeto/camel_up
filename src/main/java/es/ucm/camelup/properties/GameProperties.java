@@ -41,4 +41,8 @@ public class GameProperties {
     // Colores
     public static final Color DARK_ORANGE = new Color(251,176,92);
     public static final Color LIGHT_ORANGE = new Color(250,235,190);
+
+    // ONLINE
+
+    public static final Integer PORT = 9999;
 }

@@ -3,13 +3,17 @@ package es.ucm.camelup.view;
 import es.ucm.camelup.logic.gameObjects.Player;
 import es.ucm.camelup.multiplayer.client.Cliente;
 import es.ucm.camelup.multiplayer.events.NewClientConnectedEvent;
+import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 import es.ucm.camelup.multiplayer.events.StartGameEvent;
 import es.ucm.camelup.multiplayer.server.Servidor;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.IOException;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.List;
@@ -19,6 +23,7 @@ import static es.ucm.camelup.view.DialogUtils.showDialog;
 
 public class OnlineView extends JPanel {
 		private MainView mainView;
+		private WelcomeView welcomeView;
 		private JPanel view;
 		JTextField nick;
 		JTextField ipHost;
@@ -29,11 +34,32 @@ public class OnlineView extends JPanel {
 		Color optionHoverColor = LIGHT_ORANGE;
 	    Color optionNormalColor = Color.BLACK;
 
-	    public OnlineView(MainView mainView) {
+	    public OnlineView(MainView mainView, WelcomeView welcomeView) {
 	        super(new BorderLayout());
-	        this.mainView = mainView; 
+	        this.mainView = mainView;
+			this.welcomeView = welcomeView;
 	        init();
+			setBackBtnHandler();
+
 	    }
+
+		private void setBackBtnHandler() {
+			// al volver - cerrar sesion del cliente y del servidor
+			welcomeView.backBtn.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+					closeConnections();
+					welcomeView.backBtn.removeActionListener(this);
+				}
+			});
+		}
+
+		public void playerExited(PlayerExitedEvent ev) {
+			if (!cliente.getNetworkIdentifier().equals(ev.playerId)) {
+				closeConnections();
+				init();
+				showDialog("Alguien se ha desconectado. Vuelva a crear el servidor.", "ERROR");
+			}
+		}
 
 		public void closeConnections() {
 			if (cliente != null) {
@@ -208,11 +234,15 @@ public class OnlineView extends JPanel {
 
    private void setupServer() {
 		boolean guest = false;
-	    // nuevo hilo para ejecutar el servidor
-	    this.servidor = new Servidor();
-		Thread capturaJugadores = new Thread(servidor);
-		capturaJugadores.start();
-		connectPlayer(guest);
+	    try {
+			// nuevo hilo para ejecutar el servidor
+			this.servidor = new Servidor();
+			Thread capturaJugadores = new Thread(servidor);
+			capturaJugadores.start();
+			connectPlayer(guest);
+		} catch (IOException e) {
+			showDialog("Ya hay un servidor en marcha en este dispositivo", "ERROR");
+		}
    }
 
 	private void joinGame() {

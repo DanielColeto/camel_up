@@ -13,6 +13,8 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static es.ucm.camelup.properties.GameProperties.PORT;
+
 public class Cliente implements Runnable {
     List<EventListener> observadores = new ArrayList<>();
     private ObjectOutputStream outputStream;
@@ -29,7 +31,7 @@ public class Cliente implements Runnable {
 
     private void setSocketConnection(String ip) {
         try {
-            socket = new Socket(ip, 9999); //Ip del servidor al que queremos conectarnos
+            socket = new Socket(ip, PORT); //Ip del servidor al que queremos conectarnos
             this.outputStream = new ObjectOutputStream(socket.getOutputStream());
             this.inputStream = new ObjectInputStream(socket.getInputStream());
             new Thread(this).start();
