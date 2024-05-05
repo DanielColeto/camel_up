@@ -87,7 +87,7 @@ public class LoadGameView extends JPanel {
             }
         }
 
-        fileNames.sort(Collections.reverseOrder());
+        Collections.sort(fileNames);
 
         return fileNames;
     }

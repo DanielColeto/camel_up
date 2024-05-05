@@ -39,6 +39,7 @@ public class SaveGameView extends JPanel {
 
     private void fillContainer(JPanel container) {
         List<LocalDateTime> fileNames = getSavedFiles();
+        boolean first = true;
         for (int i = 0; i < MAX_SAVED; i++) {
             JPanel panel = new JPanel(new BorderLayout());
             panel.setBackground(DARK_ORANGE);
@@ -46,9 +47,8 @@ public class SaveGameView extends JPanel {
             panel.add(slot, BorderLayout.CENTER);
             String title = "SLOT " + (i + 1);
             String slotInfo = "VACIO";
-            slot.setEnabled(true); // no se puede hacer click
+            slot.setEnabled(false); // no se puede hacer click
             if (i < fileNames.size()) {
-                slot.setEnabled(false); // SE puede hacer click
                 slotInfo = fileNames.get(i).format(DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy"));
                 String savedFile = fileNames.get(i).format(DateTimeFormatter.ofPattern(SAVE_FORMAT)) + ".json";
 
@@ -67,6 +67,9 @@ public class SaveGameView extends JPanel {
                     }
                 });
                 panel.add(avatar, BorderLayout.EAST);
+            } else if (first) {
+                first = false;
+                slot.setEnabled(true);
             }
             slot.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
@@ -112,7 +115,7 @@ public class SaveGameView extends JPanel {
             }
         }
 
-        fileNames.sort(Collections.reverseOrder());
+        Collections.sort(fileNames);
 
         return fileNames;
     }
