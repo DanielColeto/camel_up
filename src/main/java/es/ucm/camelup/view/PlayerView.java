@@ -7,8 +7,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
-import static es.ucm.camelup.properties.GameProperties.LIGHT_ORANGE;
+import static es.ucm.camelup.properties.GameProperties.*;
 
 public class PlayerView extends JPanel {
     /**
@@ -19,6 +18,7 @@ public class PlayerView extends JPanel {
     Player player;
     Integer currMoney;
     boolean isCurrent;
+    JLabel avatar;
     public PlayerView(Player player, boolean isCurrent) {
         super(new GridLayout(3,1));
     	this.player = player;
@@ -40,7 +40,7 @@ public class PlayerView extends JPanel {
         Image newimg = image.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
         icono = new ImageIcon(newimg);  // transform it back
 
-        JLabel avatar = new JLabel(icono);
+        avatar = new JLabel(icono);
         this.add(avatar);
 
 
@@ -64,7 +64,7 @@ public class PlayerView extends JPanel {
      * @param player - el jugador con los cambios
      * @param isCurrent - si el jugador tiene el turno
      */
-    public void updateView(Player player, boolean isCurrent) {
+    public void updateView(Player player, boolean isCurrent, boolean isWinner) {
         this.player = player;
         this.isCurrent = isCurrent;
 
@@ -109,5 +109,43 @@ public class PlayerView extends JPanel {
         } else { // si no ha cambiado mantenemos en fuente negra
             playerMoney.setForeground(Color.black);
         }
+
+        if (isWinner) {
+            setWinnerWithTimer();
+        }
+    }
+
+    int numIter;
+    private void setWinnerWithTimer() {
+        Timer timer = new Timer(100, null);
+        numIter = 0;
+        timer.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + ".png";
+                if (numIter % 2 == 0) {
+                    setBackground(LIGHT_ORANGE);
+                } else {
+                    setBackground(Color.YELLOW);
+                    // añadimos corona
+                    imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + "_corona.png";
+                }
+                numIter++;
+                if (numIter >= 10) {
+                    setBackground(Color.YELLOW);
+                    // añadimos corona
+                    imagePath = "/imagenes/jugadores/Jugador " + player.getOrder() + "_corona.png";
+                    timer.stop();
+                }
+                ImageIcon icono = new ImageIcon(getClass().getResource(imagePath));
+                Image image = icono.getImage(); // transform it
+                Image newimg = image.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH); // scale it the smooth way
+                icono = new ImageIcon(newimg);  // transform it back
+                avatar.setIcon(icono);
+                revalidate();
+                repaint();
+            }
+        });
+        timer.start();
     }
 }

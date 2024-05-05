@@ -72,7 +72,7 @@ public class GameView extends JPanel implements EventListener {
     	if(actionsView != null) {
     		actionsView.changeToEndView(winner, loser);
     		//PONER UNA VENTANA EMERGENTE QUE PONGA EL GANADOR DE LA PARTIDA??
-    		this.showWinnerDialog();
+    		//this.showWinnerDialog();
     	}
     }
 
