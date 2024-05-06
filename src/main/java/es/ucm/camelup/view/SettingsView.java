@@ -5,14 +5,15 @@ import es.ucm.camelup.multiplayer.events.PlayerExitedEvent;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ItemEvent;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
 
-import static es.ucm.camelup.properties.GameProperties.*;
+import static es.ucm.camelup.properties.GameProperties.FONT_FAMILY;
 import static es.ucm.camelup.view.DialogUtils.showConfirmDialog;
 
 
@@ -26,9 +27,6 @@ public class SettingsView extends JDialog{
     Color optionHoverColor = Color.GRAY;
     Color optionNormalColor = Color.BLACK;
     Font optFont = new Font(FONT_FAMILY, Font.PLAIN, 18);
-    
-    private static float lastVolumeLevel = 75;
-    private float previousVolumeLevel = lastVolumeLevel;
 
 	public SettingsView(Game game, MainView mainView, boolean pantallaInicio){
 		this.game = game;
@@ -299,7 +297,7 @@ public class SettingsView extends JDialog{
 
     private void addSaveView() {
         remove(view);
-        view = new SaveGameView(this, game);
+        view = new SaveView(this, game);
         add(view);
         revalidate();
         repaint();
@@ -342,68 +340,27 @@ public class SettingsView extends JDialog{
          return lbl;
     }
     private void showAudioSettings() {
-        JDialog audioSettingsDialog = new JDialog(this, "Configuración de Audio", true);
-        audioSettingsDialog.setSize(new Dimension(300, 200));
-        audioSettingsDialog.setLayout(new BorderLayout());
-        
-        audioSettingsDialog.getContentPane().setBackground(DARK_ORANGE); // Color arena del desierto
-
-        JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100%
-        volumeSlider.setMajorTickSpacing(25);
-        volumeSlider.setMinorTickSpacing(5);
-        volumeSlider.setPaintTicks(true);
-        volumeSlider.setPaintLabels(true);
-        volumeSlider.setBackground(DARK_ORANGE); // Color arena del desierto
-
-        // Listener para el JSlider que ajusta el volumen
-        volumeSlider.addChangeListener(e -> {
-            if (!volumeSlider.getValueIsAdjusting()) {
-                lastVolumeLevel = volumeSlider.getValue();  // Guarda el último nivel de volumen
-                float volume = lastVolumeLevel / 100f; // Convertimos a escala 0.0 a 1.0
-                mainView.setVolume(volume); // Ajusta el volumen
-            }
-        });
-
-        JToggleButton toggleMusicButton = new JToggleButton("Audio", lastVolumeLevel > 0);
-        toggleMusicButton.setForeground(lastVolumeLevel > 0 ? Color.GREEN : Color.RED);
-        toggleMusicButton.setBackground(DARK_ORANGE);
-
-        toggleMusicButton.addItemListener(e -> {
-            if (e.getStateChange() == ItemEvent.SELECTED) {
-            	lastVolumeLevel = previousVolumeLevel;
-                mainView.setVolume(lastVolumeLevel / 100f);
-                volumeSlider.setValue((int) lastVolumeLevel);
-                toggleMusicButton.setForeground(Color.GREEN);
-            } else {
-            	previousVolumeLevel = lastVolumeLevel;
-                mainView.setVolume(0f);
-                lastVolumeLevel = 0;
-                volumeSlider.setValue(0);
-                toggleMusicButton.setForeground(Color.RED);
-            }
-        });
-
-        JPanel audioBtns = new JPanel(new GridLayout(2, 1));
-        audioBtns.add(volumeSlider);
-        audioBtns.add(toggleMusicButton);
-        audioBtns.setBackground(DARK_ORANGE);
-
-        audioSettingsDialog.add(audioBtns, BorderLayout.CENTER);
-        audioSettingsDialog.add(addReturnButton(), BorderLayout.SOUTH);
-
-        audioSettingsDialog.setLocationRelativeTo(this);
-        audioSettingsDialog.setVisible(true);
+        remove(view);
+        view = new JPanel(new BorderLayout());
+        view.setOpaque(false);
+        view.add(new AudioSettingsView(mainView));
+        view.add(addReturnButton(), BorderLayout.SOUTH);
+        add(view);
+        revalidate();
+        repaint();
     }
 
-    private JButton addReturnButton() {
-        JButton returnButton = new JButton("VOLVER");
-        returnButton.setForeground(optionNormalColor);
-        returnButton.setFont(optFont);
-        returnButton.addActionListener(e -> {
-            setVisible(false);
-            dispose();
+    private JPanel addReturnButton() {
+        JButton back = new JButton("VOLVER");
+        JPanel bar = new JPanel(new BorderLayout());
+        bar.setOpaque(false);
+        bar.add(back, BorderLayout.WEST);
+        back.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                setButtonsList();
+            }
         });
-        return returnButton;
+        return bar;
     }
     
  }

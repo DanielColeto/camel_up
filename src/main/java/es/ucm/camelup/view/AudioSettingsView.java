@@ -8,6 +8,7 @@ import static es.ucm.camelup.properties.GameProperties.DARK_ORANGE;
 
 public class AudioSettingsView extends JPanel{
     private static float lastVolumeLevel = 75;
+    private float previousVolumeLevel = lastVolumeLevel;
     MainView mainView;
     public AudioSettingsView(MainView mainView) {
         super(new GridLayout(2,1));
@@ -16,15 +17,14 @@ public class AudioSettingsView extends JPanel{
     }
     private void init() {
         setSize(new Dimension(300, 200));
-        JPanel audioBtns = new JPanel();
         setOpaque(false);
 
-        JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100% con un valor inicial del 75%
+        JSlider volumeSlider = new JSlider(0, 100, (int) lastVolumeLevel); // Volumen del 0% al 100%
         volumeSlider.setMajorTickSpacing(25);
         volumeSlider.setMinorTickSpacing(5);
         volumeSlider.setPaintTicks(true);
         volumeSlider.setPaintLabels(true);
-        volumeSlider.setOpaque(false);
+        volumeSlider.setBackground(DARK_ORANGE); // Color arena del desierto
 
         // Listener para el JSlider que ajusta el volumen
         volumeSlider.addChangeListener(e -> {
@@ -35,23 +35,26 @@ public class AudioSettingsView extends JPanel{
             }
         });
 
-        JToggleButton toggleMusicButton = new JToggleButton("Audio", false);
-        toggleMusicButton.setForeground(Color.GREEN);
+        JToggleButton toggleMusicButton = new JToggleButton("Audio", lastVolumeLevel > 0);
+        toggleMusicButton.setForeground(lastVolumeLevel > 0 ? Color.GREEN : Color.RED);
         toggleMusicButton.setBackground(DARK_ORANGE);
 
         toggleMusicButton.addItemListener(e -> {
-            mainView.toggleMusic(e.getStateChange() == ItemEvent.SELECTED);
-            if (lastVolumeLevel != 0) {
-                toggleMusicButton.setSelected(false);
-                lastVolumeLevel = 0;
-                toggleMusicButton.setForeground(Color.RED);
-            } else {
-                toggleMusicButton.setSelected(false);
-                lastVolumeLevel = volumeSlider.getValue();
+            if (e.getStateChange() == ItemEvent.SELECTED) {
+                lastVolumeLevel = previousVolumeLevel;
+                mainView.setVolume(lastVolumeLevel / 100f);
+                volumeSlider.setValue((int) lastVolumeLevel);
                 toggleMusicButton.setForeground(Color.GREEN);
+            } else {
+                previousVolumeLevel = lastVolumeLevel;
+                mainView.setVolume(0f);
+                lastVolumeLevel = 0;
+                volumeSlider.setValue(0);
+                toggleMusicButton.setForeground(Color.RED);
             }
         });
 
+        JPanel audioBtns = new JPanel(new GridLayout(2, 1));
         audioBtns.add(volumeSlider);
         audioBtns.add(toggleMusicButton);
         audioBtns.setBackground(DARK_ORANGE);
