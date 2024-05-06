@@ -7,7 +7,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
+import java.io.File;
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.showDialog;
@@ -46,10 +48,11 @@ public class WelcomeView extends JPanel {
         // Centramos
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JPanel buttonMenu = new JPanel(new GridLayout(4,1));
+        JPanel buttonMenu = new JPanel(new GridLayout(5,1));
         buttonMenu.add(titleLabel);
         buttonMenu.add(playOption());
         buttonMenu.add(loadOption());
+        buttonMenu.add(rulesOption());
         buttonMenu.add(settingsOption());
 
         buttonMenu.setOpaque(false);
@@ -155,6 +158,57 @@ public class WelcomeView extends JPanel {
 
         return lbl;
     }
+
+    private JLabel rulesOption() {
+        JLabel lbl = new JLabel("REGLAS");
+        lbl.setForeground(optionNormalColor);
+
+        lbl.setFont(new Font(FONT_FAMILY, Font.PLAIN, 22));
+        lbl.setHorizontalAlignment(SwingConstants.CENTER);
+
+        lbl.setPreferredSize(new Dimension(100, 50));
+        lbl.addMouseListener(new MouseListener() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                try {
+                    File pdfFile = new File(getClass().getResource("/Reglas/Reglas.pdf").toURI());
+                    if (pdfFile.exists()) {
+                        Desktop.getDesktop().open(pdfFile);
+                    } else {
+                        System.out.println("El archivo no existe.");
+                        // Puedes mostrar un mensaje de error al usuario aquí
+                    }
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+                } catch (URISyntaxException ex) {
+                    throw new RuntimeException(ex);
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                lbl.setForeground(optionHoverColor);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                lbl.setForeground(optionNormalColor);
+            }
+        });
+
+        return lbl;
+    }
+
     public void toNextCard(Component component) {
         // para poder volver atras
         cards.add(component);
@@ -197,7 +251,7 @@ public class WelcomeView extends JPanel {
         lbl.addMouseListener(new MouseListener() {
             @Override
             public void mouseClicked(MouseEvent e) {
-            	SettingsView settingsView = new SettingsView(mainView, true);
+            	toNextCard(new AudioSettingsView(mainView));
             }
 
             @Override

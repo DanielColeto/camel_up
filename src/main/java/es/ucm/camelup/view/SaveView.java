@@ -16,10 +16,10 @@ import java.util.List;
 import static es.ucm.camelup.properties.GameProperties.*;
 import static es.ucm.camelup.view.DialogUtils.*;
 
-public class SaveGameView extends JPanel {
+public class SaveView extends JPanel {
     private SettingsView settingsView;
     private Game game;
-    public SaveGameView(SettingsView settingsView, Game game) {
+    public SaveView(SettingsView settingsView, Game game) {
         super(new BorderLayout());
         this.setOpaque(false);
         this.game = game;
