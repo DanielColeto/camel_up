@@ -22,7 +22,7 @@ public class LobbyView extends JPanel implements EventListener {
     private OnlineView onlineView; // para empezar la partida
     int numPlayers = 0;
     boolean guest = false;
-    boolean exited = false;
+    boolean showExitMsg = true;
 
     List<String> playerAliases = new ArrayList<>();
     List<String> playerNetworkIds = new ArrayList<>();
@@ -82,10 +82,11 @@ public class LobbyView extends JPanel implements EventListener {
                 this.repaint();
             }
         } else if (event instanceof StartGameEvent ev) {
+            showExitMsg = false;
             onlineView.startGame(ev.players, ev.seed);
         } else if (event instanceof PlayerExitedEvent ev) {
-            if (!exited) {
-                exited = true;
+            if (showExitMsg) {
+                showExitMsg = false;
                 onlineView.playerExited(ev);
             }
         }
